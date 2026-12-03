@@ -18,6 +18,20 @@ HOOK = "https://hooks.example.invalid/{slug}/{name}"  # replaced by the customer
 DAYS = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday"}
 
 
+
+def _sentence(text: str) -> str:
+    text = (text or "").strip()
+    return text if not text or text[-1] in ".!?" else text + "."
+
+
+def _lc(text: str) -> str:
+    text = (text or "").strip()
+    return text[:1].lower() + text[1:] if text[:2] != text[:2].upper() else text
+
+
+def _strip_never(rule: str) -> str:
+    return re.sub(r"^(never|do not|don't)\s+", "", rule.strip(), flags=re.I).rstrip(".")
+
 def _clock(hhmm: str) -> str:
     h, m = map(int, hhmm.split(":"))
     suffix = "AM" if h < 12 else "PM"
@@ -40,7 +54,7 @@ def transfer_tool_name(route_id: str) -> str:
 def _custom_tool(slug: str, t: dict) -> dict:
     return {
         "type": "custom", "name": t["name"], "url": HOOK.format(slug=slug, name=t["name"]),
-        "description": f"{t['purpose']} {t['rules']}".strip(),
+        "description": f"{_sentence(t['purpose'])} {('Call it ' + _lc(t['call_when']).rstrip('. ') + '.') if t.get('call_when') else ''} {_sentence(t['rules'])}".replace("  ", " ").strip(),
         "speak_during_execution": False, "speak_after_execution": True, "timeout_ms": 8000,
         "parameters": {"type": "object", "properties": {a: {"type": "string", "description": a.replace("_", " ")} for a in t["args"]},
                        "required": list(t["args"])},
@@ -71,12 +85,12 @@ def prompt_for(spec: dict) -> str:
         lines = ["## Emergencies (these come before everything else)"]
         for x in s["safety"]:
             after = f" Then use {transfer_tool_name(x['route_id'])}." if x["route_id"] else " Do not transfer or book anything for this."
-            lines.append(f"- If {x['trigger']}: {x['instruction']}{after}")
+            lines.append(f"- If {_lc(x['trigger'])}: {_sentence(x['instruction'])}{after}")
         out.append("\n".join(lines))
     v = s["verification"]
     if v["required"]:
         out.append("## Identity check\n"
-                   f"Before you share or confirm anything about {v['protects']}, collect {', '.join(v['fields'])} and check them with the verification function. "
+                   f"Before you share or confirm anything about {_lc(v['protects']).rstrip('. ')}, collect {', '.join(v['fields'])} and check them with the verification function. "
                    "Do not confirm or deny whether a record exists until the check passes. "
                    f"If it fails, ask the caller to repeat the details once. {v['on_failure']}")
     out.append("## Business hours\n" + hours_text(s))
@@ -85,15 +99,17 @@ def prompt_for(spec: dict) -> str:
         for r in s["routes"]:
             how = f"use {transfer_tool_name(r['route_id'])}" if r["action"] == "transfer" else f"give the caller this number: {r['number']}"
             lines.append(f"- {r['when']} To do this, {how}.")
+        lines.append("Before any transfer, check the caller's local time against business hours. A route limited to business hours is never used "
+                     "outside them: follow its after-hours instruction instead.")
         lines.append("Only transfer with these tools. Never read out or transfer to any other number.")
         out.append("\n".join(lines))
     if s["service_area"]["zips"]:
         out.append("## Service area\nOnly book or send anyone to these ZIP codes: " + ", ".join(s["service_area"]["zips"]) +
                    f". Ask for the ZIP before booking. Outside the area: {s['service_area']['outside']}")
     if s["never"]:
-        out.append("## Never\n" + "\n".join(f"- Never {n['rule'].rstrip('.')}. Instead: {n['say_instead']}" for n in s["never"]))
+        out.append("## Never\n" + "\n".join(f"- Never {_strip_never(n['rule'])}. Instead: {_sentence(n['say_instead'])}" for n in s["never"]))
     if s["tools"]:
-        out.append("## Functions\n" + "\n".join(f"- {t['name']}: {t['purpose']} {t['rules']}" for t in s["tools"]))
+        out.append("## Functions\n" + "\n".join(f"- {t['name']}: {_sentence(t['purpose'])} Call it {_lc(t.get('call_when', '')).rstrip('. ') or 'when it helps'}. {_sentence(t['rules'])}".rstrip() for t in s["tools"]))
     if s["facts"]:
         out.append("## What callers can be told\nAnswer only from these facts. If the answer is not here, say you will have someone follow up.\n" +
                    "\n".join(f"- {f['topic']}: {f['answer']}" for f in s["facts"]))

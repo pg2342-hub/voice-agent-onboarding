@@ -31,8 +31,8 @@ def spec(**over):
                   {"topic": "Peak Club", "answer": "$15 a month", "evidence": ['Membership "Peak Club": $15 a month']}],
         "service_area": {"zips": ["85003", "85004", "85006", "85008", "85013", "85014", "85016", "85018", "85251", "85253", "85257", "85281", "85282"],
                          "outside": "Give the referral number.", "evidence": ["85003, 85004, 85006, 85008, 85013, 85014, 85016, 85018, 85251, 85253, 85281, 85282", "Add ZIP 85257"]},
-        "tools": [{"name": "check_availability", "purpose": "Slots.", "args": ["zip_code", "service_type"], "rules": "", "evidence": ["check_availability(zip_code, service_type)"]},
-                  {"name": "book_visit", "purpose": "Book.", "args": ["name", "slot_id"], "rules": "", "evidence": ["book_visit(name, phone, address, zip_code, service_type, slot_id)"]}],
+        "tools": [{"name": "check_availability", "purpose": "Slots.", "args": ["zip_code", "service_type"], "call_when": "", "rules": "", "evidence": ["check_availability(zip_code, service_type)"]},
+                  {"name": "book_visit", "purpose": "Book.", "args": ["name", "slot_id"], "call_when": "", "rules": "", "evidence": ["book_visit(name, phone, address, zip_code, service_type, slot_id)"]}],
         "corrections": [], "open_questions": [],
     }
     s.update(over)

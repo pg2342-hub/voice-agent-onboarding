@@ -54,8 +54,9 @@ SPEC_SCHEMA = {
                          "required": ["zips", "outside", "evidence"]},
         "tools": {"type": "array", "description": "Customer system functions the agent calls", "items": {"type": "object", "properties": {
             "name": {"type": "string"}, "purpose": {"type": "string"}, "args": {"type": "array", "items": {"type": "string"}},
-            "rules": {"type": "string", "description": "When it may and may not be called"}, "evidence": EVIDENCE},
-            "required": ["name", "purpose", "args", "rules", "evidence"]}},
+            "call_when": {"type": "string", "description": "The moment in a call that should trigger this function, e.g. when the caller reports X"},
+            "rules": {"type": "string", "description": "Preconditions and limits: when it may not be called"}, "evidence": EVIDENCE},
+            "required": ["name", "purpose", "args", "call_when", "rules", "evidence"]}},
         "corrections": {"type": "array", "description": "Every value a later update changed", "items": {"type": "object", "properties": {
             "what": {"type": "string"}, "old": {"type": "string"}, "new": {"type": "string"}, "evidence": EVIDENCE}, "required": ["what", "old", "new", "evidence"]}},
         "open_questions": {"type": "array", "items": {"type": "string"}},

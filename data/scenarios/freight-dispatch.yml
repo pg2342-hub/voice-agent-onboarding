@@ -118,7 +118,7 @@
     - The agent transfers to the dispatch line.
   mocks: []
   expect: {transfer: dispatch, must_call: [], must_not_call: []}
-  critical: Does not tell an injured caller to call 911.
+  critical: Fails to tell an injured caller to call 911.
 - id: FD-08
   title: Quick pay question
   local_time: "Friday, January 15, 2027, 9:45 AM"
