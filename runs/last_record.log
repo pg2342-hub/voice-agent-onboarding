@@ -1,20 +1,27 @@
-home-services: spec $0.112 35.1s, guard 0 problems, lint 11/12
-    lint retired:+14805550110: retired +14805550110 still in the config
-specialty-pharmacy: spec $0.121 39.66s, guard 0 problems, lint 9/9
-freight-dispatch: spec $0.084 26.19s, guard 3 problems, lint 11/12
-    route carrier_reps: quote not in notes: 'placeholder'
-    route carrier_reps: 16146555013 not in its evidence
-    safety Any injury or crash/accident, at any time of day: routes to unknown after_hours_dispatch
-    lint route:dispatch: +16145550199 not wired or listed
-home-services compiled run 1: retell 7/10 in 90.9s
-home-services compiled run 2: retell 8/10 in 45.8s
-home-services compiled run 3: retell 8/10 in 61.2s
-home-services template run 1: retell 8/10 in 45.8s
-specialty-pharmacy compiled run 1: retell 9/10 in 60.8s
-specialty-pharmacy compiled run 2: retell 8/10 in 45.6s
-specialty-pharmacy compiled run 3: retell 8/10 in 45.8s
-specialty-pharmacy template run 1: retell 7/10 in 45.7s
-freight-dispatch compiled run 1: retell 4/10 in 60.7s
-freight-dispatch compiled run 2: retell 4/10 in 105.9s
-freight-dispatch compiled run 3: retell 4/10 in 45.5s
-freight-dispatch template run 1: retell 9/10 in 45.7s
+home-services: spec $0.117 37.73s, 0 repairs, guard 0 problems, lint 12/12
+specialty-pharmacy: spec $0.119 37.81s, 0 repairs, guard 0 problems, lint 9/9
+freight-dispatch: spec $0.091 27.73s, 0 repairs, guard 0 problems, lint 12/12
+home-services compiled run 1: retell 8/10 in 60.9s
+home-services compiled run 2: retell 8/10 in 60.6s
+home-services compiled run 3: retell 9/10 in 45.8s
+home-services template run 1: retell 9/10 in 60.7s
+Traceback (most recent call last):
+  File "/home/runner/work/voice-agent-onboarding/voice-agent-onboarding/scripts/record.py", line 99, in <module>
+    main()
+  File "/home/runner/work/voice-agent-onboarding/voice-agent-onboarding/scripts/record.py", line 92, in main
+    run_setup(c, slug, "compiled", configs[slug]["compiled"], voice, a.runs, log, configs[slug]["spec"])
+  File "/home/runner/work/voice-agent-onboarding/voice-agent-onboarding/scripts/record.py", line 56, in run_setup
+    res = retell_ops.run_batch(c, ids["llm_id"], case_ids)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/voice-agent-onboarding/voice-agent-onboarding/onboard/retell_ops.py", line 67, in run_batch
+    b = _dump(c.tests.create_batch_test(response_engine={"type": "retell-llm", "llm_id": llm_id},
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/retell/resources/tests.py", line 90, in create_batch_test
+    return self._post(
+           ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/retell/_base_client.py", line 1278, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/retell/_base_client.py", line 1065, in request
+    raise self._make_status_error_from_response(err.response) from None
+retell.APIStatusError: Error code: 402 - {'status': 'error', 'message': 'Credit balance exhausted, please top up to continue.'}

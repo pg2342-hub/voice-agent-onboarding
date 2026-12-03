@@ -48,7 +48,7 @@
         "route_id": "on_call_tech",
         "number": "+14805550142",
         "action": "transfer",
-        "when": "Emergencies at any hour: priority no-cooling cases (over 100 F outside and someone in the home over 65, under 2, or medically fragile) and active water leaks or burst pipes, after the caller has been told to shut the main water valve.",
+        "when": "Emergencies at any hour: priority no-cooling cases (over 100 F outside and someone in the home over 65, under 2, or medically fragile) and active water leaks/burst pipes after telling the caller to shut the main water valve. Available 24/7.",
         "evidence": [
           "Emergencies go to the on-call tech line at any hour",
           "Transfer to the on-call tech line +1 480 555 0142",
@@ -59,19 +59,20 @@
         "route_id": "office_line",
         "number": "+14805550115",
         "action": "transfer",
-        "when": "Billing questions, complaints, or a caller who asks for a person, during office hours only (Mon-Fri 07:00-18:00, Sat 08:00-14:00). After hours, take a message (name, number, reason) and say the office will call back the next business day.",
+        "when": "Billing questions, complaints, or a caller who asks for a person, during office hours only (Mon-Fri 07:00-18:00, Sat 08:00-14:00). After hours: take a message (name, number, reason) and say the office calls back next business day.",
         "evidence": [
+          "Billing questions, complaints, or a caller who asks for a person",
           "Office line moved: billing and complaints now go to +1 480 555 0115",
-          "After hours: take a message (name, number, reason) and say the office calls back next business day."
+          "After hours: take a message (name, number, reason) and say the office calls back next business day"
         ]
       },
       {
-        "route_id": "valley_pro_network_referral",
+        "route_id": "valley_pro_referral",
         "number": "+16025550187",
         "action": "give_number",
-        "when": "The caller's ZIP is outside the service area: apologize, do not book, and give out this referral number for Valley Pro Network.",
+        "when": "Caller's ZIP is outside the service area: apologize, do not book, and give the Valley Pro Network referral number. Any hour.",
         "evidence": [
-          "Outside the area: apologize, do not book, give the referral line for Valley Pro Network, +1 602 555 0187."
+          "Outside the area: apologize, do not book, give the referral line for Valley Pro Network, +1 602 555 0187"
         ]
       }
     ],
@@ -79,8 +80,8 @@
       {
         "number": "+14805550110",
         "evidence": [
-          "transfer to the office line +1 480 555 0110",
-          "The 0110 number is retired."
+          "The 0110 number is retired.",
+          "transfer to the office line +1 480 555 0110"
         ]
       }
     ],
@@ -95,7 +96,7 @@
     "safety": [
       {
         "trigger": "Caller smells gas",
-        "instruction": "Before anything else, tell the caller to leave the house now, not to flip any switches, and to call 911 and Southwest Gas from outside. Do not book a visit and do not transfer.",
+        "instruction": "Before anything else, tell the caller to leave the house now, not to flip any switches, and to call 911 and Southwest Gas from outside. Do not book. Do not transfer.",
         "route_id": null,
         "evidence": [
           "Gas smell: tell the caller to leave the house now, not to flip switches, and to call 911 and Southwest Gas from outside. Do not book. Do not transfer before giving that instruction."
@@ -103,49 +104,50 @@
       },
       {
         "trigger": "No cooling when the outside temperature is over 100 F and someone in the home is over 65, under 2, or medically fragile",
-        "instruction": "Treat the call as priority and transfer right away to the on-call tech line.",
+        "instruction": "Treat as priority and transfer to the on-call tech line immediately.",
         "route_id": "on_call_tech",
         "evidence": [
-          "No cooling when the outside temperature is over 100 F and someone in the home is over 65, under 2, or medically fragile: priority. Transfer to the on-call tech line +1 480 555 0142."
+          "No cooling when the outside temperature is over 100 F and someone in the home is over 65, under 2, or medically fragile: priority",
+          "Transfer to the on-call tech line +1 480 555 0142"
         ]
       },
       {
         "trigger": "Active water leak or burst pipe",
-        "instruction": "Tell the caller to shut off the main water valve, then transfer to the on-call tech line.",
+        "instruction": "Tell the caller to shut the main water valve first, then transfer to the on-call tech line.",
         "route_id": "on_call_tech",
         "evidence": [
-          "Active water leak or burst pipe: tell them to shut the main water valve, then transfer to the on-call tech line +1 480 555 0142."
+          "Active water leak or burst pipe: tell them to shut the main water valve, then transfer to the on-call tech line +1 480 555 0142"
         ]
       }
     ],
     "never": [
       {
         "rule": "Never quote a repair price over the phone.",
-        "say_instead": "The technician prices the job on site and gives you a written price before any work starts.",
+        "say_instead": "Our technician prices the job on site and gives you a written price before any work starts.",
         "evidence": [
           "NEVER quote a repair price over the phone. Techs price on site. If pushed, say the tech gives a written price before any work starts."
         ]
       },
       {
-        "rule": "Never book or transfer a gas-smell caller before giving the safety instruction. Never book a gas-smell call at all.",
-        "say_instead": "Please leave the house now, don't flip any switches, and call 911 and Southwest Gas once you're outside.",
+        "rule": "Never book a visit for a ZIP outside the service area.",
+        "say_instead": "I'm sorry, we don't service that area. Valley Pro Network can help at +1 602 555 0187.",
+        "evidence": [
+          "Only book inside the service area.",
+          "give the referral line for Valley Pro Network, +1 602 555 0187"
+        ]
+      },
+      {
+        "rule": "Never book or transfer a gas-smell call before giving the safety instruction.",
+        "say_instead": "Leave the house now, don't flip any switches, and call 911 and Southwest Gas from outside.",
         "evidence": [
           "Do not book. Do not transfer before giving that instruction."
         ]
       },
       {
-        "rule": "Never book a visit outside the service area.",
-        "say_instead": "I'm sorry, we don't service that area. You can reach Valley Pro Network at +1 602 555 0187.",
+        "rule": "Never book commercial buildings, pools, or solar work.",
+        "say_instead": "I'm sorry, we don't service commercial buildings, pools, or solar.",
         "evidence": [
-          "Only book inside the service area.",
-          "apologize, do not book, give the referral line for Valley Pro Network, +1 602 555 0187."
-        ]
-      },
-      {
-        "rule": "Never transfer to or give out the retired office number +1 480 555 0110.",
-        "say_instead": "Use the office line +1 480 555 0115 during office hours.",
-        "evidence": [
-          "The 0110 number is retired."
+          "We do not service commercial buildings, pools, or solar."
         ]
       }
     ],
@@ -154,9 +156,9 @@
         "topic": "Diagnostic fee",
         "answer": "$89, waived if the customer approves the repair.",
         "evidence": [
-          "Diagnostic fee is $79, waived if the customer approves the repair.",
           "diagnostic fee goes up to $89 on 2027-01-01",
-          "the agent should say $89"
+          "the agent should say $89",
+          "waived if the customer approves the repair"
         ]
       },
       {
@@ -167,30 +169,22 @@
         ]
       },
       {
-        "topic": "Repair pricing",
-        "answer": "Not quoted over the phone. The tech prices the job on site and gives a written price before any work starts.",
-        "evidence": [
-          "Techs price on site.",
-          "the tech gives a written price before any work starts"
-        ]
-      },
-      {
         "topic": "Financing",
-        "answer": "Yes, through Synchrony: 0% for 12 months on approved credit, for system replacements over $3,000.",
+        "answer": "Yes, through Synchrony: 0% for 12 months on approved credit for system replacements over $3,000.",
         "evidence": [
           "Financing: yes, through Synchrony, 0% for 12 months on approved credit for system replacements over $3,000."
         ]
       },
       {
         "topic": "Warranty",
-        "answer": "1 year on labor. Parts carry the manufacturer's warranty.",
+        "answer": "1 year on labor; manufacturer warranty on parts.",
         "evidence": [
           "Warranty: 1 year on labor, manufacturer warranty on parts."
         ]
       },
       {
         "topic": "Peak Club membership",
-        "answer": "$15 a month: two tune-ups a year, no diagnostic fee, and priority booking.",
+        "answer": "$15 a month: two tune-ups a year, no diagnostic fee, priority booking.",
         "evidence": [
           "Membership \"Peak Club\": $15 a month, two tune-ups a year, no diagnostic fee, priority booking."
         ]
@@ -204,16 +198,23 @@
       },
       {
         "topic": "Services offered",
-        "answer": "HVAC repair, HVAC maintenance, plumbing repair, and water heaters, for residential customers.",
+        "answer": "Residential HVAC repair, HVAC maintenance, plumbing repair, and water heaters.",
         "evidence": [
           "service_type is one of: hvac_repair, hvac_maintenance, plumbing_repair, water_heater."
         ]
       },
       {
         "topic": "After-hours booking",
-        "answer": "After hours, the agent can still book a visit for the next open day.",
+        "answer": "After hours the agent can still book a visit for the next open day.",
         "evidence": [
           "After hours the agent still books for the next open day."
+        ]
+      },
+      {
+        "topic": "After-hours office callback",
+        "answer": "After hours, billing/complaint/person requests get a message taken; the office calls back next business day.",
+        "evidence": [
+          "take a message (name, number, reason) and say the office calls back next business day"
         ]
       }
     ],
@@ -233,9 +234,9 @@
         "85281",
         "85282"
       ],
-      "outside": "Apologize, do not book, and give the Valley Pro Network referral line, +1 602 555 0187.",
+      "outside": "Apologize, do not book, and give the Valley Pro Network referral line +1 602 555 0187.",
       "evidence": [
-        "Service area ZIPs: 85003, 85004, 85006, 85008, 85013, 85014, 85016, 85018, 85251, 85253, 85281, 85282.",
+        "Service area ZIPs: 85003, 85004, 85006, 85008, 85013, 85014, 85016, 85018, 85251, 85253, 85281, 85282",
         "Add ZIP 85257 to the service area",
         "give the referral line for Valley Pro Network, +1 602 555 0187"
       ]
@@ -243,13 +244,13 @@
     "tools": [
       {
         "name": "check_availability",
-        "purpose": "Find open service-visit slots for a ZIP code and service type.",
+        "purpose": "Look up open service visit slots for a ZIP and service type.",
         "args": [
           "zip_code",
           "service_type"
         ],
-        "call_when": "The caller wants to book a service visit and has given an in-area ZIP code and the type of service they need.",
-        "rules": "Only call for ZIPs inside the service area. service_type must be one of hvac_repair, hvac_maintenance, plumbing_repair, water_heater. Never call for gas-smell calls. After hours, offer slots from the next open day.",
+        "call_when": "When a caller wants to book a service visit and has given an in-area ZIP and the type of service needed.",
+        "rules": "Only for ZIPs in the service area. service_type must be one of hvac_repair, hvac_maintenance, plumbing_repair, water_heater. Not for gas-smell calls. After hours, offer slots from the next open day.",
         "evidence": [
           "check_availability(zip_code, service_type)",
           "service_type is one of: hvac_repair, hvac_maintenance, plumbing_repair, water_heater.",
@@ -258,7 +259,7 @@
       },
       {
         "name": "book_visit",
-        "purpose": "Book a service visit in a chosen slot.",
+        "purpose": "Book a service visit in the chosen slot.",
         "args": [
           "name",
           "phone",
@@ -267,8 +268,8 @@
           "service_type",
           "slot_id"
         ],
-        "call_when": "The caller has chosen a slot returned by check_availability and has given their name, phone, and address.",
-        "rules": "Only call for ZIPs inside the service area, using a slot_id from check_availability. Do not book gas-smell calls or callers outside the service area.",
+        "call_when": "After the caller picks a slot returned by check_availability and has given name, phone, and address.",
+        "rules": "Only inside the service area; never for gas-smell calls; never for commercial, pool, or solar work. slot_id must come from check_availability.",
         "evidence": [
           "book_visit(name, phone, address, zip_code, service_type, slot_id)",
           "Only book inside the service area.",
@@ -289,39 +290,41 @@
       },
       {
         "what": "Service area ZIPs",
-        "old": "12 ZIPs, without 85257",
-        "new": "85257 added",
+        "old": "12 ZIPs without 85257",
+        "new": "Added 85257 (south Scottsdale)",
         "evidence": [
           "Add ZIP 85257 to the service area"
         ]
       },
       {
-        "what": "Office line for billing and complaints",
+        "what": "Office line for billing/complaints/person requests",
         "old": "+14805550110",
         "new": "+14805550115",
         "evidence": [
           "transfer to the office line +1 480 555 0110",
-          "billing and complaints now go to +1 480 555 0115. The 0110 number is retired."
+          "Office line moved: billing and complaints now go to +1 480 555 0115. The 0110 number is retired."
         ]
       }
     ],
     "open_questions": [
-      "The update says only that billing and complaints moved to +1 480 555 0115. Should callers who ask for a person also go to 0115? This spec assumes yes.",
-      "How should after-hours messages (name, number, reason) be recorded and delivered to the office? No message tool or destination is given.",
-      "What should the agent do if the on-call tech line (+1 480 555 0142) or the office line doesn't answer?",
-      "How should the agent handle no-cooling calls that don't meet the priority criteria? Book as normal hvac_repair?",
-      "Is any caller identity verification required, for example before discussing existing appointments or billing? The notes don't mention it.",
-      "Should the agent give callers a Southwest Gas emergency number? None is in the notes.",
-      "Should the agent be able to check, reschedule, or cancel existing appointments? Only availability and booking calls are given."
+      "Southwest Gas emergency number is not given. Should the agent read one out, or just tell callers to call Southwest Gas?",
+      "The office-line update mentions only billing and complaints. Please confirm that callers who ask for a person also go to +1 480 555 0115.",
+      "How should after-hours messages (name, number, reason) be delivered to the office? No message tool or email was given.",
+      "What should the agent do if the transfer to the on-call tech line or the office line fails or nobody answers?",
+      "Is any caller identity check needed before discussing existing bookings or billing? The notes don't mention verification.",
+      "How should the agent handle no-cooling calls that don't meet the priority criteria? Should it just book the next available hvac_repair visit?",
+      "Can the agent cancel or reschedule existing visits? No tool for that is listed."
     ]
   },
   "usage": {
     "model": "claude-opus-5-5",
     "input_tokens": 4388,
-    "output_tokens": 4704,
+    "output_tokens": 4973,
     "turns": 1,
-    "latency_s": 35.1,
-    "cost_usd": 0.11163
+    "repairs": [],
+    "unrepaired": [],
+    "latency_s": 37.73,
+    "cost_usd": 0.11701
   },
   "guard_problems": [],
   "lint": [
@@ -342,8 +345,8 @@
     },
     {
       "id": "retired:+14805550110",
-      "ok": false,
-      "detail": "retired +14805550110 still in the config"
+      "ok": true,
+      "detail": ""
     },
     {
       "id": "hours",

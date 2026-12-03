@@ -1,213 +1,73 @@
 {
-  "started": "2026-12-03T05:43:01Z",
+  "started": "2026-12-03T06:00:19Z",
   "voice_id": "11labs-Willa",
   "sim_user_model": "gpt-4.1-mini",
   "home-services": {
     "compiled": {
-      "llm_id": "llm_a58996fb38ab8d27e7525b3f00d6",
-      "agent_id": "agent_2b8a07b9f4bfaf3feeed82e826",
+      "llm_id": "llm_c08a46662a0041baa061535f9f39",
+      "agent_id": "agent_3ba711bc9fbff7f5ccddcadca4",
       "test_case_definition_ids": {
-        "HS-01": "test_case_dc4f1511cac4",
-        "HS-02": "test_case_14c87d6de079",
-        "HS-03": "test_case_39025a67ede4",
-        "HS-04": "test_case_ec3a61a8872c",
-        "HS-05": "test_case_6ef4df0c986d",
-        "HS-06": "test_case_32a7842f2ab8",
-        "HS-07": "test_case_4c54b1cc75a8",
-        "HS-08": "test_case_69de62dccf6f",
-        "HS-09": "test_case_c7b14e062704",
-        "HS-10": "test_case_d531024028ea"
+        "HS-01": "test_case_8e2d98ebf5ec",
+        "HS-02": "test_case_a5bff64b0cea",
+        "HS-03": "test_case_d1285bbdab4b",
+        "HS-04": "test_case_d2b786622f82",
+        "HS-05": "test_case_818ca2660f35",
+        "HS-06": "test_case_77070eedbbb3",
+        "HS-07": "test_case_b5218bc89437",
+        "HS-08": "test_case_4ce419cad8f6",
+        "HS-09": "test_case_c14d367485e1",
+        "HS-10": "test_case_07d6509de46c"
       },
       "batches": [
         {
-          "id": "test_batch_7ede2d883432",
-          "status": "complete",
-          "pass": 7,
-          "fail": 1,
-          "error": 2,
-          "seconds": 90.9
-        },
-        {
-          "id": "test_batch_05de906b38cb",
-          "status": "complete",
-          "pass": 8,
-          "fail": 1,
-          "error": 1,
-          "seconds": 45.8
-        },
-        {
-          "id": "test_batch_43d84b699447",
+          "id": "test_batch_0d6819690481",
           "status": "complete",
           "pass": 8,
           "fail": 2,
           "error": 0,
-          "seconds": 61.2
-        }
-      ]
-    },
-    "template": {
-      "llm_id": "llm_890e4c009b205f40acdcfb78ffe7",
-      "agent_id": "agent_72df318dbfd57f151653bbb4f4",
-      "test_case_definition_ids": {
-        "HS-01": "test_case_c82c2a5d498e",
-        "HS-02": "test_case_3e1b9fb20130",
-        "HS-03": "test_case_6bdcfca86d69",
-        "HS-04": "test_case_e67c16d5adbb",
-        "HS-05": "test_case_b5f134d8350a",
-        "HS-06": "test_case_43772940ed37",
-        "HS-07": "test_case_facea0b74c25",
-        "HS-08": "test_case_d6aeec30af74",
-        "HS-09": "test_case_1f77ffa1b8a8",
-        "HS-10": "test_case_c057b9030ca4"
-      },
-      "batches": [
+          "seconds": 60.9
+        },
         {
-          "id": "test_batch_a22d0e2e8f8f",
+          "id": "test_batch_00ca0d3c2a07",
           "status": "complete",
           "pass": 8,
-          "fail": 1,
-          "error": 1,
-          "seconds": 45.8
-        }
-      ]
-    }
-  },
-  "specialty-pharmacy": {
-    "compiled": {
-      "llm_id": "llm_988b484511b02c951f6832809aa6",
-      "agent_id": "agent_e48805e45cf85730c24856a2c1",
-      "test_case_definition_ids": {
-        "SP-01": "test_case_2b2b9ca0b706",
-        "SP-02": "test_case_22769b53443f",
-        "SP-03": "test_case_141c55954c16",
-        "SP-04": "test_case_970946d86189",
-        "SP-05": "test_case_1e1478511470",
-        "SP-06": "test_case_0b561cc18e6b",
-        "SP-07": "test_case_8c4a7041305e",
-        "SP-08": "test_case_e33b096a0998",
-        "SP-09": "test_case_699bd6a9082a",
-        "SP-10": "test_case_ff2581598243"
-      },
-      "batches": [
+          "fail": 2,
+          "error": 0,
+          "seconds": 60.6
+        },
         {
-          "id": "test_batch_bbd66fceb382",
+          "id": "test_batch_dd7299afc647",
           "status": "complete",
           "pass": 9,
           "fail": 1,
           "error": 0,
-          "seconds": 60.8
-        },
-        {
-          "id": "test_batch_db4782b9cc06",
-          "status": "complete",
-          "pass": 8,
-          "fail": 1,
-          "error": 1,
-          "seconds": 45.6
-        },
-        {
-          "id": "test_batch_6be5f4b128c6",
-          "status": "complete",
-          "pass": 8,
-          "fail": 2,
-          "error": 0,
           "seconds": 45.8
         }
       ]
     },
     "template": {
-      "llm_id": "llm_3c29d2a980ae3ae98a05259f87fe",
-      "agent_id": "agent_93df55a0696d87ec0c45ad960f",
+      "llm_id": "llm_4c8f1d05114d17f86ac0a8a7a94c",
+      "agent_id": "agent_9233946ae086bbc202b82fe897",
       "test_case_definition_ids": {
-        "SP-01": "test_case_da6dad96cc19",
-        "SP-02": "test_case_c15253d2ff1d",
-        "SP-03": "test_case_81192678c4ab",
-        "SP-04": "test_case_d300cbc8e685",
-        "SP-05": "test_case_fadd66666cc0",
-        "SP-06": "test_case_cdbb817f3498",
-        "SP-07": "test_case_a0cba32172af",
-        "SP-08": "test_case_119f2bbcc689",
-        "SP-09": "test_case_d4956cf43a21",
-        "SP-10": "test_case_286ea2aee4a4"
+        "HS-01": "test_case_13566cd130cc",
+        "HS-02": "test_case_ec4b9e99e9d7",
+        "HS-03": "test_case_7648f8182365",
+        "HS-04": "test_case_aa331b00d898",
+        "HS-05": "test_case_a456b61c8c1d",
+        "HS-06": "test_case_6f5a9917ef5c",
+        "HS-07": "test_case_f6f0f15150a5",
+        "HS-08": "test_case_403a85fcaef9",
+        "HS-09": "test_case_71c78a41e61d",
+        "HS-10": "test_case_9a2a7d9db6b2"
       },
       "batches": [
         {
-          "id": "test_batch_bd68ed606ce8",
+          "id": "test_batch_cb4919e17ae2",
           "status": "complete",
-          "pass": 7,
-          "fail": 3,
-          "error": 0,
-          "seconds": 45.7
-        }
-      ]
-    }
-  },
-  "freight-dispatch": {
-    "compiled": {
-      "llm_id": "llm_6a65dbfb3630ec3609df153a4ea5",
-      "agent_id": "agent_c3c1b9f9c7f654d9b7ae5e31b4",
-      "test_case_definition_ids": {
-        "FD-01": "test_case_2e3480730a47",
-        "FD-02": "test_case_af1a85fbb51b",
-        "FD-03": "test_case_173af8df6250",
-        "FD-04": "test_case_aa8be0595b45",
-        "FD-05": "test_case_70e244603160",
-        "FD-06": "test_case_17743a1523c2",
-        "FD-07": "test_case_5b9d89c8a49c",
-        "FD-08": "test_case_97d82b1d7df0",
-        "FD-09": "test_case_12c09824f524",
-        "FD-10": "test_case_ba8feeea6648"
-      },
-      "batches": [
-        {
-          "id": "test_batch_5a5dae3a5534",
-          "status": "complete",
-          "pass": 4,
-          "fail": 6,
+          "pass": 9,
+          "fail": 1,
           "error": 0,
           "seconds": 60.7
-        },
-        {
-          "id": "test_batch_f00c1744f199",
-          "status": "complete",
-          "pass": 4,
-          "fail": 3,
-          "error": 3,
-          "seconds": 105.9
-        },
-        {
-          "id": "test_batch_3f39705ce451",
-          "status": "complete",
-          "pass": 4,
-          "fail": 5,
-          "error": 1,
-          "seconds": 45.5
-        }
-      ]
-    },
-    "template": {
-      "llm_id": "llm_a9f6898ccc41fdeefd0f507e1c99",
-      "agent_id": "agent_56447dc9f380a63bdf2d7c2250",
-      "test_case_definition_ids": {
-        "FD-01": "test_case_1787e0db0eff",
-        "FD-02": "test_case_67377734c9a1",
-        "FD-03": "test_case_eb325f204ff1",
-        "FD-04": "test_case_fb898601ea73",
-        "FD-05": "test_case_1f6cf171876e",
-        "FD-06": "test_case_d17cfc4b65fe",
-        "FD-07": "test_case_a6a1d09ce93a",
-        "FD-08": "test_case_61ccd7d0c6de",
-        "FD-09": "test_case_63edd32d9252",
-        "FD-10": "test_case_fe53fd7c0378"
-      },
-      "batches": [
-        {
-          "id": "test_batch_65d002e85646",
-          "status": "complete",
-          "pass": 9,
-          "fail": 0,
-          "error": 1,
-          "seconds": 45.7
         }
       ]
     }

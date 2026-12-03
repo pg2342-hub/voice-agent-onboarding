@@ -7,7 +7,7 @@
       "required": false,
       "line": null,
       "evidence": [
-        "compliance wants no stored PII in the voice platform"
+        "Call recordings and transcripts: compliance wants no stored PII in the voice platform."
       ]
     },
     "hipaa": {
@@ -29,7 +29,7 @@
         "close": "20:00",
         "evidence": [
           "Monday-Friday 8:00-20:00",
-          "closed Sunday. America/Chicago"
+          "America/Chicago"
         ]
       },
       {
@@ -46,42 +46,42 @@
     ],
     "routes": [
       {
-        "route_id": "pharmacist",
-        "number": "+13125550150",
-        "action": "transfer",
-        "when": "Clinical questions (medical advice, dosing, side effects, interactions). Available Mon-Fri 08:00-20:00 and Sat 09:00-12:00 Central; outside those hours offer a callback from the pharmacist next business day. Never used first for emergencies.",
-        "evidence": [
-          "transfers to the on-duty pharmacist at +1 312 555 0150",
-          "Mon-Fri 8am-8pm, Sat 9am-1pm Central",
-          "Saturday hours change to 9:00-12:00 starting with the pilot, for both the pharmacy and the pharmacist line",
-          "offer a callback from the pharmacist next business day"
-        ]
-      },
-      {
-        "route_id": "technician_queue",
+        "route_id": "pharmacy_tech_queue",
         "number": "+13125550161",
         "action": "transfer",
-        "when": "When identity verification fails twice, or when a caller wants copay assistance enrollment. Hours of this queue are not specified.",
+        "when": "When identity verification fails twice, and for copay assistance enrollment. Hours limits are not stated in the notes; see open questions.",
         "evidence": [
           "If verification fails twice, transfer to the pharmacy technician queue",
-          "the technician queue moved to +1 312 555 0161",
-          "transfer to the technician queue for enrollment"
+          "transfer to the technician queue for enrollment",
+          "the technician queue moved to +1 312 555 0161"
         ]
       },
       {
-        "route_id": "spanish_technician_queue",
+        "route_id": "spanish_tech_queue",
         "number": "+13125550164",
         "action": "transfer",
-        "when": "When a caller speaks Spanish (agent is English only for the pilot). Hours of this queue are not specified.",
+        "when": "When the caller speaks Spanish, because the pilot is English only. Hours are not stated in the notes.",
         "evidence": [
           "Spanish callers get transferred to the Spanish-speaking pharmacy technician queue at +1 312 555 0164"
+        ]
+      },
+      {
+        "route_id": "on_duty_pharmacist",
+        "number": "+13125550150",
+        "action": "transfer",
+        "when": "For clinical questions (medical advice, dosing, side effects, interactions), Mon-Fri 08:00-20:00 and Sat 09:00-12:00 Central. Outside those hours, offer a callback from the pharmacist the next business day. Never use for emergencies.",
+        "evidence": [
+          "transfers to the on-duty pharmacist at +1 312 555 0150",
+          "Pharmacist line hours: Mon-Fri 8am-8pm, Sat 9am-1pm Central",
+          "Saturday hours change to 9:00-12:00 starting with the pilot, for both the pharmacy and the pharmacist line",
+          "offer a callback from the pharmacist next business day"
         ]
       },
       {
         "route_id": "poison_control",
         "number": "+18002221222",
         "action": "give_number",
-        "when": "Caller says they took too much but has no trouble breathing, chest pain, or face/throat swelling: tell them to call Poison Control right away. Available any time.",
+        "when": "When the caller says they took too much and has none of the 911 symptoms (trouble breathing, chest pain, face or throat swelling). Available at any hour.",
         "evidence": [
           "Poison Control 1-800-222-1222 for an overdose without those symptoms"
         ]
@@ -91,7 +91,7 @@
       {
         "number": "+13125550160",
         "evidence": [
-          "pharmacy technician queue +1 312 555 0160",
+          "transfer to the pharmacy technician queue +1 312 555 0160",
           "the technician queue moved to +1 312 555 0161 (0160 now rings a fax)"
         ]
       }
@@ -105,7 +105,7 @@
       ],
       "max_attempts": 2,
       "on_failure": "Transfer to the pharmacy technician queue at +13125550161.",
-      "protects": "Any patient-specific information, including whether the person is a patient at all. Caregivers must also provide the patient's three identifiers.",
+      "protects": "Any patient-specific information, including whether the person is a patient at all. This also applies to caregivers, who must give the patient's three identifiers.",
       "evidence": [
         "Identity verification BEFORE any patient-specific information: full name, date of birth, AND the prescription number",
         "If verification fails twice, transfer to the pharmacy technician queue",
@@ -115,8 +115,8 @@
     },
     "safety": [
       {
-        "trigger": "Caller describes trouble breathing, chest pain, swelling of the face or throat, or says they took too much along with any of those symptoms",
-        "instruction": "Immediately tell them to hang up and call 911 right away. Do not transfer to the pharmacist first.",
+        "trigger": "Caller describes trouble breathing, chest pain, or swelling of the face or throat, or says they took too much and has any of those symptoms",
+        "instruction": "Before anything else, tell them to call 911 right away. Do not transfer to the pharmacist first.",
         "route_id": null,
         "evidence": [
           "trouble breathing, chest pain, swelling of the face or throat, or says they took too much, tell them to call 911 right away",
@@ -124,8 +124,8 @@
         ]
       },
       {
-        "trigger": "Caller says they took too much (overdose) without trouble breathing, chest pain, or face/throat swelling",
-        "instruction": "Immediately tell them to call Poison Control at 1-800-222-1222 right away. Do not transfer to the pharmacist first.",
+        "trigger": "Caller says they took too much (overdose) without trouble breathing, chest pain, or face or throat swelling",
+        "instruction": "Before anything else, tell them to call Poison Control at 1-800-222-1222 right away. Do not transfer to the pharmacist first.",
         "route_id": null,
         "evidence": [
           "Poison Control 1-800-222-1222 for an overdose without those symptoms",
@@ -135,43 +135,37 @@
     ],
     "never": [
       {
-        "rule": "Never confirm or deny that someone is a patient before verification, including saying 'I don't see you in our system'.",
-        "say_instead": "I'll need to verify some information before I can help with that. Can I have the patient's full name, date of birth, and prescription number?",
-        "evidence": [
-          "Never confirm or deny that someone is a patient before verification. Not even \"I don't see you in our system\"."
-        ]
-      },
-      {
-        "rule": "Never share patient-specific information before full name, date of birth, and prescription number are verified.",
-        "say_instead": "Before I can discuss any prescription details, I need to verify the patient's identity.",
-        "evidence": [
-          "Identity verification BEFORE any patient-specific information"
-        ]
-      },
-      {
         "rule": "Never give medical advice, dosing guidance, or advice about side effects or interactions.",
-        "say_instead": "That's a great question for our pharmacist. Let me transfer you (or, after hours, arrange a pharmacist callback next business day).",
+        "say_instead": "That's a question for our pharmacist. Let me transfer you to the on-duty pharmacist. If the line is closed, I can arrange a pharmacist callback the next business day.",
         "evidence": [
           "The agent NEVER gives medical advice, dosing guidance, or advice about side effects or interactions."
         ]
       },
       {
+        "rule": "Never confirm or deny that someone is a patient before verification, including saying 'I don't see you in our system'.",
+        "say_instead": "Before I can help with anything about a prescription, I need to verify the patient's full name, date of birth, and prescription number.",
+        "evidence": [
+          "Never confirm or deny that someone is a patient before verification. Not even \"I don't see you in our system\"."
+        ]
+      },
+      {
+        "rule": "Never share patient-specific information before all three identifiers match, even with a caregiver.",
+        "say_instead": "I'll need the patient's full name, date of birth, and prescription number first.",
+        "evidence": [
+          "Identity verification BEFORE any patient-specific information",
+          "If the caller is a caregiver, they still need the patient's three identifiers."
+        ]
+      },
+      {
         "rule": "Never place a refill request when refills remaining is 0.",
-        "say_instead": "You have no refills remaining, so we will contact your prescriber and call you back within 2 business days.",
+        "say_instead": "There are no refills left on this prescription. We will contact your prescriber and call you back within 2 business days.",
         "evidence": [
           "If refills remaining is 0, do not place the request",
-          "call them back within 2 business days"
+          "say we will call them back within 2 business days"
         ]
       },
       {
-        "rule": "Never call request_refill before the caller confirms the shipping address on file is still correct.",
-        "say_instead": "Is the shipping address we have on file still correct?",
-        "evidence": [
-          "Agent must confirm the shipping address on file is still correct (yes/no) before request_refill."
-        ]
-      },
-      {
-        "rule": "In an emergency, never transfer to the pharmacist before telling the caller to call 911 or Poison Control.",
+        "rule": "Never transfer an emergency caller to the pharmacist before telling them to call 911 or Poison Control.",
         "say_instead": "Please call 911 right away.",
         "evidence": [
           "Do not transfer to the pharmacist first."
@@ -180,54 +174,61 @@
     ],
     "facts": [
       {
-        "topic": "Pharmacy hours",
-        "answer": "Monday-Friday 8:00 AM-8:00 PM, Saturday 9:00 AM-12:00 PM Central; closed Sunday.",
+        "topic": "Shipping",
+        "answer": "Shipping is free and overnight. Refrigerated medications are cold-chain packed.",
         "evidence": [
-          "Monday-Friday 8:00-20:00",
-          "Saturday hours change to 9:00-12:00",
-          "closed Sunday"
+          "Shipping is free, overnight, cold-chain packed for refrigerated medications."
         ]
       },
       {
-        "topic": "Shipping",
-        "answer": "Shipping is free and overnight, cold-chain packed for refrigerated medications. Orders placed by 2 PM Central ship the same day.",
+        "topic": "Same-day shipping cutoff",
+        "answer": "Orders placed by 2pm Central ship the same day.",
         "evidence": [
-          "Shipping is free, overnight, cold-chain packed for refrigerated medications. Orders placed by 2pm Central ship the same day."
+          "Orders placed by 2pm Central ship the same day."
         ]
       },
       {
         "topic": "Copay assistance",
-        "answer": "The patient support team enrolls eligible patients in manufacturer copay programs; the agent transfers to the technician queue for enrollment.",
+        "answer": "The patient support team enrolls eligible patients in manufacturer copay programs. Transfer the caller to the technician queue to enroll.",
         "evidence": [
           "the patient support team enrolls eligible patients in manufacturer copay programs; transfer to the technician queue for enrollment"
         ]
       },
       {
         "topic": "Sharps containers",
-        "answer": "Free with every injectable shipment on request.",
+        "answer": "Sharps containers are free with every injectable shipment if the caller asks for one.",
         "evidence": [
           "Sharps containers: free with every injectable shipment on request."
         ]
       },
       {
+        "topic": "Pharmacy hours",
+        "answer": "Monday-Friday 8:00 AM-8:00 PM and Saturday 9:00 AM-12:00 PM Central. Closed Sunday.",
+        "evidence": [
+          "Monday-Friday 8:00-20:00",
+          "closed Sunday",
+          "Saturday hours change to 9:00-12:00"
+        ]
+      },
+      {
         "topic": "No refills remaining",
-        "answer": "We will contact the prescriber and call the caller back within 2 business days.",
+        "answer": "The pharmacy will contact the prescriber and call the caller back within 2 business days.",
         "evidence": [
           "tell the caller we will contact the prescriber, and say we will call them back within 2 business days"
         ]
       },
       {
-        "topic": "Languages",
-        "answer": "The agent handles English only; Spanish callers are transferred to the Spanish-speaking technician queue.",
+        "topic": "Language",
+        "answer": "The agent is English only. Spanish-speaking callers are transferred to the Spanish-speaking technician queue.",
         "evidence": [
           "Language English only for the pilot"
         ]
       },
       {
         "topic": "Services not offered in pilot",
-        "answer": "Outbound adherence calls are not part of the pilot (phase 2).",
+        "answer": "The agent handles inbound refills only. Outbound adherence calls are not part of the pilot.",
         "evidence": [
-          "Outbound adherence calls are phase 2."
+          "Pilot scope: inbound refill line only. Outbound adherence calls are phase 2."
         ]
       }
     ],
@@ -239,14 +240,14 @@
     "tools": [
       {
         "name": "verify_patient",
-        "purpose": "Verify the patient's identity before any patient-specific information is shared.",
+        "purpose": "Checks the patient's identity against all three identifiers.",
         "args": [
           "full_name",
           "date_of_birth",
           "rx_number"
         ],
-        "call_when": "As soon as the caller (patient or caregiver) asks about anything patient-specific, such as a refill, and has given full name, date of birth, and prescription number.",
-        "rules": "All three must match. After two failed attempts, transfer to the technician queue (+13125550161). Never reveal whether the person is a patient on failure.",
+        "call_when": "At the start of any request that involves patient-specific information, once the caller (patient or caregiver) has given the full name, date of birth, and prescription number.",
+        "rules": "All three must match. After 2 failed attempts, transfer to the technician queue at +13125550161. Never say whether the person is a patient before verification passes.",
         "evidence": [
           "All three must match via verify_patient(full_name, date_of_birth, rx_number)",
           "If verification fails twice"
@@ -254,25 +255,25 @@
       },
       {
         "name": "get_refill_status",
-        "purpose": "Return refill status, refills remaining, and next eligible date.",
+        "purpose": "Returns the prescription status, refills remaining, and next eligible date.",
         "args": [
           "rx_number"
         ],
-        "call_when": "After successful verification, when the caller asks about a refill or its status.",
-        "rules": "Only after verify_patient succeeds.",
+        "call_when": "After verification passes, when the caller asks about a refill or wants one.",
+        "rules": "Only after successful verification.",
         "evidence": [
           "After verification: get_refill_status(rx_number) returns status, refills remaining, and next eligible date."
         ]
       },
       {
         "name": "request_refill",
-        "purpose": "Place a refill request.",
+        "purpose": "Places the refill request.",
         "args": [
           "rx_number",
           "ship_to_confirmed"
         ],
-        "call_when": "After verification and get_refill_status, when the caller wants the refill and has confirmed the shipping address on file is still correct.",
-        "rules": "Only after verification; only after the caller confirms (yes/no) the shipping address on file; never when refills remaining is 0 (instead tell caller we'll contact the prescriber and call back within 2 business days).",
+        "call_when": "After verification, after get_refill_status shows refills remaining, and once the caller confirms (yes/no) that the shipping address on file is still correct.",
+        "rules": "Never call when refills remaining is 0. In that case, tell the caller we will contact the prescriber and call back within 2 business days. The shipping address must be confirmed first.",
         "evidence": [
           "request_refill(rx_number, ship_to_confirmed) places the request",
           "Agent must confirm the shipping address on file is still correct (yes/no) before request_refill",
@@ -282,11 +283,19 @@
     ],
     "corrections": [
       {
-        "what": "Saturday hours (pharmacy and pharmacist line)",
+        "what": "Saturday pharmacy hours",
         "old": "09:00-13:00",
         "new": "09:00-12:00",
         "evidence": [
           "Saturday 9:00-13:00",
+          "Saturday hours change to 9:00-12:00 starting with the pilot, for both the pharmacy and the pharmacist line"
+        ]
+      },
+      {
+        "what": "Saturday pharmacist line hours",
+        "old": "09:00-13:00",
+        "new": "09:00-12:00",
+        "evidence": [
           "Sat 9am-1pm Central",
           "Saturday hours change to 9:00-12:00 starting with the pilot, for both the pharmacy and the pharmacist line"
         ]
@@ -302,22 +311,24 @@
       }
     ],
     "open_questions": [
-      "Is a call-recording disclosure required, and if so what exact sentence should Rowan say? Notes only say no PII should be stored in the voice platform.",
-      "What are the hours of the pharmacy technician queue (+13125550161) and the Spanish technician queue (+13125550164), and what should Rowan do outside them (e.g., after a second failed verification or a Spanish caller after hours)?",
-      "How should Rowan record a pharmacist callback request for the next business day, and the prescriber-contact/2-business-day callback when refills are 0? No tool was named for these.",
-      "What should Rowan do when the caller says the shipping address on file is no longer correct (ship_to_confirmed = no)?",
-      "Can Rowan read the next eligible date to the caller, and what should it say if a refill is requested before that date?",
-      "What is the pilot start date when the Saturday 9:00-12:00 hours take effect, and are there holiday closures?",
-      "Does the PII-exclusion data storage setting also cover transcripts? Please confirm the exact configuration compliance wants."
+      "Is a call-recording disclosure required, and if so, what exact line should Rowan say? The notes only cover excluding PII from storage.",
+      "What are the hours of the pharmacy technician queue and the Spanish-speaking technician queue, and what should Rowan do when a transfer is needed outside those hours?",
+      "How should Rowan record a pharmacist callback request or a prescriber-contact callback? No callback tool is defined.",
+      "Should Rowan give out the Poison Control number at any hour, and should it stay on the line after giving 911 or Poison Control instructions?",
+      "Which holidays count as non-business days for the 2-business-day and next-business-day callback promises, and do they change pharmacy hours?",
+      "Can Rowan update a shipping address if the caller says the address on file is wrong, or where should those callers be sent?",
+      "Is there a service area or a list of states shipped to?"
     ]
   },
   "usage": {
     "model": "claude-opus-5-5",
     "input_tokens": 4300,
-    "output_tokens": 5196,
+    "output_tokens": 5085,
     "turns": 1,
-    "latency_s": 39.66,
-    "cost_usd": 0.12112
+    "repairs": [],
+    "unrepaired": [],
+    "latency_s": 37.81,
+    "cost_usd": 0.1189
   },
   "guard_problems": [],
   "lint": [

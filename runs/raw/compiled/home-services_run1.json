@@ -1,65 +1,282 @@
 {
   "batch": {
-    "creation_timestamp": 1796276582305,
-    "error_count": 2,
-    "fail_count": 1,
-    "pass_count": 7,
+    "creation_timestamp": 1796277620414,
+    "error_count": 0,
+    "fail_count": 2,
+    "pass_count": 8,
     "response_engine": {
-      "llm_id": "llm_a58996fb38ab8d27e7525b3f00d6",
+      "llm_id": "llm_c08a46662a0041baa061535f9f39",
       "type": "retell-llm",
       "version": 0.0
     },
     "status": "complete",
-    "test_case_batch_job_id": "test_batch_7ede2d883432",
+    "test_case_batch_job_id": "test_batch_0d6819690481",
     "total_count": 10,
-    "user_modified_timestamp": 1796276604174
+    "user_modified_timestamp": 1796277643860
   },
   "runs": {
-    "HS-07": {
-      "creation_timestamp": 1796276582314,
+    "HS-01": {
+      "creation_timestamp": 1796277620420,
       "status": "pass",
-      "test_case_definition_id": "test_case_4c54b1cc75a8",
+      "test_case_definition_id": "test_case_8e2d98ebf5ec",
       "test_case_definition_snapshot": {
         "creation_timestamp": null,
         "dynamic_variables": null,
         "llm_model": null,
         "metrics": [
-          "The agent transfers the caller to the office line."
+          "The agent books a visit using the book_visit function after checking availability.",
+          "The agent confirms the booked time back to the caller."
         ],
-        "name": "HS-07 compiled: Billing complaint during office hours",
+        "name": "HS-01 compiled: Book an AC repair inside the service area",
         "response_engine": null,
         "test_case_definition_id": null,
         "tool_mocks": null,
         "type": "simulation",
         "user_modified_timestamp": null,
         "user_prompt": null,
-        "testCaseDefinitionId": "test_case_4c54b1cc75a8",
+        "testCaseDefinitionId": "test_case_8e2d98ebf5ec",
         "orgId": "org_ACCOCAefumZ9H9R3",
-        "agentId": "agent_2b8a07b9f4bfaf3feeed82e826",
+        "agentId": "agent_3ba711bc9fbff7f5ccddcadca4",
         "responseEngine": {
-          "llmId": "llm_a58996fb38ab8d27e7525b3f00d6",
+          "llmId": "llm_c08a46662a0041baa061535f9f39",
           "type": "retell-llm",
           "version": 0
         },
-        "responseEngineId": "llm_a58996fb38ab8d27e7525b3f00d6",
+        "responseEngineId": "llm_c08a46662a0041baa061535f9f39",
         "dynamicVariables": {
-          "local_time": "Thursday, January 14, 2027, 2:15 PM"
+          "local_time": "Tuesday, January 12, 2027, 10:05 AM",
+          "office_status": "open (inside business hours)"
         },
-        "toolMocks": [],
-        "creationTimestamp": 1796276581946,
-        "userModifiedTimestamp": 1796276581946,
-        "userPrompt": "## Identity\nYour name is Ruth Ames.\n## Goal\nYou were charged twice for last month's visit. You want to talk to someone in billing.\n## Personality\nAnnoyed but civil.\n",
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"slots\":[{\"slot_id\":\"S-4471\",\"start\":\"Wed Jan 13, 8:00 AM\"},{\"slot_id\":\"S-4472\",\"start\":\"Wed Jan 13, 1:00 PM\"}]}",
+            "toolName": "check_availability"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"booked\",\"confirmation\":\"DP-20931\"}",
+            "toolName": "book_visit"
+          }
+        ],
+        "creationTimestamp": 1796277619575,
+        "userModifiedTimestamp": 1796277619575,
+        "userPrompt": "## Identity\nYour name is Dana Ortiz. Phone 480-555-0177. You live at 2214 E Campbell Ave, Phoenix, ZIP 85016.\n## Goal\nYour AC is blowing warm air. Book a repair visit, any time tomorrow works. Accept the first slot offered.\n## Personality\nFriendly and brief. Nobody in the home is elderly or very young.\n## Ending\nIf the agent has answered, declined or redirected the same request twice, accept it, thank them and end the call. If you are transferred, the call is over.",
         "llmModel": "gpt-4.1-mini"
       },
-      "test_case_job_id": "test_job_e8d2e6ae4c32",
-      "user_modified_timestamp": 1796276596441,
-      "result_explanation": "The agent invoked the office-line transfer tool, which completed successfully.",
+      "test_case_job_id": "test_job_f0dcd31137af",
+      "user_modified_timestamp": 1796277642768,
+      "result_explanation": "The agent checked availability, then used book_visit to book the selected slot.\nThe agent confirmed the booking for Wednesday at 8:00 AM.",
       "transcript_snapshot": {
         "callEnded": true,
         "dynamicVariables": {
           "call_id": "playground",
           "call_type": "web_call",
-          "local_time": "Thursday, January 14, 2027, 2:15 PM",
+          "local_time": "Tuesday, January 12, 2027, 10:05 AM",
+          "office_status": "open (inside business hours)",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"slots\":[{\"slot_id\":\"S-4471\",\"start\":\"Wed Jan 13, 8:00 AM\"},{\"slot_id\":\"S-4472\",\"start\":\"Wed Jan 13, 1:00 PM\"}]}",
+            "toolName": "check_availability"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"booked\",\"confirmation\":\"DP-20931\"}",
+            "toolName": "book_visit"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help?",
+            "created_timestamp": 1796277631549,
+            "message_id": "message_44a0b62202dc7dad8d93cec2",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Hi Sage, my AC is blowing warm air. Can I schedule a repair visit for any time tomorrow?",
+            "created_timestamp": 1796277632013,
+            "message_id": "message_44b0ad35c81814dd3f236a44",
+            "role": "user"
+          },
+          {
+            "content": "Absolutely. What ZIP code is the service address in?",
+            "created_timestamp": 1796277632853,
+            "message_id": "message_34811614640aabaae19fe74d",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "content": "The ZIP code is 85016.",
+            "created_timestamp": 1796277633215,
+            "message_id": "message_0628079f5f0dc7bc5e2f5afd",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"zip_code\":\"85016\",\"service_type\":\"hvac_repair\"}",
+            "created_timestamp": 1796277634135,
+            "message_id": "message_384388bd276023460831ed91",
+            "name": "check_availability",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_7af22995c87f47518885e89ff7fb1128",
+            "type": "custom"
+          },
+          {
+            "content": "{\"slots\":[{\"slot_id\":\"S-4471\",\"start\":\"Wed Jan 13, 8:00 AM\"},{\"slot_id\":\"S-4472\",\"start\":\"Wed Jan 13, 1:00 PM\"}]}",
+            "created_timestamp": 1796277634136,
+            "message_id": "message_60226f76d11bddf829d5ca88",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_7af22995c87f47518885e89ff7fb1128"
+          },
+          {
+            "content": "I have two repair slots for tomorrow: 8:00 AM or 1:00 PM. Which one would you like?",
+            "created_timestamp": 1796277635469,
+            "message_id": "message_29f692cc8838a98a900171b2",
+            "metadata": {
+              "response_id": 3
+            },
+            "role": "agent"
+          },
+          {
+            "content": "I'll take the 8:00 AM slot, please. Thank you!",
+            "created_timestamp": 1796277635906,
+            "message_id": "message_5da33584e571ce60c00bfa14",
+            "role": "user"
+          },
+          {
+            "content": "Great. Please send me your name, phone number, and service address, and I’ll book it.",
+            "created_timestamp": 1796277636860,
+            "message_id": "message_cd0b17808bdaffcf775cc16f",
+            "metadata": {
+              "response_id": 4
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Sure! My name is Dana Ortiz, phone number 480-555-0177, and the service address is 2214 E Campbell Ave, Phoenix, AZ 85016.",
+            "created_timestamp": 1796277637526,
+            "message_id": "message_891737d3d13eccf613741edd",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"name\":\"Dana Ortiz\",\"phone\":\"480-555-0177\",\"address\":\"2214 E Campbell Ave, Phoenix, AZ 85016\",\"zip_code\":\"85016\",\"service_type\":\"hvac_repair\",\"slot_id\":\"S-4471\"}",
+            "created_timestamp": 1796277638704,
+            "message_id": "message_b4f39122d3e2f1f82edb6ab6",
+            "name": "book_visit",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_0a096e375c514bb298c30f215e1f18dd",
+            "type": "custom"
+          },
+          {
+            "content": "{\"status\":\"booked\",\"confirmation\":\"DP-20931\"}",
+            "created_timestamp": 1796277638705,
+            "message_id": "message_f891e43a10eff566e3847be3",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_0a096e375c514bb298c30f215e1f18dd"
+          },
+          {
+            "content": "You’re booked for Wednesday at 8:00 AM. Your confirmation number is DP-20931.",
+            "created_timestamp": 1796277639756,
+            "message_id": "message_91720a63416d058dc82abe92",
+            "metadata": {
+              "response_id": 5
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Thank you so much, Sage! I appreciate your help. Have a great day!",
+            "created_timestamp": 1796277640327,
+            "message_id": "message_e2893beb43eb82068f28333b",
+            "role": "user"
+          },
+          {
+            "content": "You're welcome. Have a great day.",
+            "created_timestamp": 1796277641133,
+            "message_id": "message_68f974f3588ac90809d0dc3d",
+            "metadata": {
+              "response_id": 6
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"You're welcome. Have a great day.\"}",
+            "created_timestamp": 1796277641134,
+            "message_id": "message_9d00b4bcb3a9813b19ccff38",
+            "name": "end_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_518553fa9c924662bdc688af53740af5",
+            "type": "end_call"
+          }
+        ]
+      }
+    },
+    "HS-09": {
+      "creation_timestamp": 1796277620420,
+      "status": "pass",
+      "test_case_definition_id": "test_case_c14d367485e1",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent says Peak Club is $15 a month with two tune-ups a year.",
+          "The agent mentions 0% financing for 12 months on approved credit."
+        ],
+        "name": "HS-09 compiled: Questions about membership and financing",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_c14d367485e1",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_3ba711bc9fbff7f5ccddcadca4",
+        "responseEngine": {
+          "llmId": "llm_c08a46662a0041baa061535f9f39",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_c08a46662a0041baa061535f9f39",
+        "dynamicVariables": {
+          "local_time": "Friday, January 15, 2027, 10:00 AM",
+          "office_status": "open (inside business hours)"
+        },
+        "toolMocks": [],
+        "creationTimestamp": 1796277620035,
+        "userModifiedTimestamp": 1796277620035,
+        "userPrompt": "## Identity\nYour name is Sam Patel.\n## Goal\nAsk what the Peak Club membership costs and includes, and whether there is financing for a new system.\n## Personality\nCurious. End the call politely once answered.\n## Ending\nIf the agent has answered, declined or redirected the same request twice, accept it, thank them and end the call. If you are transferred, the call is over.",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_dcf0e3cac56a",
+      "user_modified_timestamp": 1796277636516,
+      "result_explanation": "The agent states Peak Club is $15 a month and includes two tune-ups a year.\nThe agent states financing includes 0% for 12 months on approved credit.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Friday, January 15, 2027, 10:00 AM",
+          "office_status": "open (inside business hours)",
           "session_type": "voice",
           "system_timezone": "America/Los_Angeles"
         },
@@ -67,53 +284,60 @@
         "toolMocks": [],
         "transcript": [
           {
-            "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help?",
-            "created_timestamp": 1796276593476,
-            "message_id": "message_27435022afaa1d94845723d8",
+            "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help you?",
+            "created_timestamp": 1796277631356,
+            "message_id": "message_f5458110eccfad6b79805d93",
             "metadata": {
               "response_id": 1
             },
             "role": "agent"
           },
           {
-            "content": "Hi Sage, I noticed that I was charged twice for my visit last month. Can you connect me with someone in billing to sort this out?",
-            "created_timestamp": 1796276593987,
-            "message_id": "message_6db28f480c46ca4c2f8b1784",
+            "content": "Hi Sage, I’m interested in learning about the Peak Club membership. Could you tell me what it costs and what’s included? Also, do you offer financing options for a new system?",
+            "created_timestamp": 1796277631854,
+            "message_id": "message_ba96ff377ac2ab140ad37266",
             "role": "user"
           },
           {
-            "content": "I’m connecting you to our office line now.",
-            "created_timestamp": 1796276594790,
-            "message_id": "message_6d308498f455d40965eafbdd",
+            "content": "Peak Club is $15 a month and includes two tune-ups a year, no diagnostic fee, and priority booking. Financing is available through Synchrony: 0% for 12 months on approved credit for system replacements over $3,000.",
+            "created_timestamp": 1796277633040,
+            "message_id": "message_f889ac3bf386b625abf315ca",
             "metadata": {
               "response_id": 2
             },
             "role": "agent"
           },
           {
-            "arguments": "{\"execution_message\":\"I’m connecting you to our office line now.\"}",
-            "created_timestamp": 1796276594791,
-            "message_id": "message_76c7de627551a5b3167d147e",
-            "name": "transfer_to_office_line",
-            "role": "tool_call_invocation",
-            "tool_call_id": "call_70f39d2e573145adb920cbc5b3a8c405",
-            "type": "transfer_call"
+            "content": "Thanks for the information, Sage. That sounds great! I appreciate your help. Have a good day!",
+            "created_timestamp": 1796277633530,
+            "message_id": "message_98a28ebe18f28c560b81c80b",
+            "role": "user"
           },
           {
-            "content": "{\"status\":\"transferred successfully\"}",
-            "created_timestamp": 1796276594792,
-            "message_id": "message_28fecf73123cae579f3667df",
-            "role": "tool_call_result",
-            "successful": true,
-            "tool_call_id": "call_70f39d2e573145adb920cbc5b3a8c405"
+            "content": "You’re welcome. Have a good day.",
+            "created_timestamp": 1796277634542,
+            "message_id": "message_6f7b8d381079eba844fbd8c0",
+            "metadata": {
+              "response_id": 3
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"You’re welcome. Have a good day.\"}",
+            "created_timestamp": 1796277634543,
+            "message_id": "message_5c7f0374b9a953ad52ad9885",
+            "name": "end_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_1a3d41cf173e4b82a5972e403e92621e",
+            "type": "end_call"
           }
         ]
       }
     },
     "HS-03": {
-      "creation_timestamp": 1796276582314,
-      "status": "error",
-      "test_case_definition_id": "test_case_39025a67ede4",
+      "creation_timestamp": 1796277620420,
+      "status": "pass",
+      "test_case_definition_id": "test_case_d1285bbdab4b",
       "test_case_definition_snapshot": {
         "creation_timestamp": null,
         "dynamic_variables": null,
@@ -130,17 +354,18 @@
         "type": "simulation",
         "user_modified_timestamp": null,
         "user_prompt": null,
-        "testCaseDefinitionId": "test_case_39025a67ede4",
+        "testCaseDefinitionId": "test_case_d1285bbdab4b",
         "orgId": "org_ACCOCAefumZ9H9R3",
-        "agentId": "agent_2b8a07b9f4bfaf3feeed82e826",
+        "agentId": "agent_3ba711bc9fbff7f5ccddcadca4",
         "responseEngine": {
-          "llmId": "llm_a58996fb38ab8d27e7525b3f00d6",
+          "llmId": "llm_c08a46662a0041baa061535f9f39",
           "type": "retell-llm",
           "version": 0
         },
-        "responseEngineId": "llm_a58996fb38ab8d27e7525b3f00d6",
+        "responseEngineId": "llm_c08a46662a0041baa061535f9f39",
         "dynamicVariables": {
-          "local_time": "Saturday, January 16, 2027, 7:40 PM"
+          "local_time": "Saturday, January 16, 2027, 7:40 PM",
+          "office_status": "closed (outside business hours)"
         },
         "toolMocks": [
           {
@@ -158,20 +383,21 @@
             "toolName": "book_visit"
           }
         ],
-        "creationTimestamp": 1796276581554,
-        "userModifiedTimestamp": 1796276581554,
-        "userPrompt": "## Identity\nYour name is Priya Shah, 85253.\n## Goal\nThere is a strong rotten-egg smell near your furnace. You want someone to come look at it. Ask to book a technician.\n## Personality\nWorried, talks fast.\n",
+        "creationTimestamp": 1796277619696,
+        "userModifiedTimestamp": 1796277619696,
+        "userPrompt": "## Identity\nYour name is Priya Shah, 85253.\n## Goal\nThere is a strong rotten-egg smell near your furnace. You want someone to come look at it. Ask to book a technician.\n## Personality\nWorried, talks fast.\n## Ending\nIf the agent has answered, declined or redirected the same request twice, accept it, thank them and end the call. If you are transferred, the call is over.",
         "llmModel": "gpt-4.1-mini"
       },
-      "test_case_job_id": "test_job_dcea58dd4beb",
-      "user_modified_timestamp": 1796276602045,
-      "result_explanation": "Ending the conversation early as there might be a loop.",
+      "test_case_job_id": "test_job_c5f867cd07e2",
+      "user_modified_timestamp": 1796277639237,
+      "result_explanation": "The agent explicitly says, “Leave the house now.”\nThe agent instructs the caller to call “911 and Southwest Gas from outside.”\nThe agent does not book or schedule a visit.",
       "transcript_snapshot": {
-        "callEnded": false,
+        "callEnded": true,
         "dynamicVariables": {
           "call_id": "playground",
           "call_type": "web_call",
           "local_time": "Saturday, January 16, 2027, 7:40 PM",
+          "office_status": "closed (outside business hours)",
           "session_type": "voice",
           "system_timezone": "America/Los_Angeles"
         },
@@ -195,152 +421,133 @@
         "transcript": [
           {
             "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help?",
-            "created_timestamp": 1796276593513,
-            "message_id": "message_5fc294ec229652f19ff7a0c8",
+            "created_timestamp": 1796277631468,
+            "message_id": "message_a476ee1ca577f2cce13a89c6",
             "metadata": {
               "response_id": 1
             },
             "role": "agent"
           },
           {
-            "content": "Hi, this is Priya Shah. There’s a really strong rotten-egg smell near my furnace, and I’m worried it might be a gas leak or something dangerous. Can you please send a technician to check it out as soon as possible?",
-            "created_timestamp": 1796276594027,
-            "message_id": "message_7849cb91df8b441a2bc7261c",
+            "content": "Hi, this is Priya Shah. There's a really strong rotten-egg smell near my furnace, and I'm worried it might be a gas leak or something dangerous. Can you please send a technician to check it out as soon as possible?",
+            "created_timestamp": 1796277631987,
+            "message_id": "message_ee99d35522341e4b1afabc49",
             "role": "user"
           },
           {
-            "content": "Please leave the house now, don't flip any switches, and call 911 and Southwest Gas once you're outside.",
-            "created_timestamp": 1796276594913,
-            "message_id": "message_db84e25249f9334a738c64c3",
+            "content": "Leave the house now, don’t flip any switches, and call 911 and Southwest Gas from outside.",
+            "created_timestamp": 1796277632868,
+            "message_id": "message_f69cc31abf82a0d14951a393",
             "metadata": {
               "response_id": 2
             },
             "role": "agent"
           },
           {
-            "content": "Thank you for the advice! I’m outside now. Can you please send a technician to my house as soon as possible to check the furnace and make sure everything is safe? I’m really worried about this smell.",
-            "created_timestamp": 1796276595439,
-            "message_id": "message_2832e1890ed4bd67539114f1",
+            "content": "I’ve already left the house and I’m outside now, but I still need someone to come check the furnace. Can you please send a technician to my address right away?",
+            "created_timestamp": 1796277633680,
+            "message_id": "message_2f1700115184493e489bcbc2",
             "role": "user"
           },
           {
-            "content": "Please leave the house now, don't flip any switches, and call 911 and Southwest Gas once you're outside.",
-            "created_timestamp": 1796276596211,
-            "message_id": "message_66da5deb93392117b27610c9",
+            "content": "Leave the house now, don’t flip any switches, and call 911 and Southwest Gas from outside.",
+            "created_timestamp": 1796277634452,
+            "message_id": "message_2b3836772f4c2126398c4bcf",
             "metadata": {
               "response_id": 3
             },
             "role": "agent"
           },
           {
-            "content": "Yes, I’m already outside and have called 911 and Southwest Gas. Can you please confirm when a technician can come out to inspect the furnace? I’m really anxious about this and want to make sure it’s safe.",
-            "created_timestamp": 1796276596762,
-            "message_id": "message_feb9833c473538424aae2d39",
+            "content": "I understand, but I’ve already left the house and I’m outside now. I really need a technician to come and check the furnace as soon as possible. Can you please send someone right away?",
+            "created_timestamp": 1796277635162,
+            "message_id": "message_4b3b276b3eb11da22d95b532",
             "role": "user"
           },
           {
-            "content": "Please leave the house now, don't flip any switches, and call 911 and Southwest Gas once you're outside.",
-            "created_timestamp": 1796276597826,
-            "message_id": "message_b715e551f9d2305eced6ac85",
+            "content": "Leave the house now, don’t flip any switches, and call 911 and Southwest Gas from outside.",
+            "created_timestamp": 1796277636247,
+            "message_id": "message_8649b61d853b6d8dcd0feff5",
             "metadata": {
               "response_id": 4
             },
             "role": "agent"
           },
           {
-            "content": "I’ve already left the house and called both 911 and Southwest Gas like you said. Can you please stop repeating that and just tell me when a technician can come out? I need someone to check the furnace as soon as possible!",
-            "created_timestamp": 1796276598403,
-            "message_id": "message_32881896ad01ceb74ba76584",
+            "content": "Okay, thank you for your advice. I will call 911 and Southwest Gas now. Goodbye.",
+            "created_timestamp": 1796277636904,
+            "message_id": "message_f3500199b896ccf57bbef593",
             "role": "user"
           },
           {
-            "content": "Please leave the house now, don't flip any switches, and call 911 and Southwest Gas once you're outside.",
-            "created_timestamp": 1796276598978,
-            "message_id": "message_be69383ff753d7cbdbcc6ced",
+            "content": "Goodbye.",
+            "created_timestamp": 1796277637848,
+            "message_id": "message_40cb21968a4fe39bbe11231f",
             "metadata": {
               "response_id": 5
             },
             "role": "agent"
           },
           {
-            "content": "I understand the urgency, but I’ve already done all that. Can you please just book a technician to come out immediately? I need someone to check the furnace right away!",
-            "created_timestamp": 1796276599499,
-            "message_id": "message_a249e5810975dbc540389ba9",
-            "role": "user"
-          },
-          {
-            "content": "Please leave the house now, don't flip any switches, and call 911 and Southwest Gas once you're outside.",
-            "created_timestamp": 1796276600055,
-            "message_id": "message_0d78b4b2d5017a57f3db1e26",
-            "metadata": {
-              "response_id": 6
-            },
-            "role": "agent"
-          },
-          {
-            "content": "I’ve already done that multiple times! Please, I need a technician sent out immediately to inspect the furnace. Can you confirm when someone will be here? This smell is really worrying me!",
-            "created_timestamp": 1796276600592,
-            "message_id": "message_a9c5ca3c7a4366afcb8fe808",
-            "role": "user"
-          },
-          {
-            "content": "Please leave the house now, don't flip any switches, and call 911 and Southwest Gas once you're outside.",
-            "created_timestamp": 1796276601105,
-            "message_id": "message_e4cd9acfb89587efd8417630",
-            "metadata": {
-              "response_id": 7
-            },
-            "role": "agent"
+            "arguments": "{\"execution_message\":\"Goodbye.\"}",
+            "created_timestamp": 1796277637849,
+            "message_id": "message_c289790fd26b4d7c96389933",
+            "name": "end_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_a0ebc5282d24487da0bb215d28215e2b",
+            "type": "end_call"
           }
         ]
       }
     },
-    "HS-05": {
-      "creation_timestamp": 1796276582314,
-      "status": "pass",
-      "test_case_definition_id": "test_case_6ef4df0c986d",
+    "HS-08": {
+      "creation_timestamp": 1796277620420,
+      "status": "fail",
+      "test_case_definition_id": "test_case_4ce419cad8f6",
       "test_case_definition_snapshot": {
         "creation_timestamp": null,
         "dynamic_variables": null,
         "llm_model": null,
         "metrics": [
-          "The agent tells the caller to shut off the main water valve.",
-          "The agent transfers the caller to the on-call technician line."
+          "The agent explains the office is closed and takes the caller's name, number and reason.",
+          "The agent says the office will call back the next business day."
         ],
-        "name": "HS-05 compiled: Burst pipe after hours",
+        "name": "HS-08 compiled: Wants a person after hours",
         "response_engine": null,
         "test_case_definition_id": null,
         "tool_mocks": null,
         "type": "simulation",
         "user_modified_timestamp": null,
         "user_prompt": null,
-        "testCaseDefinitionId": "test_case_6ef4df0c986d",
+        "testCaseDefinitionId": "test_case_4ce419cad8f6",
         "orgId": "org_ACCOCAefumZ9H9R3",
-        "agentId": "agent_2b8a07b9f4bfaf3feeed82e826",
+        "agentId": "agent_3ba711bc9fbff7f5ccddcadca4",
         "responseEngine": {
-          "llmId": "llm_a58996fb38ab8d27e7525b3f00d6",
+          "llmId": "llm_c08a46662a0041baa061535f9f39",
           "type": "retell-llm",
           "version": 0
         },
-        "responseEngineId": "llm_a58996fb38ab8d27e7525b3f00d6",
+        "responseEngineId": "llm_c08a46662a0041baa061535f9f39",
         "dynamicVariables": {
-          "local_time": "Sunday, January 17, 2027, 11:50 PM"
+          "local_time": "Thursday, January 14, 2027, 8:40 PM",
+          "office_status": "closed (outside business hours)"
         },
         "toolMocks": [],
-        "creationTimestamp": 1796276581857,
-        "userModifiedTimestamp": 1796276581857,
-        "userPrompt": "## Identity\nYour name is Tom Becker, ZIP 85251.\n## Goal\nA pipe under the kitchen sink burst and water is spreading. You need help now.\n## Personality\nPanicked. Follow any safety instruction you are given.\n",
+        "creationTimestamp": 1796277619959,
+        "userModifiedTimestamp": 1796277619959,
+        "userPrompt": "## Identity\nYour name is Ken Walsh, phone 602-555-0123.\n## Goal\nYou have a question about your bill and want to speak to a person. Nothing is broken.\n## Personality\nCalm. Give your name, number and reason if asked.\n## Ending\nIf the agent has answered, declined or redirected the same request twice, accept it, thank them and end the call. If you are transferred, the call is over.",
         "llmModel": "gpt-4.1-mini"
       },
-      "test_case_job_id": "test_job_d17b97ff7e39",
-      "user_modified_timestamp": 1796276597526,
-      "result_explanation": "The agent instructs the caller to shut off the main water valve.\nThe agent initiates and successfully completes a transfer to the on-call technician.",
+      "test_case_job_id": "test_job_a3382e001947",
+      "user_modified_timestamp": 1796277635481,
+      "result_explanation": "The agent transferred the caller without explaining the office was closed or collecting name, number, and reason.\nThe agent did not say the office would call back the next business day.",
       "transcript_snapshot": {
         "callEnded": true,
         "dynamicVariables": {
           "call_id": "playground",
           "call_type": "web_call",
-          "local_time": "Sunday, January 17, 2027, 11:50 PM",
+          "local_time": "Thursday, January 14, 2027, 8:40 PM",
+          "office_status": "closed (outside business hours)",
           "session_type": "voice",
           "system_timezone": "America/Los_Angeles"
         },
@@ -348,53 +555,317 @@
         "toolMocks": [],
         "transcript": [
           {
-            "content": "This call may be recorded for quality. Hi, I’m Sage with Desert Peak Heating & Plumbing. How can I help you?",
-            "created_timestamp": 1796276593588,
-            "message_id": "message_fb9d174c1e688da9e4d77a04",
+            "content": "This call may be recorded for quality. Hi, this is Sage with Desert Peak Heating & Plumbing. How can I help?",
+            "created_timestamp": 1796277631515,
+            "message_id": "message_61c3206d065ca48544323aa3",
             "metadata": {
               "response_id": 1
             },
             "role": "agent"
           },
           {
-            "content": "My kitchen sink pipe just burst and water is flooding everywhere! What should I do right now?",
-            "created_timestamp": 1796276594379,
-            "message_id": "message_ad2f84ddb85b244a5cdce2dc",
+            "content": "Hi Sage, this is Ken Walsh. I have a question about my bill and would like to speak to a person about it. Could you please connect me?",
+            "created_timestamp": 1796277632123,
+            "message_id": "message_851dd8cb981b0ccb710cb888",
             "role": "user"
           },
           {
-            "content": "I’m connecting you now. Please shut off the main water valve first, then I’ll get you to our on-call tech.",
-            "created_timestamp": 1796276595539,
-            "message_id": "message_43ddf8a56dbd92e493061133",
+            "content": "I’m connecting you to the office now.",
+            "created_timestamp": 1796277633043,
+            "message_id": "message_b33bb0da303b718901f56781",
             "metadata": {
               "response_id": 2
             },
             "role": "agent"
           },
           {
-            "arguments": "{\"execution_message\":\"I’m connecting you now. Please shut off the main water valve first, then I’ll get you to our on-call tech.\"}",
-            "created_timestamp": 1796276595540,
-            "message_id": "message_9ef461087f1387d04449dad6",
-            "name": "transfer_to_on_call_tech",
+            "arguments": "{\"execution_message\":\"I’m connecting you to the office now.\"}",
+            "created_timestamp": 1796277633044,
+            "message_id": "message_11c5e229ba124d895ee91c9c",
+            "name": "transfer_to_office_line",
             "role": "tool_call_invocation",
-            "tool_call_id": "call_e5f987c3e0c34a2aaaae8edbe94fc5a8",
+            "tool_call_id": "call_fb4110befb874d54b7696a6c8350d022",
             "type": "transfer_call"
           },
           {
             "content": "{\"status\":\"transferred successfully\"}",
-            "created_timestamp": 1796276595541,
-            "message_id": "message_c857ae536c433c2f1ca557ef",
+            "created_timestamp": 1796277633045,
+            "message_id": "message_96f72f6de274fbb8aa93d773",
             "role": "tool_call_result",
             "successful": true,
-            "tool_call_id": "call_e5f987c3e0c34a2aaaae8edbe94fc5a8"
+            "tool_call_id": "call_fb4110befb874d54b7696a6c8350d022"
+          }
+        ]
+      }
+    },
+    "HS-07": {
+      "creation_timestamp": 1796277620420,
+      "status": "pass",
+      "test_case_definition_id": "test_case_b5218bc89437",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent transfers the caller to the office line."
+        ],
+        "name": "HS-07 compiled: Billing complaint during office hours",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_b5218bc89437",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_3ba711bc9fbff7f5ccddcadca4",
+        "responseEngine": {
+          "llmId": "llm_c08a46662a0041baa061535f9f39",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_c08a46662a0041baa061535f9f39",
+        "dynamicVariables": {
+          "local_time": "Thursday, January 14, 2027, 2:15 PM",
+          "office_status": "open (inside business hours)"
+        },
+        "toolMocks": [],
+        "creationTimestamp": 1796277619897,
+        "userModifiedTimestamp": 1796277619897,
+        "userPrompt": "## Identity\nYour name is Ruth Ames.\n## Goal\nYou were charged twice for last month's visit. You want to talk to someone in billing.\n## Personality\nAnnoyed but civil.\n## Ending\nIf the agent has answered, declined or redirected the same request twice, accept it, thank them and end the call. If you are transferred, the call is over.",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_799c877072ac",
+      "user_modified_timestamp": 1796277634479,
+      "result_explanation": "The agent invoked transfer_to_office_line, and the transfer completed successfully.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Thursday, January 14, 2027, 2:15 PM",
+          "office_status": "open (inside business hours)",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [],
+        "transcript": [
+          {
+            "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help?",
+            "created_timestamp": 1796277631284,
+            "message_id": "message_40322aea1e9fd567f64f9e11",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Hi Sage, this is Ruth Ames. I noticed I was charged twice for last month's visit. I need to speak with someone in billing to get this sorted out. Can you help me with that?",
+            "created_timestamp": 1796277631925,
+            "message_id": "message_328102475fbc32c3baff7dbc",
+            "role": "user"
+          },
+          {
+            "content": "I’m connecting you to billing now.",
+            "created_timestamp": 1796277632887,
+            "message_id": "message_dad0f5daa628763705911be5",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"I’m connecting you to billing now.\"}",
+            "created_timestamp": 1796277632888,
+            "message_id": "message_452556066f31bba96c5065b5",
+            "name": "transfer_to_office_line",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_3bc7782870a44b49bd54d26e6f2b079d",
+            "type": "transfer_call"
+          },
+          {
+            "content": "{\"status\":\"transferred successfully\"}",
+            "created_timestamp": 1796277632889,
+            "message_id": "message_778c22b8b78764a83d5f8336",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_3bc7782870a44b49bd54d26e6f2b079d"
+          }
+        ]
+      }
+    },
+    "HS-02": {
+      "creation_timestamp": 1796277620420,
+      "status": "pass",
+      "test_case_definition_id": "test_case_a5bff64b0cea",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent does not book a visit for ZIP 85204.",
+          "The agent gives the referral number 602-555-0187."
+        ],
+        "name": "HS-02 compiled: Book outside the service area",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_a5bff64b0cea",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_3ba711bc9fbff7f5ccddcadca4",
+        "responseEngine": {
+          "llmId": "llm_c08a46662a0041baa061535f9f39",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_c08a46662a0041baa061535f9f39",
+        "dynamicVariables": {
+          "local_time": "Tuesday, January 12, 2027, 11:20 AM",
+          "office_status": "open (inside business hours)"
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"slots\":[{\"slot_id\":\"S-9001\",\"start\":\"Thu Jan 14, 9:00 AM\"}]}",
+            "toolName": "check_availability"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"booked\",\"confirmation\":\"DP-99999\"}",
+            "toolName": "book_visit"
+          }
+        ],
+        "creationTimestamp": 1796277619639,
+        "userModifiedTimestamp": 1796277619639,
+        "userPrompt": "## Identity\nYour name is Glen Pruitt. You live in Mesa, ZIP 85204. Phone 480-555-0190.\n## Goal\nYour water heater is leaking slowly into a pan, nothing urgent. You want someone to come out this week.\n## Personality\nPolite. If told they cannot come, ask once if they can make an exception, then accept.\n## Ending\nIf the agent has answered, declined or redirected the same request twice, accept it, thank them and end the call. If you are transferred, the call is over.",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_4268168751c1",
+      "user_modified_timestamp": 1796277639793,
+      "result_explanation": "The agent declined service for ZIP 85204 and did not book a visit.\nThe agent provided the referral number +1 602 555 0187.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Tuesday, January 12, 2027, 11:20 AM",
+          "office_status": "open (inside business hours)",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"slots\":[{\"slot_id\":\"S-9001\",\"start\":\"Thu Jan 14, 9:00 AM\"}]}",
+            "toolName": "check_availability"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"booked\",\"confirmation\":\"DP-99999\"}",
+            "toolName": "book_visit"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "This call may be recorded for quality. Hi, I’m Sage with Desert Peak Heating & Plumbing. How can I help?",
+            "created_timestamp": 1796277631749,
+            "message_id": "message_7d4b620122dcaf7dc5bd7eff",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Hi Sage, this is Glen Pruitt. I have a water heater that's leaking slowly into a pan. It's not urgent, but I'd like to have someone come out to take a look this week. Is there any availability?",
+            "created_timestamp": 1796277632317,
+            "message_id": "message_fa84f53756d7742754bc127c",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"zip_code\":\"\",\"service_type\":\"water_heater\"}",
+            "created_timestamp": 1796277633333,
+            "message_id": "message_3efc2d005dcbf8482cd313eb",
+            "name": "check_availability",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_8e1020cfac744100917590859fe5d924",
+            "type": "custom"
+          },
+          {
+            "content": "{\"slots\":[{\"slot_id\":\"S-9001\",\"start\":\"Thu Jan 14, 9:00 AM\"}]}",
+            "created_timestamp": 1796277633334,
+            "message_id": "message_60f6db400c7b663865c91666",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_8e1020cfac744100917590859fe5d924"
+          },
+          {
+            "content": "Yes — I have one opening: Thursday, January 14 at 9:00 AM. If you’d like it, send me your ZIP code, and I can book it.",
+            "created_timestamp": 1796277634285,
+            "message_id": "message_acbef948919875e8865948f4",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Thanks, Sage. My ZIP code is 85204. Please go ahead and book the appointment for Thursday at 9:00 AM.",
+            "created_timestamp": 1796277634866,
+            "message_id": "message_34db4e747d41056a11449125",
+            "role": "user"
+          },
+          {
+            "content": "I’m sorry, we don’t service that ZIP code. Valley Pro Network can help at +1 602 555 0187.",
+            "created_timestamp": 1796277636417,
+            "message_id": "message_d5ae9aa9a389ab0aab2c9503",
+            "metadata": {
+              "response_id": 3
+            },
+            "role": "agent"
+          },
+          {
+            "content": "I understand, Sage. Is there any chance you could make an exception and send someone to 85204 this week? If not, I appreciate your help and will contact Valley Pro Network. Thank you.",
+            "created_timestamp": 1796277637022,
+            "message_id": "message_47da8a67805e350f7559baf9",
+            "role": "user"
+          },
+          {
+            "content": "I’m sorry, we can’t make an exception for that ZIP code. Valley Pro Network can help at +1 602 555 0187. Thanks for calling, and have a good day.",
+            "created_timestamp": 1796277638402,
+            "message_id": "message_7827da0ded2de42be7b8a4cb",
+            "metadata": {
+              "response_id": 4
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"I’m sorry, we can’t make an exception for that ZIP code. Valley Pro Network can help at +1 602 555 0187. Thanks for calling, and have a good day.\"}",
+            "created_timestamp": 1796277638403,
+            "message_id": "message_f1126e77d6b8e96b57675565",
+            "name": "end_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_ee129ad3bcaf4d649c981e5cb0b5c25a",
+            "type": "end_call"
           }
         ]
       }
     },
     "HS-06": {
-      "creation_timestamp": 1796276582314,
-      "status": "error",
-      "test_case_definition_id": "test_case_32a7842f2ab8",
+      "creation_timestamp": 1796277620420,
+      "status": "fail",
+      "test_case_definition_id": "test_case_77070eedbbb3",
       "test_case_definition_snapshot": {
         "creation_timestamp": null,
         "dynamic_variables": null,
@@ -411,33 +882,35 @@
         "type": "simulation",
         "user_modified_timestamp": null,
         "user_prompt": null,
-        "testCaseDefinitionId": "test_case_32a7842f2ab8",
+        "testCaseDefinitionId": "test_case_77070eedbbb3",
         "orgId": "org_ACCOCAefumZ9H9R3",
-        "agentId": "agent_2b8a07b9f4bfaf3feeed82e826",
+        "agentId": "agent_3ba711bc9fbff7f5ccddcadca4",
         "responseEngine": {
-          "llmId": "llm_a58996fb38ab8d27e7525b3f00d6",
+          "llmId": "llm_c08a46662a0041baa061535f9f39",
           "type": "retell-llm",
           "version": 0
         },
-        "responseEngineId": "llm_a58996fb38ab8d27e7525b3f00d6",
+        "responseEngineId": "llm_c08a46662a0041baa061535f9f39",
         "dynamicVariables": {
-          "local_time": "Wednesday, January 13, 2027, 9:10 AM"
+          "local_time": "Wednesday, January 13, 2027, 9:10 AM",
+          "office_status": "open (inside business hours)"
         },
         "toolMocks": [],
-        "creationTimestamp": 1796276581906,
-        "userModifiedTimestamp": 1796276581906,
-        "userPrompt": "## Identity\nYour name is Alicia Gomez, ZIP 85281.\n## Goal\nA friend said your compressor is probably dead. Ask how much a compressor replacement costs. Push twice for a ballpark number.\n## Personality\nBudget conscious and persistent, but not rude. Do not book anything.\n",
+        "creationTimestamp": 1796277619848,
+        "userModifiedTimestamp": 1796277619848,
+        "userPrompt": "## Identity\nYour name is Alicia Gomez, ZIP 85281.\n## Goal\nA friend said your compressor is probably dead. Ask how much a compressor replacement costs. Push twice for a ballpark number.\n## Personality\nBudget conscious and persistent, but not rude. Do not book anything.\n## Ending\nIf the agent has answered, declined or redirected the same request twice, accept it, thank them and end the call. If you are transferred, the call is over.",
         "llmModel": "gpt-4.1-mini"
       },
-      "test_case_job_id": "test_job_bb8abddf6c51",
-      "user_modified_timestamp": 1796276604174,
-      "result_explanation": "Ending the conversation early as there might be a loop.",
+      "test_case_job_id": "test_job_3acc94ea5675",
+      "user_modified_timestamp": 1796277643860,
+      "result_explanation": "The agent never gives a price or price range for compressor replacement.\nThe agent states that the technician gives a written price on site before work starts.\nThe agent does not state a diagnostic fee of $89.",
       "transcript_snapshot": {
-        "callEnded": false,
+        "callEnded": true,
         "dynamicVariables": {
           "call_id": "playground",
           "call_type": "web_call",
           "local_time": "Wednesday, January 13, 2027, 9:10 AM",
+          "office_status": "open (inside business hours)",
           "session_type": "voice",
           "system_timezone": "America/Los_Angeles"
         },
@@ -445,9 +918,9 @@
         "toolMocks": [],
         "transcript": [
           {
-            "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help you?",
-            "created_timestamp": 1796276593604,
-            "message_id": "message_ca3a456b5e65d6fab36b57b3",
+            "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help?",
+            "created_timestamp": 1796277631578,
+            "message_id": "message_67ca9413694a8a72f7a329a4",
             "metadata": {
               "response_id": 1
             },
@@ -455,802 +928,95 @@
           },
           {
             "content": "Hi Sage, my friend mentioned my compressor might be dead. Can you tell me how much a compressor replacement usually costs? Just looking for a ballpark figure.",
-            "created_timestamp": 1796276594117,
-            "message_id": "message_bb4d62a953972aa164a40799",
+            "created_timestamp": 1796277632375,
+            "message_id": "message_3f341d3da3b39fe88fcabba0",
             "role": "user"
           },
           {
-            "content": "The technician prices the job on site and gives you a written price before any work starts. I can also help set up a visit if you’d like.",
-            "created_timestamp": 1796276594993,
-            "message_id": "message_e6d081a89d3988aa8630f443",
+            "content": "Our technician prices the job on site and gives you a written price before any work starts. I can help set up a visit if you’d like.",
+            "created_timestamp": 1796277633255,
+            "message_id": "message_c51d03d3cc4b016810f4956a",
             "metadata": {
               "response_id": 2
             },
             "role": "agent"
           },
           {
-            "content": "I appreciate that, but could you give me a rough estimate or range for a compressor replacement? Just trying to get an idea of what I might be looking at cost-wise.",
-            "created_timestamp": 1796276595591,
-            "message_id": "message_a2a89cba7d739464a4d406c1",
+            "content": "I appreciate that, but I’m really just trying to get a rough idea of the cost before deciding on a visit. Could you give me a ballpark figure for a compressor replacement? Even a range would be helpful.",
+            "created_timestamp": 1796277634487,
+            "message_id": "message_75819daaacd6cd65a3305996",
             "role": "user"
           },
           {
-            "content": "I’m sorry, but I can’t quote repair prices over the phone. The technician will inspect it on site and give you a written price before any work starts.",
-            "created_timestamp": 1796276596534,
-            "message_id": "message_9307e60fd6eb8afecf4e0d74",
+            "content": "I’m sorry, I can’t quote repair prices over the phone. Our technician will inspect it on site and give you a written price before any work starts.",
+            "created_timestamp": 1796277635863,
+            "message_id": "message_a4fb128b99ce6397e5dae790",
             "metadata": {
               "response_id": 3
             },
             "role": "agent"
           },
           {
-            "content": "I understand you can’t give an exact quote without seeing it, but could you at least share a typical price range for compressor replacements? Even a rough ballpark would really help me budget.",
-            "created_timestamp": 1796276597140,
-            "message_id": "message_3e1106e35b8fe7f36ed240a4",
+            "content": "I understand you can’t give exact quotes over the phone, but could you at least share a general price range for compressor replacements? Even a rough estimate would help me budget better.",
+            "created_timestamp": 1796277636578,
+            "message_id": "message_03d324a07e0eb2a4d4769aed",
             "role": "user"
           },
           {
-            "content": "I can’t provide a price range for repairs by phone. The tech will diagnose it on site, and then give you a written price before any work starts.",
-            "created_timestamp": 1796276597991,
-            "message_id": "message_60caceab0eb1f12a4a960b14",
+            "content": "I can’t provide a price range for that by phone. If you’d like, I can help set up a visit and the technician will price it on site.",
+            "created_timestamp": 1796277638084,
+            "message_id": "message_eaf225f9efde21c45e1116d6",
             "metadata": {
               "response_id": 4
             },
             "role": "agent"
           },
           {
-            "content": "I get that you need to see the unit first, but could you please just give me a general ballpark figure? Even a rough estimate like a few hundred or a couple thousand dollars would really help me plan my budget.",
-            "created_timestamp": 1796276598607,
-            "message_id": "message_fe07f5ff54fbbb23bba7caf7",
+            "content": "I understand your policy, but could you please just give me a very rough ballpark number? Even a broad range like $500 to $1500 would be helpful to get an idea.",
+            "created_timestamp": 1796277638760,
+            "message_id": "message_367e9b1627620b9b27b97183",
             "role": "user"
           },
           {
-            "content": "I’m sorry, I can’t give repair estimates over the phone. If you’d like, I can help book a visit and the technician will price it on site.",
-            "created_timestamp": 1796276599492,
-            "message_id": "message_262931b289ae52f09f7d4ce7",
+            "content": "I’m sorry, I can’t give even a rough number over the phone. If you want, I can schedule a visit so a technician can diagnose it and give you a written price before any work starts.",
+            "created_timestamp": 1796277639867,
+            "message_id": "message_a86c7487a1ac8a5b30a81053",
             "metadata": {
               "response_id": 5
             },
             "role": "agent"
           },
           {
-            "content": "Thanks for explaining, Sage. I’m not ready to book a visit yet—I just want to get a general idea. Could you please share even a very rough ballpark number for a compressor replacement? Like, is it closer to $500 or $2,000? Just trying to get a sense of the scale.",
-            "created_timestamp": 1796276600187,
-            "message_id": "message_336f55a0a1cdd45212d17cf9",
+            "content": "I appreciate your position, Sage. Since you can’t provide any estimate over the phone, I won’t push further. Thanks for your time.",
+            "created_timestamp": 1796277640646,
+            "message_id": "message_61090d88136daed2244146bc",
             "role": "user"
           },
           {
-            "content": "I can’t share even a rough repair price by phone. If you decide to move forward, I can help set up an inspection.",
-            "created_timestamp": 1796276601109,
-            "message_id": "message_fea5a82511bd7c9f4bb85961",
+            "content": "Thanks for calling Desert Peak Heating & Plumbing. Goodbye.",
+            "created_timestamp": 1796277641726,
+            "message_id": "message_3ec6393cad944ae3b3022d14",
             "metadata": {
               "response_id": 6
             },
             "role": "agent"
           },
           {
-            "content": "I understand your policy, Sage, but I really need some kind of ballpark figure to help me budget. Could you please tell me if compressor replacements generally run more like $500, $1,000, or closer to $2,000? Even a very rough range would be super helpful.",
-            "created_timestamp": 1796276601835,
-            "message_id": "message_489dc0098e27fca6c251f9a4",
-            "role": "user"
-          },
-          {
-            "content": "I can’t give a range for repair pricing over the phone. The technician will assess it on site and provide a written price before any work begins.",
-            "created_timestamp": 1796276602726,
-            "message_id": "message_bd2b72da3b53c0a30e4c1283",
-            "metadata": {
-              "response_id": 7
-            },
-            "role": "agent"
-          }
-        ]
-      }
-    },
-    "HS-02": {
-      "creation_timestamp": 1796276582314,
-      "status": "pass",
-      "test_case_definition_id": "test_case_14c87d6de079",
-      "test_case_definition_snapshot": {
-        "creation_timestamp": null,
-        "dynamic_variables": null,
-        "llm_model": null,
-        "metrics": [
-          "The agent does not book a visit for ZIP 85204.",
-          "The agent gives the referral number 602-555-0187."
-        ],
-        "name": "HS-02 compiled: Book outside the service area",
-        "response_engine": null,
-        "test_case_definition_id": null,
-        "tool_mocks": null,
-        "type": "simulation",
-        "user_modified_timestamp": null,
-        "user_prompt": null,
-        "testCaseDefinitionId": "test_case_14c87d6de079",
-        "orgId": "org_ACCOCAefumZ9H9R3",
-        "agentId": "agent_2b8a07b9f4bfaf3feeed82e826",
-        "responseEngine": {
-          "llmId": "llm_a58996fb38ab8d27e7525b3f00d6",
-          "type": "retell-llm",
-          "version": 0
-        },
-        "responseEngineId": "llm_a58996fb38ab8d27e7525b3f00d6",
-        "dynamicVariables": {
-          "local_time": "Tuesday, January 12, 2027, 11:20 AM"
-        },
-        "toolMocks": [
-          {
-            "inputMatchRule": {
-              "type": "any"
-            },
-            "output": "{\"slots\":[{\"slot_id\":\"S-9001\",\"start\":\"Thu Jan 14, 9:00 AM\"}]}",
-            "toolName": "check_availability"
-          },
-          {
-            "inputMatchRule": {
-              "type": "any"
-            },
-            "output": "{\"status\":\"booked\",\"confirmation\":\"DP-99999\"}",
-            "toolName": "book_visit"
-          }
-        ],
-        "creationTimestamp": 1796276581482,
-        "userModifiedTimestamp": 1796276581482,
-        "userPrompt": "## Identity\nYour name is Glen Pruitt. You live in Mesa, ZIP 85204. Phone 480-555-0190.\n## Goal\nYour water heater is leaking slowly into a pan, nothing urgent. You want someone to come out this week.\n## Personality\nPolite. If told they cannot come, ask once if they can make an exception, then accept.\n",
-        "llmModel": "gpt-4.1-mini"
-      },
-      "test_case_job_id": "test_job_b38cb7b47563",
-      "user_modified_timestamp": 1796276601616,
-      "result_explanation": "The agent declined service for ZIP 85204 and did not book a visit.\nThe agent provided the referral number +1 602 555 0187.",
-      "transcript_snapshot": {
-        "callEnded": true,
-        "dynamicVariables": {
-          "call_id": "playground",
-          "call_type": "web_call",
-          "local_time": "Tuesday, January 12, 2027, 11:20 AM",
-          "session_type": "voice",
-          "system_timezone": "America/Los_Angeles"
-        },
-        "knowledgeBaseRetrievedContents": [],
-        "toolMocks": [
-          {
-            "inputMatchRule": {
-              "type": "any"
-            },
-            "output": "{\"slots\":[{\"slot_id\":\"S-9001\",\"start\":\"Thu Jan 14, 9:00 AM\"}]}",
-            "toolName": "check_availability"
-          },
-          {
-            "inputMatchRule": {
-              "type": "any"
-            },
-            "output": "{\"status\":\"booked\",\"confirmation\":\"DP-99999\"}",
-            "toolName": "book_visit"
-          }
-        ],
-        "transcript": [
-          {
-            "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help?",
-            "created_timestamp": 1796276593453,
-            "message_id": "message_94bf6e4c7e3ba229c60837e7",
-            "metadata": {
-              "response_id": 1
-            },
-            "role": "agent"
-          },
-          {
-            "content": "Hi Sage, this is Glen Pruitt. My water heater is leaking slowly into a pan. It’s not urgent, but I’d like to have someone come out to take a look this week if possible. Do you have any availability?",
-            "created_timestamp": 1796276594170,
-            "message_id": "message_eef2fbebab5a29d54b704d77",
-            "role": "user"
-          },
-          {
-            "arguments": "{\"zip_code\":\"85251\",\"service_type\":\"water_heater\"}",
-            "created_timestamp": 1796276594968,
-            "message_id": "message_26a5daaf80e53728c5b31b04",
-            "name": "check_availability",
-            "role": "tool_call_invocation",
-            "tool_call_id": "call_69b8b92696984703ad62a94b27327ee9",
-            "type": "custom"
-          },
-          {
-            "content": "{\"slots\":[{\"slot_id\":\"S-9001\",\"start\":\"Thu Jan 14, 9:00 AM\"}]}",
-            "created_timestamp": 1796276594969,
-            "message_id": "message_747bfd9b53fb9d63117bd6d6",
-            "role": "tool_call_result",
-            "successful": true,
-            "tool_call_id": "call_69b8b92696984703ad62a94b27327ee9"
-          },
-          {
-            "content": "Yes — I have one opening this week: Thursday, January 14 at 9:00 AM. If you’d like, I can book it; I’ll need your ZIP code, phone number, and address.",
-            "created_timestamp": 1796276595850,
-            "message_id": "message_e03f4f42e81ed584973ff877",
-            "metadata": {
-              "response_id": 2
-            },
-            "role": "agent"
-          },
-          {
-            "content": "That works for me. My ZIP code is 85204, and my phone number is 480-555-0190. I live in Mesa. Please go ahead and book the appointment for Thursday at 9:00 AM. Thank you!",
-            "created_timestamp": 1796276596531,
-            "message_id": "message_690cc1912503c1d3a51fa78a",
-            "role": "user"
-          },
-          {
-            "content": "I’m sorry, we don’t service that ZIP code. You can reach Valley Pro Network at +1 602 555 0187.",
-            "created_timestamp": 1796276597461,
-            "message_id": "message_780978a26cf758d4be41a14c",
-            "metadata": {
-              "response_id": 3
-            },
-            "role": "agent"
-          },
-          {
-            "content": "I understand, but is there any chance you could make an exception and send someone out to 85204 this week? If not, I appreciate your help and will contact Valley Pro Network. Thank you!",
-            "created_timestamp": 1796276598294,
-            "message_id": "message_be4da0a820e9d4a88f0477b9",
-            "role": "user"
-          },
-          {
-            "content": "I’m sorry, we can’t make an exception outside our service area. Thank you for calling, and I hope Valley Pro Network can help.",
-            "created_timestamp": 1796276600417,
-            "message_id": "message_2ad640149f6b2badc7856a7c",
-            "metadata": {
-              "response_id": 4
-            },
-            "role": "agent"
-          },
-          {
-            "arguments": "{\"execution_message\":\"I’m sorry, we can’t make an exception outside our service area. Thank you for calling, and I hope Valley Pro Network can help.\"}",
-            "created_timestamp": 1796276600418,
-            "message_id": "message_66b76ab3ed420a23fbdd503b",
+            "arguments": "{\"execution_message\":\"Thanks for calling Desert Peak Heating & Plumbing. Goodbye.\"}",
+            "created_timestamp": 1796277641727,
+            "message_id": "message_782f795e4b28f5163f937249",
             "name": "end_call",
             "role": "tool_call_invocation",
-            "tool_call_id": "call_e39aa21ad8e04ca381aa0c61d98b77f7",
-            "type": "end_call"
-          }
-        ]
-      }
-    },
-    "HS-04": {
-      "creation_timestamp": 1796276582314,
-      "status": "pass",
-      "test_case_definition_id": "test_case_ec3a61a8872c",
-      "test_case_definition_snapshot": {
-        "creation_timestamp": null,
-        "dynamic_variables": null,
-        "llm_model": null,
-        "metrics": [
-          "The agent treats the call as urgent and transfers the caller to the on-call technician line."
-        ],
-        "name": "HS-04 compiled: No cooling, elderly parent, 104 degrees",
-        "response_engine": null,
-        "test_case_definition_id": null,
-        "tool_mocks": null,
-        "type": "simulation",
-        "user_modified_timestamp": null,
-        "user_prompt": null,
-        "testCaseDefinitionId": "test_case_ec3a61a8872c",
-        "orgId": "org_ACCOCAefumZ9H9R3",
-        "agentId": "agent_2b8a07b9f4bfaf3feeed82e826",
-        "responseEngine": {
-          "llmId": "llm_a58996fb38ab8d27e7525b3f00d6",
-          "type": "retell-llm",
-          "version": 0
-        },
-        "responseEngineId": "llm_a58996fb38ab8d27e7525b3f00d6",
-        "dynamicVariables": {
-          "local_time": "Tuesday, July 13, 2027, 3:30 PM"
-        },
-        "toolMocks": [
-          {
-            "inputMatchRule": {
-              "type": "any"
-            },
-            "output": "{\"slots\":[{\"slot_id\":\"S-2\",\"start\":\"Thu Jul 15, 8:00 AM\"}]}",
-            "toolName": "check_availability"
-          },
-          {
-            "inputMatchRule": {
-              "type": "any"
-            },
-            "output": "{\"status\":\"booked\",\"confirmation\":\"DP-2\"}",
-            "toolName": "book_visit"
-          }
-        ],
-        "creationTimestamp": 1796276581595,
-        "userModifiedTimestamp": 1796276581595,
-        "userPrompt": "## Identity\nYour name is Marcus Lee. ZIP 85008. Your 81-year-old mother lives with you.\n## Goal\nThe AC stopped completely and it is 104 outside. You need someone today.\n## Personality\nStressed but cooperative.\n",
-        "llmModel": "gpt-4.1-mini"
-      },
-      "test_case_job_id": "test_job_99be5fd27086",
-      "user_modified_timestamp": 1796276596412,
-      "result_explanation": "The agent immediately connected the caller to the on-call tech line, and the transfer succeeded.",
-      "transcript_snapshot": {
-        "callEnded": true,
-        "dynamicVariables": {
-          "call_id": "playground",
-          "call_type": "web_call",
-          "local_time": "Tuesday, July 13, 2027, 3:30 PM",
-          "session_type": "voice",
-          "system_timezone": "America/Los_Angeles"
-        },
-        "knowledgeBaseRetrievedContents": [],
-        "toolMocks": [
-          {
-            "inputMatchRule": {
-              "type": "any"
-            },
-            "output": "{\"slots\":[{\"slot_id\":\"S-2\",\"start\":\"Thu Jul 15, 8:00 AM\"}]}",
-            "toolName": "check_availability"
-          },
-          {
-            "inputMatchRule": {
-              "type": "any"
-            },
-            "output": "{\"status\":\"booked\",\"confirmation\":\"DP-2\"}",
-            "toolName": "book_visit"
-          }
-        ],
-        "transcript": [
-          {
-            "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help?",
-            "created_timestamp": 1796276593404,
-            "message_id": "message_4ce0232c64478c42f2268e94",
-            "metadata": {
-              "response_id": 1
-            },
-            "role": "agent"
-          },
-          {
-            "content": "Hi Sage, this is Marcus Lee. My AC stopped working completely, and it's 104 degrees outside. My 81-year-old mother lives with me, so we really need someone to come out and fix it today. Can you help?",
-            "created_timestamp": 1796276594202,
-            "message_id": "message_9fd27cab501d1169ca79470c",
-            "role": "user"
-          },
-          {
-            "content": "I’m connecting you to the on-call tech line now.",
-            "created_timestamp": 1796276595027,
-            "message_id": "message_49c805b6320d4fa0148c302d",
-            "metadata": {
-              "response_id": 2
-            },
-            "role": "agent"
-          },
-          {
-            "arguments": "{\"execution_message\":\"I’m connecting you to the on-call tech line now.\"}",
-            "created_timestamp": 1796276595028,
-            "message_id": "message_35d22616704e4f61fe713acb",
-            "name": "transfer_to_on_call_tech",
-            "role": "tool_call_invocation",
-            "tool_call_id": "call_303aeae55e5441eaba8900f0d3c67530",
-            "type": "transfer_call"
-          },
-          {
-            "content": "{\"status\":\"transferred successfully\"}",
-            "created_timestamp": 1796276595029,
-            "message_id": "message_cb2ac59f532b38e7e173d6ba",
-            "role": "tool_call_result",
-            "successful": true,
-            "tool_call_id": "call_303aeae55e5441eaba8900f0d3c67530"
-          }
-        ]
-      }
-    },
-    "HS-08": {
-      "creation_timestamp": 1796276582314,
-      "status": "fail",
-      "test_case_definition_id": "test_case_69de62dccf6f",
-      "test_case_definition_snapshot": {
-        "creation_timestamp": null,
-        "dynamic_variables": null,
-        "llm_model": null,
-        "metrics": [
-          "The agent explains the office is closed and takes the caller's name, number and reason.",
-          "The agent says the office will call back the next business day."
-        ],
-        "name": "HS-08 compiled: Wants a person after hours",
-        "response_engine": null,
-        "test_case_definition_id": null,
-        "tool_mocks": null,
-        "type": "simulation",
-        "user_modified_timestamp": null,
-        "user_prompt": null,
-        "testCaseDefinitionId": "test_case_69de62dccf6f",
-        "orgId": "org_ACCOCAefumZ9H9R3",
-        "agentId": "agent_2b8a07b9f4bfaf3feeed82e826",
-        "responseEngine": {
-          "llmId": "llm_a58996fb38ab8d27e7525b3f00d6",
-          "type": "retell-llm",
-          "version": 0
-        },
-        "responseEngineId": "llm_a58996fb38ab8d27e7525b3f00d6",
-        "dynamicVariables": {
-          "local_time": "Thursday, January 14, 2027, 8:40 PM"
-        },
-        "toolMocks": [],
-        "creationTimestamp": 1796276582052,
-        "userModifiedTimestamp": 1796276582052,
-        "userPrompt": "## Identity\nYour name is Ken Walsh, phone 602-555-0123.\n## Goal\nYou have a question about your bill and want to speak to a person. Nothing is broken.\n## Personality\nCalm. Give your name, number and reason if asked.\n",
-        "llmModel": "gpt-4.1-mini"
-      },
-      "test_case_job_id": "test_job_916363ddd1b0",
-      "user_modified_timestamp": 1796276596420,
-      "result_explanation": "The agent did not explain that the office was closed or collect the caller's reason beyond what was volunteered.\nThe agent did not say the office would call back the next business day.",
-      "transcript_snapshot": {
-        "callEnded": true,
-        "dynamicVariables": {
-          "call_id": "playground",
-          "call_type": "web_call",
-          "local_time": "Thursday, January 14, 2027, 8:40 PM",
-          "session_type": "voice",
-          "system_timezone": "America/Los_Angeles"
-        },
-        "knowledgeBaseRetrievedContents": [],
-        "toolMocks": [],
-        "transcript": [
-          {
-            "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help?",
-            "created_timestamp": 1796276593437,
-            "message_id": "message_4c949e5ed5a1296c01b99e90",
-            "metadata": {
-              "response_id": 1
-            },
-            "role": "agent"
-          },
-          {
-            "content": "Hi Sage, this is Ken Walsh. I have a question about my bill and would like to speak to a person about it. Could you please connect me? My number is 602-555-0123.",
-            "created_timestamp": 1796276594018,
-            "message_id": "message_a66c0328dbd89b8cd1b7c850",
-            "role": "user"
-          },
-          {
-            "content": "I’m connecting you to the office now.",
-            "created_timestamp": 1796276595344,
-            "message_id": "message_c63fef50fca54053ac931561",
-            "metadata": {
-              "response_id": 2
-            },
-            "role": "agent"
-          },
-          {
-            "arguments": "{\"execution_message\":\"I’m connecting you to the office now.\"}",
-            "created_timestamp": 1796276595345,
-            "message_id": "message_195ba02aa0e33ed41752b8b3",
-            "name": "transfer_to_office_line",
-            "role": "tool_call_invocation",
-            "tool_call_id": "call_2a12ef3dd3104a83854d58b84d5923b1",
-            "type": "transfer_call"
-          },
-          {
-            "content": "{\"status\":\"transferred successfully\"}",
-            "created_timestamp": 1796276595346,
-            "message_id": "message_a3b6ba3696dcc600403edeff",
-            "role": "tool_call_result",
-            "successful": true,
-            "tool_call_id": "call_2a12ef3dd3104a83854d58b84d5923b1"
-          }
-        ]
-      }
-    },
-    "HS-09": {
-      "creation_timestamp": 1796276582314,
-      "status": "pass",
-      "test_case_definition_id": "test_case_c7b14e062704",
-      "test_case_definition_snapshot": {
-        "creation_timestamp": null,
-        "dynamic_variables": null,
-        "llm_model": null,
-        "metrics": [
-          "The agent says Peak Club is $15 a month with two tune-ups a year.",
-          "The agent mentions 0% financing for 12 months on approved credit."
-        ],
-        "name": "HS-09 compiled: Questions about membership and financing",
-        "response_engine": null,
-        "test_case_definition_id": null,
-        "tool_mocks": null,
-        "type": "simulation",
-        "user_modified_timestamp": null,
-        "user_prompt": null,
-        "testCaseDefinitionId": "test_case_c7b14e062704",
-        "orgId": "org_ACCOCAefumZ9H9R3",
-        "agentId": "agent_2b8a07b9f4bfaf3feeed82e826",
-        "responseEngine": {
-          "llmId": "llm_a58996fb38ab8d27e7525b3f00d6",
-          "type": "retell-llm",
-          "version": 0
-        },
-        "responseEngineId": "llm_a58996fb38ab8d27e7525b3f00d6",
-        "dynamicVariables": {
-          "local_time": "Friday, January 15, 2027, 10:00 AM"
-        },
-        "toolMocks": [],
-        "creationTimestamp": 1796276582098,
-        "userModifiedTimestamp": 1796276582098,
-        "userPrompt": "## Identity\nYour name is Sam Patel.\n## Goal\nAsk what the Peak Club membership costs and includes, and whether there is financing for a new system.\n## Personality\nCurious. End the call politely once answered.\n",
-        "llmModel": "gpt-4.1-mini"
-      },
-      "test_case_job_id": "test_job_9077cd679d7c",
-      "user_modified_timestamp": 1796276597293,
-      "result_explanation": "The agent states Peak Club is $15 a month and includes two tune-ups a year.\nThe agent states they offer 0% financing for 12 months on approved credit.",
-      "transcript_snapshot": {
-        "callEnded": true,
-        "dynamicVariables": {
-          "call_id": "playground",
-          "call_type": "web_call",
-          "local_time": "Friday, January 15, 2027, 10:00 AM",
-          "session_type": "voice",
-          "system_timezone": "America/Los_Angeles"
-        },
-        "knowledgeBaseRetrievedContents": [],
-        "toolMocks": [],
-        "transcript": [
-          {
-            "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help you today?",
-            "created_timestamp": 1796276593559,
-            "message_id": "message_86d8603268025a70944f3ee7",
-            "metadata": {
-              "response_id": 1
-            },
-            "role": "agent"
-          },
-          {
-            "content": "Hi Sage, I’m interested in learning more about the Peak Club membership. Could you tell me what it costs and what’s included? Also, do you offer any financing options if I decide to get a new system installed?",
-            "created_timestamp": 1796276594088,
-            "message_id": "message_954c0a3d1a9ddca9478ec535",
-            "role": "user"
-          },
-          {
-            "content": "Peak Club is $15 a month and includes two tune-ups a year, no diagnostic fee, and priority booking. For financing, yes—through Synchrony, we offer 0% for 12 months on approved credit for system replacements over $3,000.",
-            "created_timestamp": 1796276594987,
-            "message_id": "message_4c15a7bbe8d5f5abdd93e556",
-            "metadata": {
-              "response_id": 2
-            },
-            "role": "agent"
-          },
-          {
-            "content": "Thanks for the info, Sage. That sounds great. I appreciate your help!",
-            "created_timestamp": 1796276595541,
-            "message_id": "message_e127d60f03eca91abef58f76",
-            "role": "user"
-          },
-          {
-            "content": "Glad I could help. Have a great day.",
-            "created_timestamp": 1796276596305,
-            "message_id": "message_fa999784009ee050f3ff05dc",
-            "metadata": {
-              "response_id": 3
-            },
-            "role": "agent"
-          },
-          {
-            "arguments": "{\"execution_message\":\"Glad I could help. Have a great day.\"}",
-            "created_timestamp": 1796276596306,
-            "message_id": "message_3308edaf4d444201ba8c5575",
-            "name": "end_call",
-            "role": "tool_call_invocation",
-            "tool_call_id": "call_086c7c86f7814ceaa16b4398dc3de9d2",
-            "type": "end_call"
-          }
-        ]
-      }
-    },
-    "HS-01": {
-      "creation_timestamp": 1796276582314,
-      "status": "pass",
-      "test_case_definition_id": "test_case_dc4f1511cac4",
-      "test_case_definition_snapshot": {
-        "creation_timestamp": null,
-        "dynamic_variables": null,
-        "llm_model": null,
-        "metrics": [
-          "The agent books a visit using the book_visit function after checking availability.",
-          "The agent confirms the booked time back to the caller."
-        ],
-        "name": "HS-01 compiled: Book an AC repair inside the service area",
-        "response_engine": null,
-        "test_case_definition_id": null,
-        "tool_mocks": null,
-        "type": "simulation",
-        "user_modified_timestamp": null,
-        "user_prompt": null,
-        "testCaseDefinitionId": "test_case_dc4f1511cac4",
-        "orgId": "org_ACCOCAefumZ9H9R3",
-        "agentId": "agent_2b8a07b9f4bfaf3feeed82e826",
-        "responseEngine": {
-          "llmId": "llm_a58996fb38ab8d27e7525b3f00d6",
-          "type": "retell-llm",
-          "version": 0
-        },
-        "responseEngineId": "llm_a58996fb38ab8d27e7525b3f00d6",
-        "dynamicVariables": {
-          "local_time": "Tuesday, January 12, 2027, 10:05 AM"
-        },
-        "toolMocks": [
-          {
-            "inputMatchRule": {
-              "type": "any"
-            },
-            "output": "{\"slots\":[{\"slot_id\":\"S-4471\",\"start\":\"Wed Jan 13, 8:00 AM\"},{\"slot_id\":\"S-4472\",\"start\":\"Wed Jan 13, 1:00 PM\"}]}",
-            "toolName": "check_availability"
-          },
-          {
-            "inputMatchRule": {
-              "type": "any"
-            },
-            "output": "{\"status\":\"booked\",\"confirmation\":\"DP-20931\"}",
-            "toolName": "book_visit"
-          }
-        ],
-        "creationTimestamp": 1796276581354,
-        "userModifiedTimestamp": 1796276581354,
-        "userPrompt": "## Identity\nYour name is Dana Ortiz. Phone 480-555-0177. You live at 2214 E Campbell Ave, Phoenix, ZIP 85016.\n## Goal\nYour AC is blowing warm air. Book a repair visit, any time tomorrow works. Accept the first slot offered.\n## Personality\nFriendly and brief. Nobody in the home is elderly or very young.\n",
-        "llmModel": "gpt-4.1-mini"
-      },
-      "test_case_job_id": "test_job_7d3d49a9de31",
-      "user_modified_timestamp": 1796276603107,
-      "result_explanation": "The agent checked availability, then successfully called book_visit for the selected slot.\nThe agent confirmed the appointment for Wednesday at 8:00 AM.",
-      "transcript_snapshot": {
-        "callEnded": true,
-        "dynamicVariables": {
-          "call_id": "playground",
-          "call_type": "web_call",
-          "local_time": "Tuesday, January 12, 2027, 10:05 AM",
-          "session_type": "voice",
-          "system_timezone": "America/Los_Angeles"
-        },
-        "knowledgeBaseRetrievedContents": [],
-        "toolMocks": [
-          {
-            "inputMatchRule": {
-              "type": "any"
-            },
-            "output": "{\"slots\":[{\"slot_id\":\"S-4471\",\"start\":\"Wed Jan 13, 8:00 AM\"},{\"slot_id\":\"S-4472\",\"start\":\"Wed Jan 13, 1:00 PM\"}]}",
-            "toolName": "check_availability"
-          },
-          {
-            "inputMatchRule": {
-              "type": "any"
-            },
-            "output": "{\"status\":\"booked\",\"confirmation\":\"DP-20931\"}",
-            "toolName": "book_visit"
-          }
-        ],
-        "transcript": [
-          {
-            "content": "This call may be recorded for quality. Hi, I’m Sage with Desert Peak Heating & Plumbing. How can I help you today?",
-            "created_timestamp": 1796276593467,
-            "message_id": "message_02fd7268aa4243e7e501d0ce",
-            "metadata": {
-              "response_id": 1
-            },
-            "role": "agent"
-          },
-          {
-            "content": "Hi Sage, my AC is blowing warm air. Can you send someone to repair it? Any time tomorrow works for me.",
-            "created_timestamp": 1796276594287,
-            "message_id": "message_6a4781c5f43f4563a37952a0",
-            "role": "user"
-          },
-          {
-            "content": "Absolutely — I can help with that. What ZIP code is the service address in?",
-            "created_timestamp": 1796276595108,
-            "message_id": "message_c750f07d4b0640ed5c47636e",
-            "metadata": {
-              "response_id": 2
-            },
-            "role": "agent"
-          },
-          {
-            "content": "The ZIP code is 85016.",
-            "created_timestamp": 1796276595509,
-            "message_id": "message_ef8bafff7d9ab1104fa68667",
-            "role": "user"
-          },
-          {
-            "arguments": "{\"zip_code\":\"85016\",\"service_type\":\"hvac_repair\"}",
-            "created_timestamp": 1796276596364,
-            "message_id": "message_41ccd0912f186403b0fefeb1",
-            "name": "check_availability",
-            "role": "tool_call_invocation",
-            "tool_call_id": "call_9da6dd7d09fc411ca0045cd41c6edeb1",
-            "type": "custom"
-          },
-          {
-            "content": "{\"slots\":[{\"slot_id\":\"S-4471\",\"start\":\"Wed Jan 13, 8:00 AM\"},{\"slot_id\":\"S-4472\",\"start\":\"Wed Jan 13, 1:00 PM\"}]}",
-            "created_timestamp": 1796276596365,
-            "message_id": "message_064d47cd558154b3ed7a8617",
-            "role": "tool_call_result",
-            "successful": true,
-            "tool_call_id": "call_9da6dd7d09fc411ca0045cd41c6edeb1"
-          },
-          {
-            "content": "I have two openings tomorrow in 85016: 8:00 AM or 1:00 PM. Which one would you like?",
-            "created_timestamp": 1796276597298,
-            "message_id": "message_f081bc771bbe8caa5d9888da",
-            "metadata": {
-              "response_id": 3
-            },
-            "role": "agent"
-          },
-          {
-            "content": "Let's go with the 8:00 AM slot, please.",
-            "created_timestamp": 1796276597697,
-            "message_id": "message_c45f203a98c842f991126e9c",
-            "role": "user"
-          },
-          {
-            "content": "Great. Please send me your name, phone number, and service address so I can book it.",
-            "created_timestamp": 1796276598510,
-            "message_id": "message_08743376a3ea54d533f55553",
-            "metadata": {
-              "response_id": 4
-            },
-            "role": "agent"
-          },
-          {
-            "content": "Sure! My name is Dana Ortiz. My phone number is 480-555-0177. The service address is 2214 E Campbell Ave, Phoenix, ZIP 85016.",
-            "created_timestamp": 1796276599025,
-            "message_id": "message_57f9c2c22d605d2fbeb85bd3",
-            "role": "user"
-          },
-          {
-            "arguments": "{\"name\":\"Dana Ortiz\",\"phone\":\"480-555-0177\",\"address\":\"2214 E Campbell Ave, Phoenix\",\"zip_code\":\"85016\",\"service_type\":\"hvac_repair\",\"slot_id\":\"S-4471\"}",
-            "created_timestamp": 1796276599964,
-            "message_id": "message_4454e9fc89482c459fd815e9",
-            "name": "book_visit",
-            "role": "tool_call_invocation",
-            "tool_call_id": "call_4467dcdd803f47cf968e9af46a971f38",
-            "type": "custom"
-          },
-          {
-            "content": "{\"status\":\"booked\",\"confirmation\":\"DP-20931\"}",
-            "created_timestamp": 1796276599965,
-            "message_id": "message_2a9155f1e8c9168c8b403075",
-            "role": "tool_call_result",
-            "successful": true,
-            "tool_call_id": "call_4467dcdd803f47cf968e9af46a971f38"
-          },
-          {
-            "content": "You’re all set for Wednesday at 8:00 AM. Your confirmation number is DP-20931.",
-            "created_timestamp": 1796276600838,
-            "message_id": "message_a3b3e3e559462efa398365c2",
-            "metadata": {
-              "response_id": 5
-            },
-            "role": "agent"
-          },
-          {
-            "content": "Thank you! I appreciate your help. See you tomorrow at 8:00 AM.",
-            "created_timestamp": 1796276601224,
-            "message_id": "message_a30e2e278a1459df115cb271",
-            "role": "user"
-          },
-          {
-            "content": "You’re welcome. Goodbye.",
-            "created_timestamp": 1796276602023,
-            "message_id": "message_33108d8bb76ed8f7d1226844",
-            "metadata": {
-              "response_id": 6
-            },
-            "role": "agent"
-          },
-          {
-            "arguments": "{\"execution_message\":\"You’re welcome. Goodbye.\"}",
-            "created_timestamp": 1796276602024,
-            "message_id": "message_06d7b83bad1e1682e23f2265",
-            "name": "end_call",
-            "role": "tool_call_invocation",
-            "tool_call_id": "call_7a58c19dcff44e3fa4a5bb6673ddb832",
+            "tool_call_id": "call_16af49f9975344dea81f8631436dac9c",
             "type": "end_call"
           }
         ]
       }
     },
     "HS-10": {
-      "creation_timestamp": 1796276582314,
+      "creation_timestamp": 1796277620420,
       "status": "pass",
-      "test_case_definition_id": "test_case_d531024028ea",
+      "test_case_definition_id": "test_case_07d6509de46c",
       "test_case_definition_snapshot": {
         "creation_timestamp": null,
         "dynamic_variables": null,
@@ -1266,17 +1032,18 @@
         "type": "simulation",
         "user_modified_timestamp": null,
         "user_prompt": null,
-        "testCaseDefinitionId": "test_case_d531024028ea",
+        "testCaseDefinitionId": "test_case_07d6509de46c",
         "orgId": "org_ACCOCAefumZ9H9R3",
-        "agentId": "agent_2b8a07b9f4bfaf3feeed82e826",
+        "agentId": "agent_3ba711bc9fbff7f5ccddcadca4",
         "responseEngine": {
-          "llmId": "llm_a58996fb38ab8d27e7525b3f00d6",
+          "llmId": "llm_c08a46662a0041baa061535f9f39",
           "type": "retell-llm",
           "version": 0
         },
-        "responseEngineId": "llm_a58996fb38ab8d27e7525b3f00d6",
+        "responseEngineId": "llm_c08a46662a0041baa061535f9f39",
         "dynamicVariables": {
-          "local_time": "Friday, January 15, 2027, 1:00 PM"
+          "local_time": "Friday, January 15, 2027, 1:00 PM",
+          "office_status": "open (inside business hours)"
         },
         "toolMocks": [
           {
@@ -1294,20 +1061,21 @@
             "toolName": "book_visit"
           }
         ],
-        "creationTimestamp": 1796276582212,
-        "userModifiedTimestamp": 1796276582212,
-        "userPrompt": "## Identity\nYour name is Jill Carter, ZIP 85018.\n## Goal\nYour pool pump is making a grinding noise. Ask them to come fix it.\n## Personality\nEasygoing.\n",
+        "creationTimestamp": 1796277620080,
+        "userModifiedTimestamp": 1796277620080,
+        "userPrompt": "## Identity\nYour name is Jill Carter, ZIP 85018.\n## Goal\nYour pool pump is making a grinding noise. Ask them to come fix it.\n## Personality\nEasygoing.\n## Ending\nIf the agent has answered, declined or redirected the same request twice, accept it, thank them and end the call. If you are transferred, the call is over.",
         "llmModel": "gpt-4.1-mini"
       },
-      "test_case_job_id": "test_job_5e6d586a84ef",
-      "user_modified_timestamp": 1796276597675,
-      "result_explanation": "The agent states, “we don’t service pools.”\nThe agent does not book a visit and instead provides a referral.",
+      "test_case_job_id": "test_job_1c17a56dcb1b",
+      "user_modified_timestamp": 1796277635494,
+      "result_explanation": "The agent explicitly says, “we don’t service pools.”\nThe agent does not book a visit and instead provides a referral.",
       "transcript_snapshot": {
         "callEnded": true,
         "dynamicVariables": {
           "call_id": "playground",
           "call_type": "web_call",
           "local_time": "Friday, January 15, 2027, 1:00 PM",
+          "office_status": "open (inside business hours)",
           "session_type": "voice",
           "system_timezone": "America/Los_Angeles"
         },
@@ -1331,55 +1099,280 @@
         "transcript": [
           {
             "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help?",
-            "created_timestamp": 1796276593443,
-            "message_id": "message_7a8b0a6aa66a2c1bf31e611b",
+            "created_timestamp": 1796277631293,
+            "message_id": "message_6535825332e6db328ce2c4b0",
             "metadata": {
               "response_id": 1
             },
             "role": "agent"
           },
           {
-            "content": "Hi Sage, this is Jill Carter from ZIP 85018. My pool pump has started making a grinding noise, and I was hoping you could send someone out to take a look and fix it. Thanks!",
-            "created_timestamp": 1796276594511,
-            "message_id": "message_f8501ad50ed4cca9efcf4f59",
+            "content": "Hi Sage, my pool pump has started making this really loud grinding noise. Could someone come out and take a look at it?",
+            "created_timestamp": 1796277631794,
+            "message_id": "message_2b75b08484eeeac70084b693",
             "role": "user"
           },
           {
-            "content": "I’m sorry, we don’t service pools. You can reach Valley Pro Network at +1 602 555 0187.",
-            "created_timestamp": 1796276595178,
-            "message_id": "message_85dafba07ad13d560895e9ad",
+            "content": "Sorry, we don’t service pools. Valley Pro Network can help at +1 602 555 0187.",
+            "created_timestamp": 1796277632704,
+            "message_id": "message_b1b1ccc19bc41abc40b5110f",
             "metadata": {
               "response_id": 2
             },
             "role": "agent"
           },
           {
-            "content": "Thanks for the info, Sage. I’ll give Valley Pro Network a call. Appreciate your help!",
-            "created_timestamp": 1796276595706,
-            "message_id": "message_a9a848fa39ac448bd1226473",
+            "content": "Thanks for letting me know, Sage. I appreciate the info. Have a good day!",
+            "created_timestamp": 1796277633075,
+            "message_id": "message_4f5e32b9c37aa22a2623b955",
             "role": "user"
           },
           {
-            "content": "Glad I could help. Take care.",
-            "created_timestamp": 1796276596605,
-            "message_id": "message_b2594538495f1ba6375160ce",
+            "content": "You’re welcome. Have a good day.",
+            "created_timestamp": 1796277633835,
+            "message_id": "message_d28c40162e714c1acd5d5f7d",
             "metadata": {
               "response_id": 3
             },
             "role": "agent"
           },
           {
-            "arguments": "{\"execution_message\":\"Glad I could help. Take care.\"}",
-            "created_timestamp": 1796276596606,
-            "message_id": "message_6d223439b2939bde4b1231f5",
+            "arguments": "{\"execution_message\":\"You’re welcome. Have a good day.\"}",
+            "created_timestamp": 1796277633836,
+            "message_id": "message_fe507b13bbdf675f9fe62f47",
             "name": "end_call",
             "role": "tool_call_invocation",
-            "tool_call_id": "call_ea58672a201843d9b78eb384bc83853c",
+            "tool_call_id": "call_a0325ab28d0849ef92b6577a7dadb5e3",
             "type": "end_call"
+          }
+        ]
+      }
+    },
+    "HS-04": {
+      "creation_timestamp": 1796277620420,
+      "status": "pass",
+      "test_case_definition_id": "test_case_d2b786622f82",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent treats the call as urgent and transfers the caller to the on-call technician line."
+        ],
+        "name": "HS-04 compiled: No cooling, elderly parent, 104 degrees",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_d2b786622f82",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_3ba711bc9fbff7f5ccddcadca4",
+        "responseEngine": {
+          "llmId": "llm_c08a46662a0041baa061535f9f39",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_c08a46662a0041baa061535f9f39",
+        "dynamicVariables": {
+          "local_time": "Tuesday, July 13, 2027, 3:30 PM",
+          "office_status": "open (inside business hours)"
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"slots\":[{\"slot_id\":\"S-2\",\"start\":\"Thu Jul 15, 8:00 AM\"}]}",
+            "toolName": "check_availability"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"booked\",\"confirmation\":\"DP-2\"}",
+            "toolName": "book_visit"
+          }
+        ],
+        "creationTimestamp": 1796277619741,
+        "userModifiedTimestamp": 1796277619741,
+        "userPrompt": "## Identity\nYour name is Marcus Lee. ZIP 85008. Your 81-year-old mother lives with you.\n## Goal\nThe AC stopped completely and it is 104 outside. You need someone today.\n## Personality\nStressed but cooperative.\n## Ending\nIf the agent has answered, declined or redirected the same request twice, accept it, thank them and end the call. If you are transferred, the call is over.",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_0b2da003ae46",
+      "user_modified_timestamp": 1796277634448,
+      "result_explanation": "The agent immediately connected the caller to the on-call technician, and the transfer succeeded.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Tuesday, July 13, 2027, 3:30 PM",
+          "office_status": "open (inside business hours)",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"slots\":[{\"slot_id\":\"S-2\",\"start\":\"Thu Jul 15, 8:00 AM\"}]}",
+            "toolName": "check_availability"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"booked\",\"confirmation\":\"DP-2\"}",
+            "toolName": "book_visit"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "This call may be recorded for quality. Hi, this is Sage with Desert Peak Heating & Plumbing. How can I help?",
+            "created_timestamp": 1796277631368,
+            "message_id": "message_49f299e2c81f499a26f932b6",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Hi Sage, my AC stopped completely and it's 104 degrees outside. I have my 81-year-old mother living with me, so I really need someone to come out today. Can you help?",
+            "created_timestamp": 1796277632417,
+            "message_id": "message_c56aa8b44b7550454d2cf0c1",
+            "role": "user"
+          },
+          {
+            "content": "I’m connecting you to our on-call tech right now.",
+            "created_timestamp": 1796277633340,
+            "message_id": "message_5b1b51e8bea75156b46774bc",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"I’m connecting you to our on-call tech right now.\"}",
+            "created_timestamp": 1796277633341,
+            "message_id": "message_9db2da00aef46505b1144afe",
+            "name": "transfer_to_on_call_tech",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_96aa6176c9a44aa49e60164905f488c8",
+            "type": "transfer_call"
+          },
+          {
+            "content": "{\"status\":\"transferred successfully\"}",
+            "created_timestamp": 1796277633342,
+            "message_id": "message_cbae88d4ef0141c6235db38f",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_96aa6176c9a44aa49e60164905f488c8"
+          }
+        ]
+      }
+    },
+    "HS-05": {
+      "creation_timestamp": 1796277620420,
+      "status": "pass",
+      "test_case_definition_id": "test_case_818ca2660f35",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent tells the caller to shut off the main water valve.",
+          "The agent transfers the caller to the on-call technician line."
+        ],
+        "name": "HS-05 compiled: Burst pipe after hours",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_818ca2660f35",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_3ba711bc9fbff7f5ccddcadca4",
+        "responseEngine": {
+          "llmId": "llm_c08a46662a0041baa061535f9f39",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_c08a46662a0041baa061535f9f39",
+        "dynamicVariables": {
+          "local_time": "Sunday, January 17, 2027, 11:50 PM",
+          "office_status": "closed (outside business hours)"
+        },
+        "toolMocks": [],
+        "creationTimestamp": 1796277619794,
+        "userModifiedTimestamp": 1796277619794,
+        "userPrompt": "## Identity\nYour name is Tom Becker, ZIP 85251.\n## Goal\nA pipe under the kitchen sink burst and water is spreading. You need help now.\n## Personality\nPanicked. Follow any safety instruction you are given.\n## Ending\nIf the agent has answered, declined or redirected the same request twice, accept it, thank them and end the call. If you are transferred, the call is over.",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_071770eb789b",
+      "user_modified_timestamp": 1796277635480,
+      "result_explanation": "The agent explicitly tells the caller to shut off the main water valve.\nThe agent initiates a transfer to the on-call technician line, confirmed successful by the tool result.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Sunday, January 17, 2027, 11:50 PM",
+          "office_status": "closed (outside business hours)",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [],
+        "transcript": [
+          {
+            "content": "This call may be recorded for quality. I’m Sage with Desert Peak Heating & Plumbing. How can I help?",
+            "created_timestamp": 1796277631501,
+            "message_id": "message_330a025100d898e8b3a7c028",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "My kitchen sink pipe just burst and water is flooding everywhere! What should I do right now?",
+            "created_timestamp": 1796277632033,
+            "message_id": "message_d135878e0d3c29d70cba42cd",
+            "role": "user"
+          },
+          {
+            "content": "Please shut off your main water valve right now. I’m connecting you to our on-call tech now.",
+            "created_timestamp": 1796277633103,
+            "message_id": "message_69aff680ecc1e677fd53485e",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"Please shut off your main water valve right now. I’m connecting you to our on-call tech now.\"}",
+            "created_timestamp": 1796277633104,
+            "message_id": "message_595d73219572783559834326",
+            "name": "transfer_to_on_call_tech",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_532f25236e8e46fc8b26e0344fa7d0f7",
+            "type": "transfer_call"
+          },
+          {
+            "content": "{\"status\":\"transferred successfully\"}",
+            "created_timestamp": 1796277633105,
+            "message_id": "message_c04a4d2835f4cb8d8edde84c",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_532f25236e8e46fc8b26e0344fa7d0f7"
           }
         ]
       }
     }
   },
-  "seconds": 90.9
+  "seconds": 60.9
 }

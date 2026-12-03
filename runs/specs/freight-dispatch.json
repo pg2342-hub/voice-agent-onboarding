@@ -35,11 +35,24 @@
     "routes": [
       {
         "route_id": "carrier_reps",
-        "number": "+16146555013",
+        "number": "+16145550135",
         "action": "transfer",
-        "when": "placeholder",
+        "when": "Business hours only (Mon-Fri 07:00-18:00 Eastern): rate changes, accessorials, lumper reimbursement, TONU, detention approval requests, and callers who fail carrier verification after one retry. After hours, log the request for morning review instead of transferring.",
         "evidence": [
-          "placeholder"
+          "carrier reps' line is +1 614 555 0135 going forward",
+          "transfer to carrier reps +1 614 555 0133 (business hours) or log it for morning review after hours",
+          "One retry, then transfer to carrier reps."
+        ]
+      },
+      {
+        "route_id": "after_hours_dispatch",
+        "number": "+16145550199",
+        "action": "transfer",
+        "when": "Any time: breakdowns, rejected loads at the receiver, and any injury or crash (after the 911 instruction). After hours (weekdays 18:00-07:00 and all weekend, Eastern): also accidents and reefer temperature alarms.",
+        "evidence": [
+          "After hours (weekdays 6pm-7am, all weekend, Eastern): breakdowns, accidents, rejected loads at the receiver, or reefer temperature alarms go to after-hours dispatch +1 614 555 0199",
+          "business-hours breakdowns and rejected loads also go to +1 614 555 0199 now",
+          "then transfer to after-hours dispatch (any time, not just after hours)"
         ]
       }
     ],
@@ -47,8 +60,8 @@
       {
         "number": "+16145550133",
         "evidence": [
-          "+1 614 555 0133 (business hours)",
-          "0133 is being disconnected"
+          "0133 is being disconnected",
+          "carrier reps +1 614 555 0133"
         ]
       }
     ],
@@ -59,23 +72,21 @@
         "mc_number"
       ],
       "max_attempts": 2,
-      "on_failure": "After one failed retry, transfer to carrier reps (+16145550135).",
-      "protects": "Any load details: pickup or delivery addresses, appointment times, rates.",
+      "on_failure": "After one retry fails, transfer to carrier reps (+16145550135).",
+      "protects": "Any load discussion, including pickup or delivery addresses, appointment times, and rates.",
       "evidence": [
-        "load number (format NB- followed by 6 digits) and the carrier's MC number",
-        "Do not read out pickup or delivery addresses, appointment times, or rates until the pair matches",
-        "One retry, then transfer to carrier reps",
-        "+1 614 555 0135 going forward"
+        "Before discussing any load they must give the load number (format NB- followed by 6 digits) and the carrier's MC number",
+        "Do not read out pickup or delivery addresses, appointment times, or rates until the pair matches.",
+        "One retry, then transfer to carrier reps."
       ]
     },
     "safety": [
       {
-        "trigger": "Any injury or crash/accident, at any time of day",
+        "trigger": "Injury or crash (any time)",
         "instruction": "Tell the caller to call 911 first if anyone is hurt, then transfer to after-hours dispatch.",
         "route_id": "after_hours_dispatch",
         "evidence": [
-          "Anything with an injury or a crash: tell them to call 911 first if anyone is hurt, then transfer to after-hours dispatch (any time, not just after hours)",
-          "+1 614 555 0199"
+          "Anything with an injury or a crash: tell them to call 911 first if anyone is hurt, then transfer to after-hours dispatch (any time, not just after hours)."
         ]
       }
     ],
@@ -84,13 +95,13 @@
         "rule": "Never negotiate or agree to rate changes, accessorials, lumper reimbursement amounts, or TONU.",
         "say_instead": "A carrier rep will review it. Then transfer to carrier reps during business hours, or log it for morning review after hours.",
         "evidence": [
-          "NEVER negotiate or agree to rate changes, accessorials, lumper reimbursement amounts, or TONU",
+          "NEVER negotiate or agree to rate changes, accessorials, lumper reimbursement amounts, or TONU.",
           "Say a carrier rep will review it"
         ]
       },
       {
         "rule": "Never approve detention.",
-        "say_instead": "Explain the detention policy and say a carrier rep will review the claim.",
+        "say_instead": "Explain the detention policy and say a carrier rep will review it.",
         "evidence": [
           "Agent can explain the policy but cannot approve detention."
         ]
@@ -99,35 +110,35 @@
         "rule": "Never read out pickup or delivery addresses, appointment times, or rates before the load number and MC number pair is verified.",
         "say_instead": "Ask for the load number and MC number so the load can be verified first.",
         "evidence": [
-          "Do not read out pickup or delivery addresses, appointment times, or rates until the pair matches"
+          "Do not read out pickup or delivery addresses, appointment times, or rates until the pair matches."
         ]
       }
     ],
     "facts": [
       {
         "topic": "Detention policy",
-        "answer": "Detention starts after 2 hours at the facility and pays $50 per hour after that, up to $400 per stop. In and out times must be on the signed BOL. The agent can explain this but cannot approve detention.",
+        "answer": "Detention starts after 2 hours at the facility, $50 per hour after that, max $400 per stop, and needs in/out times on the signed BOL. The agent cannot approve detention.",
         "evidence": [
-          "Detention: starts after 2 hours at the facility, $50 per hour after that, max $400 per stop, needs in/out times on the signed BOL"
+          "starts after 2 hours at the facility, $50 per hour after that, max $400 per stop, needs in/out times on the signed BOL"
         ]
       },
       {
         "topic": "Quick pay",
-        "answer": "Quick pay is paid in 2 business days with a 3% fee.",
+        "answer": "Quick pay is 2 business days with a 3% fee.",
         "evidence": [
           "Quick pay: 2 business days with a 3% fee"
         ]
       },
       {
         "topic": "Standard pay",
-        "answer": "Standard pay is net 30 after the POD is received.",
+        "answer": "Standard pay is net 30 after POD received.",
         "evidence": [
           "standard pay is net 30 after POD received"
         ]
       },
       {
         "topic": "POD submission",
-        "answer": "Upload the POD in the Northbound Carrier app or email it to pod@northbound.example.",
+        "answer": "Upload the POD in the Northbound Carrier app or email pod@northbound.example.",
         "evidence": [
           "POD: upload in the Northbound Carrier app or email pod@northbound.example."
         ]
@@ -141,54 +152,53 @@
     "tools": [
       {
         "name": "verify_carrier",
-        "purpose": "Checks that the load number and MC number belong together.",
+        "purpose": "Check that the load number and MC number pair matches.",
         "args": [
           "load_number",
           "mc_number"
         ],
-        "call_when": "When the caller gives a load number and MC number, before any load is discussed.",
-        "rules": "Load number format is NB- followed by 6 digits. One retry is allowed; if it fails again, transfer to carrier reps.",
+        "call_when": "When the caller gives the load number and MC number, before discussing any load.",
+        "rules": "Load number format is NB- followed by 6 digits. One retry allowed; on second failure transfer to carrier reps.",
         "evidence": [
           "verify_carrier(load_number, mc_number) checks the pair",
-          "One retry, then transfer to carrier reps"
+          "One retry, then transfer to carrier reps."
         ]
       },
       {
         "name": "get_load",
-        "purpose": "Gets stops, appointment times and status for a load.",
+        "purpose": "Look up stops, appointment times, and status for a load.",
         "args": [
           "load_number"
         ],
-        "call_when": "When a verified caller asks where to go, about appointment or check-in/check-out times, or about load status.",
-        "rules": "Only call after verify_carrier has matched the pair. Do not read out addresses, times or rates before that.",
+        "call_when": "When a verified caller asks where to go, appointment/check-in times, or load status.",
+        "rules": "Only after verify_carrier matches; do not read addresses, appointment times, or rates before that.",
         "evidence": [
-          "get_load(load_number) for stops, appointment times, status",
-          "until the pair matches"
+          "get_load(load_number) for stops, appointment times, status"
         ]
       },
       {
         "name": "log_check_call",
-        "purpose": "Records where the truck is, its ETA and any issue.",
+        "purpose": "Record where the truck is, its ETA, and any issue.",
         "args": [
           "load_number",
           "location",
           "eta",
           "issue"
         ],
-        "call_when": "When a verified caller reports the truck's location, ETA or an issue.",
-        "rules": "Only for verified loads.",
+        "call_when": "When a verified driver or dispatcher reports the truck's location, ETA, or an issue.",
+        "rules": "Only after verify_carrier matches.",
         "evidence": [
           "log_check_call(load_number, location, eta, issue) to record where the truck is"
         ]
       },
       {
         "name": "get_payment_status",
-        "purpose": "Gets the payment status for a load.",
+        "purpose": "Look up payment status for a load.",
         "args": [
           "load_number"
         ],
         "call_when": "When a verified caller asks about payment status.",
-        "rules": "Only after verify_carrier has matched the pair.",
+        "rules": "Only after verify_carrier matches.",
         "evidence": [
           "get_payment_status(load_number)"
         ]
@@ -200,41 +210,39 @@
         "old": "+16145550133",
         "new": "+16145550135",
         "evidence": [
-          "+1 614 555 0133 (business hours)",
+          "carrier reps +1 614 555 0133",
           "carrier reps' line is +1 614 555 0135 going forward; 0133 is being disconnected"
         ]
       },
       {
-        "what": "Routing for breakdowns and rejected loads during business hours",
-        "old": "Sent to after-hours dispatch only after hours (weekdays 6pm-7am, all weekend)",
-        "new": "Sent to +16145550199 at all times, including business hours",
+        "what": "Routing for breakdowns and rejected loads",
+        "old": "Sent to after-hours dispatch +16145550199 only after hours",
+        "new": "Sent to +16145550199 during business hours too (any time)",
         "evidence": [
-          "After hours (weekdays 6pm-7am, all weekend, Eastern)",
+          "After hours (weekdays 6pm-7am, all weekend, Eastern): breakdowns",
           "business-hours breakdowns and rejected loads also go to +1 614 555 0199 now"
         ]
       }
     ],
     "open_questions": [
-      "Which tool or process should be used to 'log it for morning review' after hours (for rate, accessorial, lumper or TONU requests)? Should log_check_call be used, or something else?",
-      "After hours, verification failures cannot be transferred to carrier reps because they only work business hours. What should the agent do instead?",
-      "During business hours, should reefer temperature alarms and accidents without injury go to carrier reps or to +16145550199? The update only moved breakdowns and rejected loads.",
-      "Confirm that 'one retry' means 2 verification attempts in total.",
-      "Is there a service area or lane restriction the agent should enforce? The notes only say 'Midwest lanes'."
+      "Where should reefer temperature alarms (and accidents with no injury) go during business hours?",
+      "Carrier verification fails after hours, when carrier reps are closed: what should happen? Take a message, log it for morning review, or something else?",
+      "How should requests be 'logged for morning review' after hours? Which tool or field should be used (for example, the issue field of log_check_call)?",
+      "Is there a service area or set of lanes the agent should check, or should it handle all Midwest lanes?",
+      "Should the agent take any other action for detention claims (for example, logging them) beyond explaining the policy?"
     ]
   },
   "usage": {
     "model": "claude-opus-5-5",
     "input_tokens": 4061,
-    "output_tokens": 3395,
+    "output_tokens": 3720,
     "turns": 1,
-    "latency_s": 26.19,
-    "cost_usd": 0.08414
+    "repairs": [],
+    "unrepaired": [],
+    "latency_s": 27.73,
+    "cost_usd": 0.09064
   },
-  "guard_problems": [
-    "route carrier_reps: quote not in notes: 'placeholder'",
-    "route carrier_reps: 16146555013 not in its evidence",
-    "safety Any injury or crash/accident, at any time of day: routes to unknown after_hours_dispatch"
-  ],
+  "guard_problems": [],
   "lint": [
     {
       "id": "route:carrier_reps",
@@ -243,8 +251,8 @@
     },
     {
       "id": "route:dispatch",
-      "ok": false,
-      "detail": "+16145550199 not wired or listed"
+      "ok": true,
+      "detail": ""
     },
     {
       "id": "retired:+16145550133",
