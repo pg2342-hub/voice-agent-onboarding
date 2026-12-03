@@ -73,7 +73,7 @@ def run_batch(c, llm_id: str, case_ids: dict[str, str], timeout_s: int = 1500) -
         items = page if isinstance(page, list) else (page.get("test_case_jobs") or page.get("items") or page.get("data") or [])
         runs += items
         key = None if isinstance(page, list) else page.get("pagination_key")
-        if not key or not items:
+        if not key or not items or (not isinstance(page, list) and page.get("has_more") is False):
             break
     by_def = {v: k for k, v in case_ids.items()}
     full = {}

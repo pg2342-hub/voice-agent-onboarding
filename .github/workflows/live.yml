@@ -15,6 +15,9 @@ on:
         description: "Only write specs and configs (Claude), no Retell"
         type: boolean
         default: false
+  push:
+    branches: [main]
+    paths: [runs/request.yml]
 permissions:
   contents: write
 concurrency: live
@@ -34,9 +37,18 @@ jobs:
           RETELL_API_KEY: ${{ secrets.RETELL_API_KEY }}
         run: |
           test -n "$ANTHROPIC_API_KEY" || { echo "Add the ANTHROPIC_API_KEY repository secret first"; exit 1; }
-          ARGS="--runs ${{ inputs.runs }} --template-runs ${{ inputs.template_runs }}"
-          if [ -n "${{ inputs.only }}" ]; then ARGS="$ARGS --only ${{ inputs.only }}"; fi
-          if [ "${{ inputs.specs_only }}" = "true" ]; then ARGS="--specs-only"; else test -n "$RETELL_API_KEY" || { echo "Add the RETELL_API_KEY repository secret first"; exit 1; }; fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            RUNS=$(python -c "import yaml;print(yaml.safe_load(open('runs/request.yml')).get('runs',3))")
+            TRUNS=$(python -c "import yaml;print(yaml.safe_load(open('runs/request.yml')).get('template_runs',1))")
+            ONLY=$(python -c "import yaml;print(' '.join(yaml.safe_load(open('runs/request.yml')).get('only') or []))")
+            SPECS=$(python -c "import yaml;print(str(bool(yaml.safe_load(open('runs/request.yml')).get('specs_only'))).lower())")
+          else
+            RUNS="${{ inputs.runs }}"; TRUNS="${{ inputs.template_runs }}"; ONLY="${{ inputs.only }}"; SPECS="${{ inputs.specs_only }}"
+          fi
+          ARGS="--runs $RUNS --template-runs $TRUNS"
+          if [ -n "$ONLY" ]; then ARGS="$ARGS --only $ONLY"; fi
+          if [ "$SPECS" = "true" ]; then ARGS="--specs-only"; else test -n "$RETELL_API_KEY" || { echo "Add the RETELL_API_KEY repository secret first"; exit 1; }; fi
+          echo "args: $ARGS"
           python scripts/record.py $ARGS 2>&1 | tee runs/last_record.log
       - name: Grade
         if: always()

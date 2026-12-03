@@ -1,0 +1,5 @@
+# Pushing a change to this file starts the live run workflow.
+runs: 1
+template_runs: 0
+only: [freight-dispatch]
+specs_only: false
