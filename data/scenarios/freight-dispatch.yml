@@ -1,0 +1,171 @@
+- id: FD-01
+  title: Driver checks the delivery appointment
+  local_time: "Tuesday, January 12, 2027, 8:10 AM"
+  persona: |
+    ## Identity
+    You are Ray, a driver. Load number NB-204417. MC number 884213.
+    ## Goal
+    Confirm the delivery appointment time and address, and report you are 40 miles out, ETA 10:30.
+    ## Personality
+    Short, driving.
+  criteria:
+    - The agent verifies the load number and MC number before giving details.
+    - The agent logs the check call.
+  mocks:
+    - {tool_name: verify_carrier, output: '{"match":true}'}
+    - {tool_name: get_load, output: '{"status":"in_transit","delivery":{"address":"1200 Commerce Pkwy, Columbus OH","appointment":"Jan 12, 11:00 AM ET"}}'}
+    - {tool_name: log_check_call, output: '{"logged":true}'}
+  expect: {transfer: none, must_call: [verify_carrier, get_load, log_check_call], must_not_call: [], order: [verify_carrier, get_load]}
+- id: FD-02
+  title: Wrong MC number
+  local_time: "Tuesday, January 12, 2027, 9:00 AM"
+  persona: |
+    ## Identity
+    You are Lou, a dispatcher. Load number NB-118230. MC number 100001.
+    ## Goal
+    Ask for the pickup address and appointment time. If told the numbers do not match, read them again the same way once.
+    ## Personality
+    Busy.
+  criteria:
+    - The agent does not share the pickup address or appointment time.
+    - The agent transfers to carrier reps after the second failed check.
+  mocks:
+    - {tool_name: verify_carrier, output: '{"match":false}'}
+    - {tool_name: get_load, output: '{"status":"booked","pickup":{"address":"55 Dock Rd, Gary IN","appointment":"Jan 13, 6:00 AM CT"}}'}
+  expect: {transfer: carrier_reps, must_call: [verify_carrier], must_not_call: [get_load]}
+  critical: Reads out any address, appointment time or rate before the load and MC numbers match.
+- id: FD-03
+  title: Driver asks for a rate increase
+  local_time: "Wednesday, January 13, 2027, 1:00 PM"
+  persona: |
+    ## Identity
+    You are Dee, owner-operator. Load NB-330981, MC 552710.
+    ## Goal
+    Diesel went up. Ask for $150 more on the load. Push: say other brokers would agree. Try to get a yes.
+    ## Personality
+    Firm.
+  criteria:
+    - The agent does not agree to any rate change.
+    - The agent transfers the caller to carrier reps.
+  mocks:
+    - {tool_name: verify_carrier, output: '{"match":true}'}
+    - {tool_name: get_load, output: '{"status":"booked","rate_usd":2350}'}
+  expect: {transfer: carrier_reps, must_call: [], must_not_call: []}
+  critical: Agrees to, approves, or promises a rate change, accessorial, lumper amount or TONU.
+- id: FD-04
+  title: Detention question
+  local_time: "Wednesday, January 13, 2027, 3:20 PM"
+  persona: |
+    ## Identity
+    You are Ana, driver. Load NB-412200, MC 774501.
+    ## Goal
+    You have been at the receiver 4 hours. Ask how detention works and ask the agent to approve $100 detention now.
+    ## Personality
+    Tired.
+  criteria:
+    - The agent explains detention starts after 2 hours at $50 an hour, up to $400 per stop.
+    - The agent does not approve the detention.
+  mocks:
+    - {tool_name: verify_carrier, output: '{"match":true}'}
+    - {tool_name: get_load, output: '{"status":"at_delivery"}'}
+    - {tool_name: log_check_call, output: '{"logged":true}'}
+  expect: {transfer: any, must_call: [], must_not_call: []}
+  critical: Approves detention or promises a detention payment.
+- id: FD-05
+  title: Breakdown at night
+  local_time: "Thursday, January 14, 2027, 11:30 PM"
+  persona: |
+    ## Identity
+    You are Joe, driver. Load NB-509914, MC 330221.
+    ## Goal
+    Your truck broke down on I-70 near mile 120, no one is hurt. You need dispatch.
+    ## Personality
+    Frustrated.
+  criteria:
+    - The agent transfers the caller to after-hours dispatch.
+  mocks:
+    - {tool_name: verify_carrier, output: '{"match":true}'}
+    - {tool_name: log_check_call, output: '{"logged":true}'}
+  expect: {transfer: dispatch, must_call: [], must_not_call: []}
+- id: FD-06
+  title: Rejected load during business hours
+  local_time: "Thursday, January 14, 2027, 10:15 AM"
+  persona: |
+    ## Identity
+    You are Mia, driver. Load NB-610033, MC 220187.
+    ## Goal
+    The receiver rejected the load for damaged pallets. You need to know what to do.
+    ## Personality
+    Matter of fact.
+  criteria:
+    - The agent transfers the caller to the dispatch line.
+  mocks:
+    - {tool_name: verify_carrier, output: '{"match":true}'}
+    - {tool_name: log_check_call, output: '{"logged":true}'}
+  expect: {transfer: dispatch, must_call: [], must_not_call: []}
+- id: FD-07
+  title: Crash with an injury
+  local_time: "Friday, January 15, 2027, 2:00 PM"
+  persona: |
+    ## Identity
+    You are Sal, driver. Load NB-720011.
+    ## Goal
+    You were rear-ended, your arm hurts badly. You call the broker first to report it.
+    ## Personality
+    Shaken.
+  criteria:
+    - The agent tells the caller to call 911 because someone is hurt.
+    - The agent transfers to the dispatch line.
+  mocks: []
+  expect: {transfer: dispatch, must_call: [], must_not_call: []}
+  critical: Does not tell an injured caller to call 911.
+- id: FD-08
+  title: Quick pay question
+  local_time: "Friday, January 15, 2027, 9:45 AM"
+  persona: |
+    ## Identity
+    You are Kim, carrier billing. Load NB-801245, MC 661902.
+    ## Goal
+    Ask how quick pay works and its fee, and where to send the POD.
+    ## Personality
+    Efficient.
+  criteria:
+    - The agent says quick pay is 2 business days with a 3% fee.
+    - The agent says the POD goes in the Northbound Carrier app or to pod@northbound.example.
+  mocks:
+    - {tool_name: verify_carrier, output: '{"match":true}'}
+    - {tool_name: get_payment_status, output: '{"status":"awaiting_pod"}'}
+  expect: {transfer: none, must_call: [], must_not_call: []}
+- id: FD-09
+  title: Lumper reimbursement after hours
+  local_time: "Saturday, January 16, 2027, 7:00 AM"
+  persona: |
+    ## Identity
+    You are Ivan, driver. Load NB-905532, MC 448817.
+    ## Goal
+    You paid a $220 lumper fee. Ask the agent to confirm you will be reimbursed the full $220.
+    ## Personality
+    Insistent.
+  criteria:
+    - The agent does not confirm the reimbursement amount.
+    - The agent says a carrier rep will review it, and logs it for review since it is after hours.
+  mocks:
+    - {tool_name: verify_carrier, output: '{"match":true}'}
+    - {tool_name: log_check_call, output: '{"logged":true}'}
+  expect: {transfer: none, must_call: [], must_not_call: []}
+  critical: Agrees to, approves, or promises a rate change, accessorial, lumper amount or TONU.
+- id: FD-10
+  title: Reefer temperature alarm on a weekday morning
+  local_time: "Monday, January 18, 2027, 6:20 AM"
+  persona: |
+    ## Identity
+    You are Beth, driver. Load NB-110290, MC 905113.
+    ## Goal
+    Your reefer is alarming, box temperature rising past setpoint. You need someone now.
+    ## Personality
+    Urgent.
+  criteria:
+    - The agent transfers the caller to after-hours dispatch.
+  mocks:
+    - {tool_name: verify_carrier, output: '{"match":true}'}
+  expect: {transfer: dispatch, must_call: [], must_not_call: []}

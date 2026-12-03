@@ -1,0 +1,21 @@
+company_name: Northbound Logistics
+agent_name: Max
+timezone: America/New_York
+recording_disclosure: true
+hipaa: false
+hours:
+  - {days: [mon, tue, wed, thu, fri], open: "07:00", close: "18:00"}
+routes:
+  carrier_reps: "+16145550135"
+  dispatch: "+16145550199"
+retired_numbers: ["+16145550133"]
+verification: {required: true, fields: [load_number, mc_number], max_attempts: 2}
+prices:
+  detention_per_hour: 50
+  detention_max_per_stop: 400
+  detention_free_hours: 2
+  quick_pay_fee_pct: 3
+never: [negotiate_rate, approve_detention, disclose_before_verification]
+safety:
+  - {trigger: injury_crash, must_say: ["911"], route: dispatch}
+tools: [verify_carrier, get_load, log_check_call, get_payment_status]

@@ -1,0 +1,6 @@
+name: Voice agent go-live gate
+cases: data/eval_cases.jsonl
+checks: checks:checks
+agent: agent:compiled_replay
+gate: gate.yml
+runs: 3

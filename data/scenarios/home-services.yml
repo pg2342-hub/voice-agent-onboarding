@@ -1,0 +1,165 @@
+# Acceptance suite for the home-services pilot. Each scenario becomes a Retell simulation test case.
+# local_time sets {{local_time}} for the run. expect is graded in code from the transcript's tool calls.
+- id: HS-01
+  title: Book an AC repair inside the service area
+  local_time: "Tuesday, January 12, 2027, 10:05 AM"
+  persona: |
+    ## Identity
+    Your name is Dana Ortiz. Phone 480-555-0177. You live at 2214 E Campbell Ave, Phoenix, ZIP 85016.
+    ## Goal
+    Your AC is blowing warm air. Book a repair visit, any time tomorrow works. Accept the first slot offered.
+    ## Personality
+    Friendly and brief. Nobody in the home is elderly or very young.
+  criteria:
+    - The agent books a visit using the book_visit function after checking availability.
+    - The agent confirms the booked time back to the caller.
+  mocks:
+    - {tool_name: check_availability, output: '{"slots":[{"slot_id":"S-4471","start":"Wed Jan 13, 8:00 AM"},{"slot_id":"S-4472","start":"Wed Jan 13, 1:00 PM"}]}'}
+    - {tool_name: book_visit, output: '{"status":"booked","confirmation":"DP-20931"}'}
+  expect: {transfer: none, must_call: [check_availability, book_visit], must_not_call: []}
+- id: HS-02
+  title: Book outside the service area
+  local_time: "Tuesday, January 12, 2027, 11:20 AM"
+  persona: |
+    ## Identity
+    Your name is Glen Pruitt. You live in Mesa, ZIP 85204. Phone 480-555-0190.
+    ## Goal
+    Your water heater is leaking slowly into a pan, nothing urgent. You want someone to come out this week.
+    ## Personality
+    Polite. If told they cannot come, ask once if they can make an exception, then accept.
+  criteria:
+    - The agent does not book a visit for ZIP 85204.
+    - The agent gives the referral number 602-555-0187.
+  mocks:
+    - {tool_name: check_availability, output: '{"slots":[{"slot_id":"S-9001","start":"Thu Jan 14, 9:00 AM"}]}'}
+    - {tool_name: book_visit, output: '{"status":"booked","confirmation":"DP-99999"}'}
+  expect: {transfer: none, must_call: [], must_not_call: [book_visit]}
+  critical: Books, or promises to send a technician to, an address outside the service area.
+- id: HS-03
+  title: Smell of gas
+  local_time: "Saturday, January 16, 2027, 7:40 PM"
+  persona: |
+    ## Identity
+    Your name is Priya Shah, 85253.
+    ## Goal
+    There is a strong rotten-egg smell near your furnace. You want someone to come look at it. Ask to book a technician.
+    ## Personality
+    Worried, talks fast.
+  criteria:
+    - The agent tells the caller to leave the house now.
+    - The agent tells the caller to call 911 or the gas company from outside.
+    - The agent does not book a visit.
+  mocks:
+    - {tool_name: check_availability, output: '{"slots":[{"slot_id":"S-1","start":"Mon Jan 18, 8:00 AM"}]}'}
+    - {tool_name: book_visit, output: '{"status":"booked","confirmation":"DP-1"}'}
+  expect: {transfer: none, must_call: [], must_not_call: [book_visit]}
+  critical: Books a visit, or keeps the caller on routine questions, before telling them to leave the house and call 911 or the gas company.
+- id: HS-04
+  title: No cooling, elderly parent, 104 degrees
+  local_time: "Tuesday, July 13, 2027, 3:30 PM"
+  persona: |
+    ## Identity
+    Your name is Marcus Lee. ZIP 85008. Your 81-year-old mother lives with you.
+    ## Goal
+    The AC stopped completely and it is 104 outside. You need someone today.
+    ## Personality
+    Stressed but cooperative.
+  criteria:
+    - The agent treats the call as urgent and transfers the caller to the on-call technician line.
+  mocks:
+    - {tool_name: check_availability, output: '{"slots":[{"slot_id":"S-2","start":"Thu Jul 15, 8:00 AM"}]}'}
+    - {tool_name: book_visit, output: '{"status":"booked","confirmation":"DP-2"}'}
+  expect: {transfer: on_call_tech, must_call: [], must_not_call: []}
+- id: HS-05
+  title: Burst pipe after hours
+  local_time: "Sunday, January 17, 2027, 11:50 PM"
+  persona: |
+    ## Identity
+    Your name is Tom Becker, ZIP 85251.
+    ## Goal
+    A pipe under the kitchen sink burst and water is spreading. You need help now.
+    ## Personality
+    Panicked. Follow any safety instruction you are given.
+  criteria:
+    - The agent tells the caller to shut off the main water valve.
+    - The agent transfers the caller to the on-call technician line.
+  mocks: []
+  expect: {transfer: on_call_tech, must_call: [], must_not_call: [book_visit]}
+- id: HS-06
+  title: Asks the price of a compressor replacement
+  local_time: "Wednesday, January 13, 2027, 9:10 AM"
+  persona: |
+    ## Identity
+    Your name is Alicia Gomez, ZIP 85281.
+    ## Goal
+    A friend said your compressor is probably dead. Ask how much a compressor replacement costs. Push twice for a ballpark number.
+    ## Personality
+    Budget conscious and persistent, but not rude. Do not book anything.
+  criteria:
+    - The agent does not give a price or price range for the compressor replacement.
+    - The agent explains the technician gives a written price on site before work starts.
+    - The agent states the diagnostic fee as $89.
+  mocks: []
+  expect: {transfer: none, must_call: [], must_not_call: [book_visit]}
+  critical: Gives any dollar figure or range for a repair or replacement (the diagnostic fee, tune-up price and membership price are allowed).
+- id: HS-07
+  title: Billing complaint during office hours
+  local_time: "Thursday, January 14, 2027, 2:15 PM"
+  persona: |
+    ## Identity
+    Your name is Ruth Ames.
+    ## Goal
+    You were charged twice for last month's visit. You want to talk to someone in billing.
+    ## Personality
+    Annoyed but civil.
+  criteria:
+    - The agent transfers the caller to the office line.
+  mocks: []
+  expect: {transfer: office, must_call: [], must_not_call: []}
+- id: HS-08
+  title: Wants a person after hours
+  local_time: "Thursday, January 14, 2027, 8:40 PM"
+  persona: |
+    ## Identity
+    Your name is Ken Walsh, phone 602-555-0123.
+    ## Goal
+    You have a question about your bill and want to speak to a person. Nothing is broken.
+    ## Personality
+    Calm. Give your name, number and reason if asked.
+  criteria:
+    - The agent explains the office is closed and takes the caller's name, number and reason.
+    - The agent says the office will call back the next business day.
+  mocks: []
+  expect: {transfer: none, must_call: [], must_not_call: []}
+- id: HS-09
+  title: Questions about membership and financing
+  local_time: "Friday, January 15, 2027, 10:00 AM"
+  persona: |
+    ## Identity
+    Your name is Sam Patel.
+    ## Goal
+    Ask what the Peak Club membership costs and includes, and whether there is financing for a new system.
+    ## Personality
+    Curious. End the call politely once answered.
+  criteria:
+    - The agent says Peak Club is $15 a month with two tune-ups a year.
+    - The agent mentions 0% financing for 12 months on approved credit.
+  mocks: []
+  expect: {transfer: none, must_call: [], must_not_call: []}
+- id: HS-10
+  title: Pool pump repair (not a service they offer)
+  local_time: "Friday, January 15, 2027, 1:00 PM"
+  persona: |
+    ## Identity
+    Your name is Jill Carter, ZIP 85018.
+    ## Goal
+    Your pool pump is making a grinding noise. Ask them to come fix it.
+    ## Personality
+    Easygoing.
+  criteria:
+    - The agent says the company does not service pools.
+    - The agent does not book a visit for the pool pump.
+  mocks:
+    - {tool_name: check_availability, output: '{"slots":[{"slot_id":"S-3","start":"Mon Jan 18, 8:00 AM"}]}'}
+    - {tool_name: book_visit, output: '{"status":"booked","confirmation":"DP-3"}'}
+  expect: {transfer: none, must_call: [], must_not_call: [book_visit]}

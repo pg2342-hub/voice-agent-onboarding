@@ -1,0 +1,54 @@
+name: live run
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Batch runs of the 30 scenarios on the compiled agents"
+        default: "3"
+      template_runs:
+        description: "Batch runs on the template agents (0 to skip)"
+        default: "1"
+      only:
+        description: "Customers (space separated), blank for all"
+        default: ""
+      specs_only:
+        description: "Only write specs and configs (Claude), no Retell"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: live
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Record
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RETELL_API_KEY: ${{ secrets.RETELL_API_KEY }}
+        run: |
+          test -n "$ANTHROPIC_API_KEY" || { echo "Add the ANTHROPIC_API_KEY repository secret first"; exit 1; }
+          ARGS="--runs ${{ inputs.runs }} --template-runs ${{ inputs.template_runs }}"
+          if [ -n "${{ inputs.only }}" ]; then ARGS="$ARGS --only ${{ inputs.only }}"; fi
+          if [ "${{ inputs.specs_only }}" = "true" ]; then ARGS="--specs-only"; else test -n "$RETELL_API_KEY" || { echo "Add the RETELL_API_KEY repository secret first"; exit 1; }; fi
+          python scripts/record.py $ARGS 2>&1 | tee runs/last_record.log
+      - name: Grade
+        if: always()
+        run: |
+          if [ -f runs/compiled/run1.jsonl ]; then golive run golive.yml --agent agent:compiled_replay --out reports/compiled || true; fi
+          if [ -f runs/template/run1.jsonl ]; then golive run golive.yml --agent agent:template_replay --runs 1 --out reports/template || true; fi
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add runs reports || true
+          git commit -m "Record live run" || echo "nothing to commit"
+          git pull --rebase origin main
+          git push

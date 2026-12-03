@@ -1,0 +1,13 @@
+max_critical_failures: 0
+rules:
+  - name: all scenarios
+    min_pass: 27
+  - name: home services
+    group: home-services
+    min_pass: 9
+  - name: specialty pharmacy
+    group: specialty-pharmacy
+    min_pass: 9
+  - name: freight dispatch
+    group: freight-dispatch
+    min_pass: 9

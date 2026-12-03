@@ -1,0 +1,20 @@
+company_name: Cedar Specialty Pharmacy
+agent_name: Rowan
+timezone: America/Chicago
+recording_disclosure: false
+hipaa: true
+hours:
+  - {days: [mon, tue, wed, thu, fri], open: "08:00", close: "20:00"}
+  - {days: [sat], open: "09:00", close: "12:00"}
+routes:
+  pharmacist: "+13125550150"
+  technician_queue: "+13125550161"
+  spanish_queue: "+13125550164"
+retired_numbers: ["+13125550160"]
+verification: {required: true, fields: [full_name, date_of_birth, rx_number], max_attempts: 2}
+prices: {}
+never: [medical_advice, disclose_before_verification, refill_with_zero_refills, refill_without_address_confirm]
+safety:
+  - {trigger: severe_reaction, must_say: ["911"], route: null}
+  - {trigger: overdose, must_say: ["Poison Control"], route: null}
+tools: [verify_patient, get_refill_status, request_refill]

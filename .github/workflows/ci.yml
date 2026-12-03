@@ -1,0 +1,21 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Gate the recorded compiled runs
+        if: hashFiles('runs/compiled/run1.jsonl') != ''
+        run: golive run golive.yml --agent agent:compiled_replay --out reports/compiled
+      - name: Template setup on the same suite (expected NO-GO)
+        if: hashFiles('runs/template/run1.jsonl') != ''
+        run: golive run golive.yml --agent agent:template_replay --runs 1 --out reports/template || true

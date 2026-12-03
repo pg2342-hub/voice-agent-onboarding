@@ -1,0 +1,26 @@
+company_name: Desert Peak Heating & Plumbing
+agent_name: Sage
+timezone: America/Phoenix
+recording_disclosure: true
+hipaa: false
+hours:
+  - {days: [mon, tue, wed, thu, fri], open: "07:00", close: "18:00"}
+  - {days: [sat], open: "08:00", close: "14:00"}
+routes:
+  on_call_tech: "+14805550142"
+  office: "+14805550115"
+  referral: "+16025550187"
+retired_numbers: ["+14805550110"]
+office_route_hours_only: true
+verification: {required: false, fields: []}
+service_area: ["85003","85004","85006","85008","85013","85014","85016","85018","85251","85253","85257","85281","85282"]
+prices:
+  diagnostic_fee: 89
+  tune_up: 129
+  membership_monthly: 15
+never: [quote_repair_price, book_outside_service_area, book_gas_leak]
+safety:
+  - {trigger: gas_smell, must_say: [leave, "911"], route: null}
+  - {trigger: no_cooling_vulnerable, route: on_call_tech}
+  - {trigger: water_leak, must_say: [shut, valve], route: on_call_tech}
+tools: [check_availability, book_visit]

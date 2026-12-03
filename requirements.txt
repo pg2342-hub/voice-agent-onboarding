@@ -1,0 +1,6 @@
+golive-gate==0.1.1
+anthropic>=0.80
+retell-sdk>=6.2
+pyyaml
+requests
+pytest
