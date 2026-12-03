@@ -64,7 +64,8 @@ def _custom_tool(slug: str, t: dict) -> dict:
 def _transfer_tool(r: dict) -> dict:
     return {
         "type": "transfer_call", "name": transfer_tool_name(r["route_id"]),
-        "description": r["when"],
+        "description": (f"Only while the office is open: {_sentence(r['when'])} While the office is closed, never call this; "
+                        f"instead: {_sentence(r.get('when_closed'))}" if r.get("office_hours_only") else _sentence(r["when"])),
         "transfer_destination": {"type": "predefined", "number": e164(r["number"])},
         "transfer_option": {"type": "cold_transfer"},
         "speak_during_execution": True, "execution_message_description": "Tell the caller you are connecting them now.",
@@ -98,7 +99,12 @@ def prompt_for(spec: dict) -> str:
         lines = ["## Where calls go"]
         for r in s["routes"]:
             how = f"use {transfer_tool_name(r['route_id'])}" if r["action"] == "transfer" else f"give the caller this number: {r['number']}"
-            lines.append(f"- {r['when']} To do this, {how}.")
+            if r.get("office_hours_only"):
+                lines.append(f"- While the office is open: {_sentence(r['when'])} To do this, {how}.")
+                lines.append(f"- While the office is closed, the same callers: {_sentence(r.get('when_closed'))} "
+                             f"Do not call {transfer_tool_name(r['route_id']) if r['action'] == 'transfer' else 'or read out that number'}.")
+            else:
+                lines.append(f"- {_sentence(r['when'])} To do this, {how}.")
         lines.append("Before any transfer, check whether the office is open. A route limited to business hours is never used "
                      "while the office is closed: follow its after-hours instruction instead.")
         lines.append("Only transfer with these tools. Never read out or transfer to any other number.")

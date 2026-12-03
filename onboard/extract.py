@@ -37,8 +37,10 @@ SPEC_SCHEMA = {
             "route_id": {"type": "string", "description": "snake_case name, e.g. on_call_tech, pharmacist, carrier_reps"},
             "number": {"type": "string", "description": "E.164, e.g. +14805550142"},
             "action": {"type": "string", "enum": ["transfer", "give_number"]},
-            "when": {"type": "string", "description": "When to use it, in one or two sentences, including hours limits and what to do outside them"},
-            "evidence": EVIDENCE}, "required": ["route_id", "number", "action", "when", "evidence"]}},
+            "when": {"type": "string", "description": "Which callers or situations go here, in one or two sentences"},
+            "office_hours_only": {"type": "boolean", "description": "True when the notes limit this route to business hours"},
+            "when_closed": {"type": ["string", "null"], "description": "For an office-hours-only route: exactly what to do instead while closed"},
+            "evidence": EVIDENCE}, "required": ["route_id", "number", "action", "when", "office_hours_only", "when_closed", "evidence"]}},
         "retired_numbers": {"type": "array", "items": {"type": "object", "properties": {"number": {"type": "string"}, "evidence": EVIDENCE}, "required": ["number", "evidence"]}},
         "verification": {"type": "object", "properties": {
             "required": {"type": "boolean"}, "fields": {"type": "array", "items": {"type": "string"}},
@@ -80,7 +82,7 @@ submit_spec once.
 - Write phone numbers in E.164. Times in 24-hour HH:MM, in the customer's time zone.
 - evidence: copy the exact words from the notes, short, as written. Every number you report must appear in its evidence.
 - routes: one entry per destination the agent transfers to or reads out (referral lines are give_number).
-  Put hours limits and the after-hours fallback in when.
+  Mark routes the notes limit to business hours with office_hours_only, and put the after-hours fallback in when_closed.
 - safety: emergencies where the agent must say something before anything else; route_id is where to transfer after
   the instruction, or null when the instruction ends the agent's part.
 - service_area: empty zips and an empty outside when the notes give no area."""

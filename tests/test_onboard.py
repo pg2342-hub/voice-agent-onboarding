@@ -92,3 +92,15 @@ def test_suite_shape():
     assert len(sc) == 30 and len({s["id"] for _, s in sc}) == 30
     for _, s in sc:
         assert s["criteria"] and s["persona"] and s["local_time"]
+
+
+def test_office_hours_route_and_status():
+    from onboard.hours import office_status
+
+    s = spec()
+    s["routes"][1].update(office_hours_only=True, when_closed="Take a message and say the office calls back next business day.")
+    cfg = compile_spec("home-services", s)
+    tool = next(t for t in cfg["llm"]["general_tools"] if t["name"] == "transfer_to_office")
+    assert tool["description"].startswith("Only while the office is open")
+    assert "Do not call transfer_to_office" in cfg["llm"]["general_prompt"]
+    assert office_status(s, "Thursday, January 14, 2027, 8:40 PM").startswith("closed")
