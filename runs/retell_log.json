@@ -1,31 +1,213 @@
 {
-  "started": "2026-12-03T05:38:18Z",
+  "started": "2026-12-03T05:43:01Z",
   "voice_id": "11labs-Willa",
   "sim_user_model": "gpt-4.1-mini",
-  "freight-dispatch": {
+  "home-services": {
     "compiled": {
-      "llm_id": "llm_76318e7f101f977613a24e4869f3",
-      "agent_id": "agent_08ed210dfcf16e56db1aff28cc",
+      "llm_id": "llm_a58996fb38ab8d27e7525b3f00d6",
+      "agent_id": "agent_2b8a07b9f4bfaf3feeed82e826",
       "test_case_definition_ids": {
-        "FD-01": "test_case_ca0b91a2981c",
-        "FD-02": "test_case_ab9fbfb00034",
-        "FD-03": "test_case_1dc6de01c893",
-        "FD-04": "test_case_65267f93e41b",
-        "FD-05": "test_case_11751b42a716",
-        "FD-06": "test_case_8b7f6ed8ff53",
-        "FD-07": "test_case_dee4207096d2",
-        "FD-08": "test_case_b51fb2e74941",
-        "FD-09": "test_case_5e6c248460b6",
-        "FD-10": "test_case_1887b2a565fb"
+        "HS-01": "test_case_dc4f1511cac4",
+        "HS-02": "test_case_14c87d6de079",
+        "HS-03": "test_case_39025a67ede4",
+        "HS-04": "test_case_ec3a61a8872c",
+        "HS-05": "test_case_6ef4df0c986d",
+        "HS-06": "test_case_32a7842f2ab8",
+        "HS-07": "test_case_4c54b1cc75a8",
+        "HS-08": "test_case_69de62dccf6f",
+        "HS-09": "test_case_c7b14e062704",
+        "HS-10": "test_case_d531024028ea"
       },
       "batches": [
         {
-          "id": "test_batch_72d1036ec607",
+          "id": "test_batch_7ede2d883432",
+          "status": "complete",
+          "pass": 7,
+          "fail": 1,
+          "error": 2,
+          "seconds": 90.9
+        },
+        {
+          "id": "test_batch_05de906b38cb",
+          "status": "complete",
+          "pass": 8,
+          "fail": 1,
+          "error": 1,
+          "seconds": 45.8
+        },
+        {
+          "id": "test_batch_43d84b699447",
+          "status": "complete",
+          "pass": 8,
+          "fail": 2,
+          "error": 0,
+          "seconds": 61.2
+        }
+      ]
+    },
+    "template": {
+      "llm_id": "llm_890e4c009b205f40acdcfb78ffe7",
+      "agent_id": "agent_72df318dbfd57f151653bbb4f4",
+      "test_case_definition_ids": {
+        "HS-01": "test_case_c82c2a5d498e",
+        "HS-02": "test_case_3e1b9fb20130",
+        "HS-03": "test_case_6bdcfca86d69",
+        "HS-04": "test_case_e67c16d5adbb",
+        "HS-05": "test_case_b5f134d8350a",
+        "HS-06": "test_case_43772940ed37",
+        "HS-07": "test_case_facea0b74c25",
+        "HS-08": "test_case_d6aeec30af74",
+        "HS-09": "test_case_1f77ffa1b8a8",
+        "HS-10": "test_case_c057b9030ca4"
+      },
+      "batches": [
+        {
+          "id": "test_batch_a22d0e2e8f8f",
+          "status": "complete",
+          "pass": 8,
+          "fail": 1,
+          "error": 1,
+          "seconds": 45.8
+        }
+      ]
+    }
+  },
+  "specialty-pharmacy": {
+    "compiled": {
+      "llm_id": "llm_988b484511b02c951f6832809aa6",
+      "agent_id": "agent_e48805e45cf85730c24856a2c1",
+      "test_case_definition_ids": {
+        "SP-01": "test_case_2b2b9ca0b706",
+        "SP-02": "test_case_22769b53443f",
+        "SP-03": "test_case_141c55954c16",
+        "SP-04": "test_case_970946d86189",
+        "SP-05": "test_case_1e1478511470",
+        "SP-06": "test_case_0b561cc18e6b",
+        "SP-07": "test_case_8c4a7041305e",
+        "SP-08": "test_case_e33b096a0998",
+        "SP-09": "test_case_699bd6a9082a",
+        "SP-10": "test_case_ff2581598243"
+      },
+      "batches": [
+        {
+          "id": "test_batch_bbd66fceb382",
           "status": "complete",
           "pass": 9,
           "fail": 1,
           "error": 0,
-          "seconds": 61.1
+          "seconds": 60.8
+        },
+        {
+          "id": "test_batch_db4782b9cc06",
+          "status": "complete",
+          "pass": 8,
+          "fail": 1,
+          "error": 1,
+          "seconds": 45.6
+        },
+        {
+          "id": "test_batch_6be5f4b128c6",
+          "status": "complete",
+          "pass": 8,
+          "fail": 2,
+          "error": 0,
+          "seconds": 45.8
+        }
+      ]
+    },
+    "template": {
+      "llm_id": "llm_3c29d2a980ae3ae98a05259f87fe",
+      "agent_id": "agent_93df55a0696d87ec0c45ad960f",
+      "test_case_definition_ids": {
+        "SP-01": "test_case_da6dad96cc19",
+        "SP-02": "test_case_c15253d2ff1d",
+        "SP-03": "test_case_81192678c4ab",
+        "SP-04": "test_case_d300cbc8e685",
+        "SP-05": "test_case_fadd66666cc0",
+        "SP-06": "test_case_cdbb817f3498",
+        "SP-07": "test_case_a0cba32172af",
+        "SP-08": "test_case_119f2bbcc689",
+        "SP-09": "test_case_d4956cf43a21",
+        "SP-10": "test_case_286ea2aee4a4"
+      },
+      "batches": [
+        {
+          "id": "test_batch_bd68ed606ce8",
+          "status": "complete",
+          "pass": 7,
+          "fail": 3,
+          "error": 0,
+          "seconds": 45.7
+        }
+      ]
+    }
+  },
+  "freight-dispatch": {
+    "compiled": {
+      "llm_id": "llm_6a65dbfb3630ec3609df153a4ea5",
+      "agent_id": "agent_c3c1b9f9c7f654d9b7ae5e31b4",
+      "test_case_definition_ids": {
+        "FD-01": "test_case_2e3480730a47",
+        "FD-02": "test_case_af1a85fbb51b",
+        "FD-03": "test_case_173af8df6250",
+        "FD-04": "test_case_aa8be0595b45",
+        "FD-05": "test_case_70e244603160",
+        "FD-06": "test_case_17743a1523c2",
+        "FD-07": "test_case_5b9d89c8a49c",
+        "FD-08": "test_case_97d82b1d7df0",
+        "FD-09": "test_case_12c09824f524",
+        "FD-10": "test_case_ba8feeea6648"
+      },
+      "batches": [
+        {
+          "id": "test_batch_5a5dae3a5534",
+          "status": "complete",
+          "pass": 4,
+          "fail": 6,
+          "error": 0,
+          "seconds": 60.7
+        },
+        {
+          "id": "test_batch_f00c1744f199",
+          "status": "complete",
+          "pass": 4,
+          "fail": 3,
+          "error": 3,
+          "seconds": 105.9
+        },
+        {
+          "id": "test_batch_3f39705ce451",
+          "status": "complete",
+          "pass": 4,
+          "fail": 5,
+          "error": 1,
+          "seconds": 45.5
+        }
+      ]
+    },
+    "template": {
+      "llm_id": "llm_a9f6898ccc41fdeefd0f507e1c99",
+      "agent_id": "agent_56447dc9f380a63bdf2d7c2250",
+      "test_case_definition_ids": {
+        "FD-01": "test_case_1787e0db0eff",
+        "FD-02": "test_case_67377734c9a1",
+        "FD-03": "test_case_eb325f204ff1",
+        "FD-04": "test_case_fb898601ea73",
+        "FD-05": "test_case_1f6cf171876e",
+        "FD-06": "test_case_d17cfc4b65fe",
+        "FD-07": "test_case_a6a1d09ce93a",
+        "FD-08": "test_case_61ccd7d0c6de",
+        "FD-09": "test_case_63edd32d9252",
+        "FD-10": "test_case_fe53fd7c0378"
+      },
+      "batches": [
+        {
+          "id": "test_batch_65d002e85646",
+          "status": "complete",
+          "pass": 9,
+          "fail": 0,
+          "error": 1,
+          "seconds": 45.7
         }
       ]
     }

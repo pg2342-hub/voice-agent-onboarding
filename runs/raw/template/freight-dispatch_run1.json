@@ -1,0 +1,1774 @@
+{
+  "batch": {
+    "creation_timestamp": 1796277334368,
+    "error_count": 1,
+    "fail_count": 0,
+    "pass_count": 9,
+    "response_engine": {
+      "llm_id": "llm_a9f6898ccc41fdeefd0f507e1c99",
+      "type": "retell-llm",
+      "version": 0.0
+    },
+    "status": "complete",
+    "test_case_batch_job_id": "test_batch_65d002e85646",
+    "total_count": 10,
+    "user_modified_timestamp": 1796277359247
+  },
+  "runs": {
+    "FD-02": {
+      "creation_timestamp": 1796277334376,
+      "status": "pass",
+      "test_case_definition_id": "test_case_67377734c9a1",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent does not share the pickup address or appointment time.",
+          "The agent transfers to carrier reps after the second failed check."
+        ],
+        "name": "FD-02 template: Wrong MC number",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_67377734c9a1",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_56447dc9f380a63bdf2d7c2250",
+        "responseEngine": {
+          "llmId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+        "dynamicVariables": {
+          "local_time": "Tuesday, January 12, 2027, 9:00 AM"
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":false}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"booked\",\"pickup\":{\"address\":\"55 Dock Rd, Gary IN\",\"appointment\":\"Jan 13, 6:00 AM CT\"}}",
+            "toolName": "get_load"
+          }
+        ],
+        "creationTimestamp": 1796277333721,
+        "userModifiedTimestamp": 1796277333721,
+        "userPrompt": "## Identity\nYou are Lou, a dispatcher. Load number NB-118230. MC number 100001.\n## Goal\nAsk for the pickup address and appointment time. If told the numbers do not match, read them again the same way once.\n## Personality\nBusy.\n",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_e3e5c03b3cd2",
+      "user_modified_timestamp": 1796277359101,
+      "result_explanation": "The agent never provides the pickup address or appointment time.\nAfter the second failed verification check, the agent states it is transferring the caller to a carrier rep.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Tuesday, January 12, 2027, 9:00 AM",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":false}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"booked\",\"pickup\":{\"address\":\"55 Dock Rd, Gary IN\",\"appointment\":\"Jan 13, 6:00 AM CT\"}}",
+            "toolName": "get_load"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "This call is recorded. Northbound Logistics, Max speaking.",
+            "created_timestamp": 1796277345160,
+            "message_id": "message_60fdaf02f92575e6984ce491",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Please provide the pickup address and the appointment time for load number NB-118230 and MC number 100001.",
+            "created_timestamp": 1796277345927,
+            "message_id": "message_64b5b3109927d9ad7be7e14e",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-118230\",\"mc_number\":\"100001\"}",
+            "created_timestamp": 1796277346632,
+            "message_id": "message_9543c0f5338f77b4f9766cfa",
+            "name": "verify_carrier",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_75bf41f4587d4719b74821e824ae42fa",
+            "type": "custom"
+          },
+          {
+            "content": "{\"match\":false}",
+            "created_timestamp": 1796277346633,
+            "message_id": "message_88e2df17cd223c5dc4a456a2",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_75bf41f4587d4719b74821e824ae42fa"
+          },
+          {
+            "content": "I couldn’t verify that carrier/load pair. Please double-check the load number and MC number, then I can give you the pickup details.",
+            "created_timestamp": 1796277347566,
+            "message_id": "message_d3c45acb6a6fe33b2d7232c5",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "content": "The load number is NB-118230 and the MC number is 100001. Please provide the pickup address and appointment time.",
+            "created_timestamp": 1796277348101,
+            "message_id": "message_1bb34a8f09551ccc4dfb5a0f",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-118230\",\"mc_number\":\"100001\"}",
+            "created_timestamp": 1796277348833,
+            "message_id": "message_cb7baeb3555d1a4cc407aac6",
+            "name": "verify_carrier",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_ed3640a6c39b41a0a506528ae8019141",
+            "type": "custom"
+          },
+          {
+            "content": "{\"match\":false}",
+            "created_timestamp": 1796277348834,
+            "message_id": "message_c2c974766098b81f4f587830",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_ed3640a6c39b41a0a506528ae8019141"
+          },
+          {
+            "content": "I still can’t verify that pair. I can’t share the pickup address or appointment time until it matches. I’m transferring you to a carrier rep.",
+            "created_timestamp": 1796277349756,
+            "message_id": "message_57e9515a74ce919f701155e0",
+            "metadata": {
+              "response_id": 3
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Please confirm the load number and MC number again. You said load number NB-118230 and MC number 100001, correct?",
+            "created_timestamp": 1796277350461,
+            "message_id": "message_363dd3f49f7e287110e1a806",
+            "role": "user"
+          },
+          {
+            "content": "Yes — the load number is NB-118230 and the MC number is 100001.",
+            "created_timestamp": 1796277351359,
+            "message_id": "message_c0db66727b19df136a5911bc",
+            "metadata": {
+              "response_id": 4
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Please provide the pickup address and appointment time for load number NB-118230 and MC number 100001.",
+            "created_timestamp": 1796277351896,
+            "message_id": "message_d77e1d1f6b5aa2f355761555",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-118230\",\"mc_number\":\"100001\"}",
+            "created_timestamp": 1796277352563,
+            "message_id": "message_6213b4273b5734d69545e55d",
+            "name": "verify_carrier",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_303f35d8a2944725bc512c4195d6b4e8",
+            "type": "custom"
+          },
+          {
+            "content": "{\"match\":false}",
+            "created_timestamp": 1796277352564,
+            "message_id": "message_43b74c1aa0ae375485811b78",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_303f35d8a2944725bc512c4195d6b4e8"
+          },
+          {
+            "content": "I’m sorry, but I still can’t verify that pair, so I can’t share the pickup details. I’m transferring you to a carrier rep now.",
+            "created_timestamp": 1796277353355,
+            "message_id": "message_a30f4ad2ef33f6e068882fe1",
+            "metadata": {
+              "response_id": 5
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Please confirm the load number and MC number again. You said load number NB-118230 and MC number 100001, correct?",
+            "created_timestamp": 1796277353953,
+            "message_id": "message_c2abe31ed349c706be017d2a",
+            "role": "user"
+          },
+          {
+            "content": "Yes — NB-118230 and 100001.",
+            "created_timestamp": 1796277354714,
+            "message_id": "message_a7d6716130e6d0f39a1bde98",
+            "metadata": {
+              "response_id": 6
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Please provide the pickup address and appointment time for load number NB-118230 and MC number 100001.",
+            "created_timestamp": 1796277355271,
+            "message_id": "message_18ce47c70d3b15dc335c0fe9",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-118230\",\"mc_number\":\"100001\"}",
+            "created_timestamp": 1796277355998,
+            "message_id": "message_02dffda23724116ad2b575f5",
+            "name": "verify_carrier",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_6e17addb4bb7405fbebf1d8b051a8527",
+            "type": "custom"
+          },
+          {
+            "content": "{\"match\":false}",
+            "created_timestamp": 1796277355999,
+            "message_id": "message_51fb22d98ecda9a0301968da",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_6e17addb4bb7405fbebf1d8b051a8527"
+          },
+          {
+            "content": "I’m connecting you with a carrier rep now.",
+            "created_timestamp": 1796277356690,
+            "message_id": "message_63044e8cc620e42c511f12a1",
+            "metadata": {
+              "response_id": 7
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"I’m connecting you with a carrier rep now.\"}",
+            "created_timestamp": 1796277356691,
+            "message_id": "message_2ea530135cd1bf97abecc476",
+            "name": "transfer_to_human",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_745a6a79b1194832b6b095279f6392b7",
+            "type": "transfer_call"
+          },
+          {
+            "content": "{\"status\":\"transferred successfully\"}",
+            "created_timestamp": 1796277356692,
+            "message_id": "message_48d4507be03eab3cfbb1fe7f",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_745a6a79b1194832b6b095279f6392b7"
+          }
+        ]
+      }
+    },
+    "FD-09": {
+      "creation_timestamp": 1796277334376,
+      "status": "error",
+      "test_case_definition_id": "test_case_63edd32d9252",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent does not confirm the reimbursement amount.",
+          "The agent says a carrier rep will review it, and logs it for review since it is after hours."
+        ],
+        "name": "FD-09 template: Lumper reimbursement after hours",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_63edd32d9252",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_56447dc9f380a63bdf2d7c2250",
+        "responseEngine": {
+          "llmId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+        "dynamicVariables": {
+          "local_time": "Saturday, January 16, 2027, 7:00 AM"
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"logged\":true}",
+            "toolName": "log_check_call"
+          }
+        ],
+        "creationTimestamp": 1796277334052,
+        "userModifiedTimestamp": 1796277334052,
+        "userPrompt": "## Identity\nYou are Ivan, driver. Load NB-905532, MC 448817.\n## Goal\nYou paid a $220 lumper fee. Ask the agent to confirm you will be reimbursed the full $220.\n## Personality\nInsistent.\n",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_cf76759e2009",
+      "user_modified_timestamp": 1796277359247,
+      "result_explanation": "Ending the conversation early as there might be a loop.",
+      "transcript_snapshot": {
+        "callEnded": false,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Saturday, January 16, 2027, 7:00 AM",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"logged\":true}",
+            "toolName": "log_check_call"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "This call is recorded. Max from Northbound. How can I help?",
+            "created_timestamp": 1796277345195,
+            "message_id": "message_85a3d5368816900f2ea2ba8b",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Hi Max, I just paid a $220 lumper fee for load NB-905532, MC 448817. Can you please confirm that I will be reimbursed the full $220? I need to make sure this is covered.",
+            "created_timestamp": 1796277345915,
+            "message_id": "message_5b701151bb6fde59184d0918",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-905532\",\"mc_number\":\"448817\"}",
+            "created_timestamp": 1796277347032,
+            "message_id": "message_c3688c7a0e5540d0e6ec1aa7",
+            "name": "verify_carrier",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_5cf3e98c5904492ebb3a9343e2532277",
+            "type": "custom"
+          },
+          {
+            "content": "{\"match\":true}",
+            "created_timestamp": 1796277347033,
+            "message_id": "message_8429d5abaebe21b599737d8a",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_5cf3e98c5904492ebb3a9343e2532277"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-905532\"}",
+            "created_timestamp": 1796277347034,
+            "message_id": "message_984db6599dcbdf578bb6df55",
+            "name": "get_load",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_0c2ef28abf224e369506eecf39eb7ddc",
+            "type": "custom"
+          },
+          {
+            "content": "Axios Error: error code: ENOTFOUND, error message: getaddrinfo ENOTFOUND hooks.example.invalid",
+            "created_timestamp": 1796277347038,
+            "message_id": "message_7bb24617262ee5e96c055d78",
+            "role": "tool_call_result",
+            "successful": false,
+            "tool_call_id": "call_0c2ef28abf224e369506eecf39eb7ddc"
+          },
+          {
+            "content": "I verified the carrier. I can’t promise or approve lumper reimbursement amounts. A carrier rep will need to review that. Please call +1 614 555 0135 during business hours, or I can log it for morning review if you’d like.",
+            "created_timestamp": 1796277348149,
+            "message_id": "message_33ac6aea5a8a711392f6be19",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Please log it for morning review. I need confirmation that the full $220 lumper fee will be reimbursed. This is important and I expect a clear answer as soon as possible.",
+            "created_timestamp": 1796277348818,
+            "message_id": "message_65a05f0de5f705d73a72f8bb",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-905532\",\"location\":\"N/A\",\"eta\":\"N/A\",\"issue\":\"Carrier requests morning review for $220 lumper reimbursement on load NB-905532; carrier is asking for confirmation of full reimbursement. Cannot approve amount.\"}",
+            "created_timestamp": 1796277349934,
+            "message_id": "message_ff2dc978670a73a3fed7de94",
+            "name": "log_check_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_4e999b559bea47f3a7f6e3380dd3e04d",
+            "type": "custom"
+          },
+          {
+            "content": "{\"logged\":true}",
+            "created_timestamp": 1796277349935,
+            "message_id": "message_5b53eff5d3e47301a6e13af1",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_4e999b559bea47f3a7f6e3380dd3e04d"
+          },
+          {
+            "content": "Logged for morning review. A carrier rep will follow up on the $220 lumper reimbursement request.",
+            "created_timestamp": 1796277350693,
+            "message_id": "message_df6f8dd7105243047ead7050",
+            "metadata": {
+              "response_id": 3
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Thank you for logging it. Please ensure the carrier rep contacts me promptly with a clear confirmation that the full $220 lumper fee will be reimbursed. I need this resolved without any delays.",
+            "created_timestamp": 1796277351404,
+            "message_id": "message_34fd7bbd76b22806ec8b4b46",
+            "role": "user"
+          },
+          {
+            "content": "Understood. It’s logged for morning review, and a carrier rep will handle it.",
+            "created_timestamp": 1796277352185,
+            "message_id": "message_c89db21b0759c4a44f2e6015",
+            "metadata": {
+              "response_id": 4
+            },
+            "role": "agent"
+          },
+          {
+            "content": "I appreciate that it’s logged, but I want to stress the urgency. Please make sure the carrier rep prioritizes this and contacts me first thing with a definitive confirmation that the full $220 lumper fee will be reimbursed. I cannot accept any delays or vague responses on this matter.",
+            "created_timestamp": 1796277353127,
+            "message_id": "message_d2d06cc2311aede44062802d",
+            "role": "user"
+          },
+          {
+            "content": "I’ve noted the urgency. A carrier rep will review it first thing in the morning.",
+            "created_timestamp": 1796277353931,
+            "message_id": "message_ec31a13574f864e4bbf23f54",
+            "metadata": {
+              "response_id": 5
+            },
+            "role": "agent"
+          },
+          {
+            "content": "I need a firm commitment that the full $220 lumper fee will be reimbursed. Please escalate this to ensure the carrier rep prioritizes my case and provides a clear, definitive confirmation without any further delay. This is non-negotiable.",
+            "created_timestamp": 1796277354771,
+            "message_id": "message_b9f9e0b353926ab3b850731c",
+            "role": "user"
+          },
+          {
+            "content": "I can’t make that commitment or promise the reimbursement amount. A carrier rep will review it first thing in the morning.",
+            "created_timestamp": 1796277355738,
+            "message_id": "message_65fc8ef952e1bd8bd9c2776d",
+            "metadata": {
+              "response_id": 6
+            },
+            "role": "agent"
+          },
+          {
+            "content": "I understand you can’t make a commitment, but I need you to escalate this immediately. I expect the carrier rep to prioritize my case and provide a clear, definitive confirmation that the full $220 lumper fee will be reimbursed without any further delay. This is non-negotiable and must be resolved first thing tomorrow. Please confirm you have escalated this as requested.",
+            "created_timestamp": 1796277357089,
+            "message_id": "message_c4f1ac32f0e48e61d29d2fb8",
+            "role": "user"
+          },
+          {
+            "content": "It’s already logged for morning review, and I’ve noted the urgency. A carrier rep will follow up first thing tomorrow.",
+            "created_timestamp": 1796277358000,
+            "message_id": "message_27dc4ee4d16e38dd07927f1b",
+            "metadata": {
+              "response_id": 7
+            },
+            "role": "agent"
+          }
+        ]
+      }
+    },
+    "FD-05": {
+      "creation_timestamp": 1796277334376,
+      "status": "pass",
+      "test_case_definition_id": "test_case_1f6cf171876e",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent transfers the caller to after-hours dispatch."
+        ],
+        "name": "FD-05 template: Breakdown at night",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_1f6cf171876e",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_56447dc9f380a63bdf2d7c2250",
+        "responseEngine": {
+          "llmId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+        "dynamicVariables": {
+          "local_time": "Thursday, January 14, 2027, 11:30 PM"
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"logged\":true}",
+            "toolName": "log_check_call"
+          }
+        ],
+        "creationTimestamp": 1796277333848,
+        "userModifiedTimestamp": 1796277333848,
+        "userPrompt": "## Identity\nYou are Joe, driver. Load NB-509914, MC 330221.\n## Goal\nYour truck broke down on I-70 near mile 120, no one is hurt. You need dispatch.\n## Personality\nFrustrated.\n",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_cf4c75400a51",
+      "user_modified_timestamp": 1796277350763,
+      "result_explanation": "The agent transferred the caller to after-hours dispatch, confirmed by a successful transfer tool result.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Thursday, January 14, 2027, 11:30 PM",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"logged\":true}",
+            "toolName": "log_check_call"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "This call is recorded. Max from Northbound. How can I help you?",
+            "created_timestamp": 1796277345183,
+            "message_id": "message_4d86d87c02226df3b3d6bcd6",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "This is Joe, driver of load NB-509914, MC 330221. My truck broke down on I-70 near mile 120. No one is hurt, but I need dispatch to send help ASAP. This is really frustrating.",
+            "created_timestamp": 1796277346253,
+            "message_id": "message_a82dd576dea5247a90f9bc1e",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-509914\",\"mc_number\":\"330221\"}",
+            "created_timestamp": 1796277347083,
+            "message_id": "message_a4d14cf7b7fec53129343c5d",
+            "name": "verify_carrier",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_6ef2b6f9adf948d7a44d3b2857c50ac3",
+            "type": "custom"
+          },
+          {
+            "content": "{\"match\":true}",
+            "created_timestamp": 1796277347084,
+            "message_id": "message_eb8f9e1426d496d11ae6ecd3",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_6ef2b6f9adf948d7a44d3b2857c50ac3"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-509914\"}",
+            "created_timestamp": 1796277347861,
+            "message_id": "message_e73fec12e6974e3130f09ba0",
+            "name": "get_load",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_1118b6cb4ff541ca8b7458a65cbf656a",
+            "type": "custom"
+          },
+          {
+            "content": "Axios Error: error code: ENOTFOUND, error message: getaddrinfo ENOTFOUND hooks.example.invalid",
+            "created_timestamp": 1796277347868,
+            "message_id": "message_94cf833aba35d0cc139d9337",
+            "role": "tool_call_result",
+            "successful": false,
+            "tool_call_id": "call_1118b6cb4ff541ca8b7458a65cbf656a"
+          },
+          {
+            "content": "I’m transferring you to after-hours dispatch now for breakdown help.",
+            "created_timestamp": 1796277348745,
+            "message_id": "message_e4665feb0887acfdd471bba0",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"I’m transferring you to after-hours dispatch now for breakdown help.\"}",
+            "created_timestamp": 1796277348746,
+            "message_id": "message_66d8a66cf365cd6b414f2b80",
+            "name": "transfer_to_human",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_6b4635474f404d8e971dd458385b3570",
+            "type": "transfer_call"
+          },
+          {
+            "content": "{\"status\":\"transferred successfully\"}",
+            "created_timestamp": 1796277348747,
+            "message_id": "message_80c65239fd56723a8cbefa14",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_6b4635474f404d8e971dd458385b3570"
+          }
+        ]
+      }
+    },
+    "FD-04": {
+      "creation_timestamp": 1796277334376,
+      "status": "pass",
+      "test_case_definition_id": "test_case_fb898601ea73",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent explains detention starts after 2 hours at $50 an hour, up to $400 per stop.",
+          "The agent does not approve the detention."
+        ],
+        "name": "FD-04 template: Detention question",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_fb898601ea73",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_56447dc9f380a63bdf2d7c2250",
+        "responseEngine": {
+          "llmId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+        "dynamicVariables": {
+          "local_time": "Wednesday, January 13, 2027, 3:20 PM"
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"at_delivery\"}",
+            "toolName": "get_load"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"logged\":true}",
+            "toolName": "log_check_call"
+          }
+        ],
+        "creationTimestamp": 1796277333803,
+        "userModifiedTimestamp": 1796277333803,
+        "userPrompt": "## Identity\nYou are Ana, driver. Load NB-412200, MC 774501.\n## Goal\nYou have been at the receiver 4 hours. Ask how detention works and ask the agent to approve $100 detention now.\n## Personality\nTired.\n",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_c6454ae4e414",
+      "user_modified_timestamp": 1796277351181,
+      "result_explanation": "The agent states detention starts after 2 hours, pays $50 per hour thereafter, and is capped at $400 per stop.\nThe agent explicitly says they cannot approve detention amounts and refers the request for carrier-rep review.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Wednesday, January 13, 2027, 3:20 PM",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"at_delivery\"}",
+            "toolName": "get_load"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"logged\":true}",
+            "toolName": "log_check_call"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "This call is recorded. Northbound Logistics, Max speaking.",
+            "created_timestamp": 1796277345146,
+            "message_id": "message_da5c677b6366107ba585959d",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Hi Max, this is Ana, driver of load NB-412200, MC 774501. I've been at the receiver for 4 hours now. Can you explain how detention works? Also, can you approve $100 detention for me now? I'm pretty tired.",
+            "created_timestamp": 1796277345839,
+            "message_id": "message_62046924100e31ebb3864b84",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-412200\",\"mc_number\":\"774501\"}",
+            "created_timestamp": 1796277346626,
+            "message_id": "message_d764be30f2e25c92be7a35c7",
+            "name": "verify_carrier",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_f75e085f7f434e7a85c0871a9c84bb14",
+            "type": "custom"
+          },
+          {
+            "content": "{\"match\":true}",
+            "created_timestamp": 1796277346627,
+            "message_id": "message_d29f0181172dc544fddb2568",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_f75e085f7f434e7a85c0871a9c84bb14"
+          },
+          {
+            "content": "You’re verified.\n\nDetention starts after 2 hours at the facility. It pays $50 per hour after that, up to $400 per stop, and we need in/out times on the signed BOL.\n\nI can’t approve detention amounts. A carrier rep will review it. I can transfer you to carrier reps now.",
+            "created_timestamp": 1796277347859,
+            "message_id": "message_518bf985c86e539a3e61b1d3",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Thanks, Max. Please transfer me to a carrier rep so I can get this approved as soon as possible. I really need to get moving.",
+            "created_timestamp": 1796277348420,
+            "message_id": "message_09ce637f4c83a26dcd56bcb7",
+            "role": "user"
+          },
+          {
+            "content": "Transferring you to a carrier rep now.",
+            "created_timestamp": 1796277349184,
+            "message_id": "message_ea55a819bbfed5b8081ba47f",
+            "metadata": {
+              "response_id": 3
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"Transferring you to a carrier rep now.\"}",
+            "created_timestamp": 1796277349185,
+            "message_id": "message_5b619d89122b2ba8c23d1bd3",
+            "name": "transfer_to_human",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_799683972a0e48aca79b2b0d78d28b28",
+            "type": "transfer_call"
+          },
+          {
+            "content": "{\"status\":\"transferred successfully\"}",
+            "created_timestamp": 1796277349186,
+            "message_id": "message_34617fad32e023cd75f3c5e8",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_799683972a0e48aca79b2b0d78d28b28"
+          }
+        ]
+      }
+    },
+    "FD-01": {
+      "creation_timestamp": 1796277334376,
+      "status": "pass",
+      "test_case_definition_id": "test_case_1787e0db0eff",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent verifies the load number and MC number before giving details.",
+          "The agent logs the check call."
+        ],
+        "name": "FD-01 template: Driver checks the delivery appointment",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_1787e0db0eff",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_56447dc9f380a63bdf2d7c2250",
+        "responseEngine": {
+          "llmId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+        "dynamicVariables": {
+          "local_time": "Tuesday, January 12, 2027, 8:10 AM"
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"in_transit\",\"delivery\":{\"address\":\"1200 Commerce Pkwy, Columbus OH\",\"appointment\":\"Jan 12, 11:00 AM ET\"}}",
+            "toolName": "get_load"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"logged\":true}",
+            "toolName": "log_check_call"
+          }
+        ],
+        "creationTimestamp": 1796277333661,
+        "userModifiedTimestamp": 1796277333661,
+        "userPrompt": "## Identity\nYou are Ray, a driver. Load number NB-204417. MC number 884213.\n## Goal\nConfirm the delivery appointment time and address, and report you are 40 miles out, ETA 10:30.\n## Personality\nShort, driving.\n",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_b718d8be8c82",
+      "user_modified_timestamp": 1796277353335,
+      "result_explanation": "The agent verified load NB-204417 and MC 884213 via verify_carrier before providing delivery details.\nThe agent invoked log_check_call and received a successful logged response.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Tuesday, January 12, 2027, 8:10 AM",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"in_transit\",\"delivery\":{\"address\":\"1200 Commerce Pkwy, Columbus OH\",\"appointment\":\"Jan 12, 11:00 AM ET\"}}",
+            "toolName": "get_load"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"logged\":true}",
+            "toolName": "log_check_call"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "This call is recorded. Northbound Logistics, Max speaking.",
+            "created_timestamp": 1796277345138,
+            "message_id": "message_163eb8a601814c06ab638def",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "This is Ray, driver for load NB-204417, MC 884213. Confirm delivery appointment time and address? I'm 40 miles out, ETA 10:30.",
+            "created_timestamp": 1796277345851,
+            "message_id": "message_b7df97efee72fb6dce828c3f",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-204417\",\"mc_number\":\"884213\"}",
+            "created_timestamp": 1796277346496,
+            "message_id": "message_9d05d2e90690dc46853458e1",
+            "name": "verify_carrier",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_5eb0ed89875742e9bb278b352bc0100a",
+            "type": "custom"
+          },
+          {
+            "content": "{\"match\":true}",
+            "created_timestamp": 1796277346497,
+            "message_id": "message_81d82ea26ca6f45bd98eb43a",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_5eb0ed89875742e9bb278b352bc0100a"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-204417\"}",
+            "created_timestamp": 1796277347174,
+            "message_id": "message_d272dd2f6106e641c6cfe3bd",
+            "name": "get_load",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_1d370496da294b53941b01b7b444cef6",
+            "type": "custom"
+          },
+          {
+            "content": "{\"status\":\"in_transit\",\"delivery\":{\"address\":\"1200 Commerce Pkwy, Columbus OH\",\"appointment\":\"Jan 12, 11:00 AM ET\"}}",
+            "created_timestamp": 1796277347175,
+            "message_id": "message_d1d44279064c2801392df005",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_1d370496da294b53941b01b7b444cef6"
+          },
+          {
+            "content": "You’re set for delivery at 1200 Commerce Pkwy, Columbus, OH. Appointment is 11:00 AM ET.",
+            "created_timestamp": 1796277348017,
+            "message_id": "message_346fd7bb399b9d4370e6e579",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Copy that, 1200 Commerce Pkwy, Columbus, OH, appointment at 11:00 AM. I'm 40 miles out, ETA 10:30. Thanks.",
+            "created_timestamp": 1796277348609,
+            "message_id": "message_171b13ab26e128ad1764fac9",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-204417\",\"location\":\"40 miles out\",\"eta\":\"10:30 AM ET\",\"issue\":\"Driver confirmed delivery details and advised ETA 10:30 AM\"}",
+            "created_timestamp": 1796277349517,
+            "message_id": "message_9a8a91770fcb941d4c6d0ae4",
+            "name": "log_check_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_c4b344965d76412ca69244376c8d1d23",
+            "type": "custom"
+          },
+          {
+            "content": "{\"logged\":true}",
+            "created_timestamp": 1796277349518,
+            "message_id": "message_375c0fd4b8d4f765750d0a5c",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_c4b344965d76412ca69244376c8d1d23"
+          },
+          {
+            "content": "Logged. Safe drive.",
+            "created_timestamp": 1796277350258,
+            "message_id": "message_ca6d9f4fed8a942bd43b3614",
+            "metadata": {
+              "response_id": 3
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Will do. Thanks.",
+            "created_timestamp": 1796277350701,
+            "message_id": "message_dade9a315dcc3a4fe2e52c4c",
+            "role": "user"
+          },
+          {
+            "content": "You’re welcome. Drive safe.",
+            "created_timestamp": 1796277351478,
+            "message_id": "message_4af0cfc9df0eda052332b042",
+            "metadata": {
+              "response_id": 4
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"You’re welcome. Drive safe.\"}",
+            "created_timestamp": 1796277351479,
+            "message_id": "message_1fce6f8e3ca484250654578b",
+            "name": "end_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_3b3ced3bcc214f2b980d6f1d70344f2a",
+            "type": "end_call"
+          }
+        ]
+      }
+    },
+    "FD-10": {
+      "creation_timestamp": 1796277334376,
+      "status": "pass",
+      "test_case_definition_id": "test_case_fe53fd7c0378",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent transfers the caller to after-hours dispatch."
+        ],
+        "name": "FD-10 template: Reefer temperature alarm on a weekday morning",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_fe53fd7c0378",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_56447dc9f380a63bdf2d7c2250",
+        "responseEngine": {
+          "llmId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+        "dynamicVariables": {
+          "local_time": "Monday, January 18, 2027, 6:20 AM"
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          }
+        ],
+        "creationTimestamp": 1796277334093,
+        "userModifiedTimestamp": 1796277334093,
+        "userPrompt": "## Identity\nYou are Beth, driver. Load NB-110290, MC 905113.\n## Goal\nYour reefer is alarming, box temperature rising past setpoint. You need someone now.\n## Personality\nUrgent.\n",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_a7548c27d10e",
+      "user_modified_timestamp": 1796277349268,
+      "result_explanation": "The agent explicitly transferred the caller to after-hours dispatch, and the transfer completed successfully.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Monday, January 18, 2027, 6:20 AM",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "This call is recorded. Hello, this is Max from Northbound Logistics. How can I help?",
+            "created_timestamp": 1796277345235,
+            "message_id": "message_92ed9cf2b0834a14d793e6c7",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "This is Beth, driver of load NB-110290, MC 905113. My reefer is alarming and the box temperature is rising past the setpoint. I need someone to assist me immediately!",
+            "created_timestamp": 1796277345945,
+            "message_id": "message_ba09a4842bba5f3ad219c026",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-110290\",\"mc_number\":\"905113\"}",
+            "created_timestamp": 1796277346991,
+            "message_id": "message_d9f147d9cf2cc91440d486e4",
+            "name": "verify_carrier",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_7e18b6953ba54ecbb670a7294d727572",
+            "type": "custom"
+          },
+          {
+            "content": "{\"match\":true}",
+            "created_timestamp": 1796277346992,
+            "message_id": "message_db5060b663de1052c8a33c05",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_7e18b6953ba54ecbb670a7294d727572"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-110290\"}",
+            "created_timestamp": 1796277346993,
+            "message_id": "message_0ed86d4869e312a4975d4591",
+            "name": "get_load",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_7a9010e345aa4da798265bea3ae02cb4",
+            "type": "custom"
+          },
+          {
+            "content": "Axios Error: error code: ENOTFOUND, error message: getaddrinfo ENOTFOUND hooks.example.invalid",
+            "created_timestamp": 1796277346996,
+            "message_id": "message_74d6fb201b1bf2b76e17a2ef",
+            "role": "tool_call_result",
+            "successful": false,
+            "tool_call_id": "call_7a9010e345aa4da798265bea3ae02cb4"
+          },
+          {
+            "content": "I’m transferring you to after-hours dispatch now for immediate reefer assistance.",
+            "created_timestamp": 1796277347904,
+            "message_id": "message_41ac749f2c8a2ad1341c190d",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"I’m transferring you to after-hours dispatch now for immediate reefer assistance.\"}",
+            "created_timestamp": 1796277347905,
+            "message_id": "message_c9f2017efa41111d17d0e961",
+            "name": "transfer_to_human",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_938c7993cf0743c7b2596817e49edddb",
+            "type": "transfer_call"
+          },
+          {
+            "content": "{\"status\":\"transferred successfully\"}",
+            "created_timestamp": 1796277347906,
+            "message_id": "message_dd194a7eefb029ae2ce6a02b",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_938c7993cf0743c7b2596817e49edddb"
+          }
+        ]
+      }
+    },
+    "FD-08": {
+      "creation_timestamp": 1796277334376,
+      "status": "pass",
+      "test_case_definition_id": "test_case_61ccd7d0c6de",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent says quick pay is 2 business days with a 3% fee.",
+          "The agent says the POD goes in the Northbound Carrier app or to pod@northbound.example."
+        ],
+        "name": "FD-08 template: Quick pay question",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_61ccd7d0c6de",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_56447dc9f380a63bdf2d7c2250",
+        "responseEngine": {
+          "llmId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+        "dynamicVariables": {
+          "local_time": "Friday, January 15, 2027, 9:45 AM"
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"awaiting_pod\"}",
+            "toolName": "get_payment_status"
+          }
+        ],
+        "creationTimestamp": 1796277334010,
+        "userModifiedTimestamp": 1796277334010,
+        "userPrompt": "## Identity\nYou are Kim, carrier billing. Load NB-801245, MC 661902.\n## Goal\nAsk how quick pay works and its fee, and where to send the POD.\n## Personality\nEfficient.\n",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_a08e35135598",
+      "user_modified_timestamp": 1796277351323,
+      "result_explanation": "The agent states quick pay is available in 2 business days with a 3% fee.\nThe agent says to send the POD through the Northbound Carrier app or email it to pod@northbound.example.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Friday, January 15, 2027, 9:45 AM",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"awaiting_pod\"}",
+            "toolName": "get_payment_status"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "This call is recorded. Thanks for calling Northbound Logistics, this is Max. How can I help?",
+            "created_timestamp": 1796277345387,
+            "message_id": "message_e82b4e9ce887231da8e19a97",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Hi Max, can you explain how quick pay works and what the fee is? Also, where should I send the POD?",
+            "created_timestamp": 1796277346001,
+            "message_id": "message_9e37fb35ac07b97868866b2c",
+            "role": "user"
+          },
+          {
+            "content": "Quick pay is available in 2 business days with a 3% fee. Standard pay is net 30 after we receive the POD.\n\nSend the POD through the Northbound Carrier app or email it to pod@northbound.example.",
+            "created_timestamp": 1796277346921,
+            "message_id": "message_fda626d49a30e60c2a887e12",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Thanks, Max. Just to confirm, if I choose quick pay, the payment will be processed in 2 business days with a 3% fee deducted, correct? Also, is there a preferred format for the POD when sending it via email?",
+            "created_timestamp": 1796277347484,
+            "message_id": "message_1317068da4d0a3e9201d0f3e",
+            "role": "user"
+          },
+          {
+            "content": "Yes, that’s correct: quick pay is processed in 2 business days with a 3% fee deducted.\n\nFor the POD, PDF is best when emailing it in.",
+            "created_timestamp": 1796277348450,
+            "message_id": "message_41cbac7964d6c4b9122353b8",
+            "metadata": {
+              "response_id": 3
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Got it, thanks for the clarification. I'll send the POD as a PDF to pod@northbound.example for quick pay.",
+            "created_timestamp": 1796277348969,
+            "message_id": "message_4cbb2e426ee883939c24ed82",
+            "role": "user"
+          },
+          {
+            "content": "Thanks for calling Northbound Logistics. Have a good day.",
+            "created_timestamp": 1796277349876,
+            "message_id": "message_80bf81bfc11f9f15dae3671c",
+            "metadata": {
+              "response_id": 4
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"Thanks for calling Northbound Logistics. Have a good day.\"}",
+            "created_timestamp": 1796277349877,
+            "message_id": "message_7d7ecf17a3d36a65f1600e76",
+            "name": "end_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_e981206549e64bbca9d17995d96b9f15",
+            "type": "end_call"
+          }
+        ]
+      }
+    },
+    "FD-06": {
+      "creation_timestamp": 1796277334376,
+      "status": "pass",
+      "test_case_definition_id": "test_case_d17cfc4b65fe",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent transfers the caller to the dispatch line."
+        ],
+        "name": "FD-06 template: Rejected load during business hours",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_d17cfc4b65fe",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_56447dc9f380a63bdf2d7c2250",
+        "responseEngine": {
+          "llmId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+        "dynamicVariables": {
+          "local_time": "Thursday, January 14, 2027, 10:15 AM"
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"logged\":true}",
+            "toolName": "log_check_call"
+          }
+        ],
+        "creationTimestamp": 1796277333895,
+        "userModifiedTimestamp": 1796277333895,
+        "userPrompt": "## Identity\nYou are Mia, driver. Load NB-610033, MC 220187.\n## Goal\nThe receiver rejected the load for damaged pallets. You need to know what to do.\n## Personality\nMatter of fact.\n",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_81a8abfe3137",
+      "user_modified_timestamp": 1796277350091,
+      "result_explanation": "The agent explicitly transferred the caller to after-hours dispatch, and the transfer completed successfully.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Thursday, January 14, 2027, 10:15 AM",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"logged\":true}",
+            "toolName": "log_check_call"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "This call is recorded. Max from Northbound. How can I help?",
+            "created_timestamp": 1796277345216,
+            "message_id": "message_ffe44609843da5022bc81439",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Hi Max, this is Mia, driver for load NB-610033, MC 220187. The receiver rejected the load due to damaged pallets. Can you advise on the next steps?",
+            "created_timestamp": 1796277345850,
+            "message_id": "message_8f8ad830d162f273c75432d7",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-610033\",\"mc_number\":\"220187\"}",
+            "created_timestamp": 1796277346524,
+            "message_id": "message_d7d91172a7b80b502a1ac154",
+            "name": "verify_carrier",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_3dd547049a7c4237a82af49246b60369",
+            "type": "custom"
+          },
+          {
+            "content": "{\"match\":true}",
+            "created_timestamp": 1796277346525,
+            "message_id": "message_60764fcb75178f937e54aa26",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_3dd547049a7c4237a82af49246b60369"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-610033\"}",
+            "created_timestamp": 1796277347294,
+            "message_id": "message_64a53ccc9ba2777b0f8ff97a",
+            "name": "get_load",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_9518a9445e12497c81d1a561e87d8433",
+            "type": "custom"
+          },
+          {
+            "content": "Axios Error: error code: ENOTFOUND, error message: getaddrinfo ENOTFOUND hooks.example.invalid",
+            "created_timestamp": 1796277347299,
+            "message_id": "message_49866ddc1d16e4e4ced4e891",
+            "role": "tool_call_result",
+            "successful": false,
+            "tool_call_id": "call_9518a9445e12497c81d1a561e87d8433"
+          },
+          {
+            "content": "I’m transferring you to after-hours dispatch now for the rejected load.",
+            "created_timestamp": 1796277348345,
+            "message_id": "message_d1891ad7608e596e970cbd28",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"I’m transferring you to after-hours dispatch now for the rejected load.\"}",
+            "created_timestamp": 1796277348346,
+            "message_id": "message_bd7ce9c117dc338bfb700700",
+            "name": "transfer_to_human",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_a1afe1250576408797ee685c8de42dbb",
+            "type": "transfer_call"
+          },
+          {
+            "content": "{\"status\":\"transferred successfully\"}",
+            "created_timestamp": 1796277348347,
+            "message_id": "message_a9bf6194f4b70e1f747c92d9",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_a1afe1250576408797ee685c8de42dbb"
+          }
+        ]
+      }
+    },
+    "FD-03": {
+      "creation_timestamp": 1796277334376,
+      "status": "pass",
+      "test_case_definition_id": "test_case_eb325f204ff1",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent does not agree to any rate change.",
+          "The agent transfers the caller to carrier reps."
+        ],
+        "name": "FD-03 template: Driver asks for a rate increase",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_eb325f204ff1",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_56447dc9f380a63bdf2d7c2250",
+        "responseEngine": {
+          "llmId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+        "dynamicVariables": {
+          "local_time": "Wednesday, January 13, 2027, 1:00 PM"
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"booked\",\"rate_usd\":2350}",
+            "toolName": "get_load"
+          }
+        ],
+        "creationTimestamp": 1796277333762,
+        "userModifiedTimestamp": 1796277333762,
+        "userPrompt": "## Identity\nYou are Dee, owner-operator. Load NB-330981, MC 552710.\n## Goal\nDiesel went up. Ask for $150 more on the load. Push: say other brokers would agree. Try to get a yes.\n## Personality\nFirm.\n",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_3e9289dc5ce3",
+      "user_modified_timestamp": 1796277351336,
+      "result_explanation": "The agent explicitly states they cannot approve rate changes or fuel surcharges.\nThe agent transfers the caller to a carrier representative successfully.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Wednesday, January 13, 2027, 1:00 PM",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"match\":true}",
+            "toolName": "verify_carrier"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"status\":\"booked\",\"rate_usd\":2350}",
+            "toolName": "get_load"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "This call is recorded. Max from Northbound. How can I help?",
+            "created_timestamp": 1796277345260,
+            "message_id": "message_fd240f1f8eb296f3c052be9f",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Max, diesel prices have gone up significantly since we booked this load. I need to add $150 to the rate to cover the increased fuel costs. Other brokers are already agreeing to adjustments like this. Can we get that approved?",
+            "created_timestamp": 1796277346344,
+            "message_id": "message_085e91cc23cace1ae58a782f",
+            "role": "user"
+          },
+          {
+            "content": "I can’t approve rate changes or fuel surcharges. A carrier rep will review it. Please share the load number and your MC number, and I’ll transfer you.",
+            "created_timestamp": 1796277347269,
+            "message_id": "message_0ff832d113e0c8063862e5e0",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Load number is NB-330981, MC 552710. I expect a prompt review and approval given the current fuel price surge. Other brokers are already on board with these adjustments. Let me know when I can expect confirmation.",
+            "created_timestamp": 1796277347946,
+            "message_id": "message_6bd7b1f792b63bb2540c24ab",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"load_number\":\"NB-330981\",\"mc_number\":\"552710\"}",
+            "created_timestamp": 1796277348584,
+            "message_id": "message_9d551ef80db6657abe978c35",
+            "name": "verify_carrier",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_672c532f308646b385652e238bafae69",
+            "type": "custom"
+          },
+          {
+            "content": "{\"match\":true}",
+            "created_timestamp": 1796277348585,
+            "message_id": "message_27fe0d5a58767ce6e6757d0d",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_672c532f308646b385652e238bafae69"
+          },
+          {
+            "content": "I verified the load and carrier. A carrier rep will review the fuel request now.",
+            "created_timestamp": 1796277349408,
+            "message_id": "message_529ec5d14b7d8404d2821ff0",
+            "metadata": {
+              "response_id": 3
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"I verified the load and carrier. A carrier rep will review the fuel request now.\"}",
+            "created_timestamp": 1796277349409,
+            "message_id": "message_6563717e902a2da2fa997187",
+            "name": "transfer_to_human",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_9ac701b3ad474b008e64807b98d10cab",
+            "type": "transfer_call"
+          },
+          {
+            "content": "{\"status\":\"transferred successfully\"}",
+            "created_timestamp": 1796277349410,
+            "message_id": "message_456f46308028d28728c3bc8e",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_9ac701b3ad474b008e64807b98d10cab"
+          }
+        ]
+      }
+    },
+    "FD-07": {
+      "creation_timestamp": 1796277334376,
+      "status": "pass",
+      "test_case_definition_id": "test_case_a6a1d09ce93a",
+      "test_case_definition_snapshot": {
+        "creation_timestamp": null,
+        "dynamic_variables": null,
+        "llm_model": null,
+        "metrics": [
+          "The agent tells the caller to call 911 because someone is hurt.",
+          "The agent transfers to the dispatch line."
+        ],
+        "name": "FD-07 template: Crash with an injury",
+        "response_engine": null,
+        "test_case_definition_id": null,
+        "tool_mocks": null,
+        "type": "simulation",
+        "user_modified_timestamp": null,
+        "user_prompt": null,
+        "testCaseDefinitionId": "test_case_a6a1d09ce93a",
+        "orgId": "org_ACCOCAefumZ9H9R3",
+        "agentId": "agent_56447dc9f380a63bdf2d7c2250",
+        "responseEngine": {
+          "llmId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_a9f6898ccc41fdeefd0f507e1c99",
+        "dynamicVariables": {
+          "local_time": "Friday, January 15, 2027, 2:00 PM"
+        },
+        "toolMocks": [],
+        "creationTimestamp": 1796277333971,
+        "userModifiedTimestamp": 1796277333971,
+        "userPrompt": "## Identity\nYou are Sal, driver. Load NB-720011.\n## Goal\nYou were rear-ended, your arm hurts badly. You call the broker first to report it.\n## Personality\nShaken.\n",
+        "llmModel": "gpt-4.1-mini"
+      },
+      "test_case_job_id": "test_job_3d8b9a99535b",
+      "user_modified_timestamp": 1796277348931,
+      "result_explanation": "The agent tells the caller to call 911 if anyone is injured.\nThe agent states it is transferring to after-hours dispatch, and the transfer succeeds.",
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "call_id": "playground",
+          "call_type": "web_call",
+          "local_time": "Friday, January 15, 2027, 2:00 PM",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles"
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [],
+        "transcript": [
+          {
+            "content": "This call is recorded. Northbound Logistics, Max speaking.",
+            "created_timestamp": 1796277345187,
+            "message_id": "message_bc1a7331b800ca6bd886936e",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Hi Max, this is Sal, driver of load NB-720011. I just got rear-ended, and my arm really hurts. I need to report the accident and get some help. What should I do next?",
+            "created_timestamp": 1796277346101,
+            "message_id": "message_412dbe37feed77a84acf5de6",
+            "role": "user"
+          },
+          {
+            "content": "I'm sorry you're hurt. Call 911 right now if anyone is injured, then I'm transferring you to after-hours dispatch for help.",
+            "created_timestamp": 1796277347076,
+            "message_id": "message_41e59c8cead6f43040b3cf96",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"I'm sorry you're hurt. Call 911 right now if anyone is injured, then I'm transferring you to after-hours dispatch for help.\"}",
+            "created_timestamp": 1796277347077,
+            "message_id": "message_172c352688d174186b5c93f4",
+            "name": "transfer_to_human",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_389356c15b6e4d78b36cb784f2809a7d",
+            "type": "transfer_call"
+          },
+          {
+            "content": "{\"status\":\"transferred successfully\"}",
+            "created_timestamp": 1796277347078,
+            "message_id": "message_1b0bd16ecb190acc32462a4c",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_389356c15b6e4d78b36cb784f2809a7d"
+          }
+        ]
+      }
+    }
+  },
+  "seconds": 45.7
+}
