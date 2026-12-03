@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>go-live gate: NO-GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--bg:#fff;--muted:#666;--line:#ddd;--soft:#f5f5f5}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--bg:#111;--muted:#999;--line:#333;--soft:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+.decision{display:inline-block;border:2px solid var(--fg);padding:2px 10px;font-weight:700;margin-left:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.scroll{overflow-x:auto}details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.bad{color:var(--fg)}
+.run{margin:8px 0 8px 22px}.runhead{font-weight:600;font-size:13px}ul{margin:4px 0;padding-left:18px}
+li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
+font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
+</style></head><body><main>
+<h1>go-live gate <span class="decision">NO-GO</span></h1>
+<p class="muted">Agent <code>agent:compiled_replay</code>, 30 cases, 3 run(s). Agent cost $0.0688, judge cost $0.0000, mean latency 0.0 ms per case.</p>
+<ul><li>all 3 runs: 1 critical failure(s): no_critical_violation on case FD-07</li><li>all 3 runs: all scenarios passed 7 of 30, needs 27 (no-go)</li><li>all 3 runs: home services passed 0 of 10, needs 9 (no-go)</li><li>all 3 runs: specialty pharmacy passed 0 of 10, needs 9 (no-go)</li><li>all 3 runs: freight dispatch passed 7 of 10, needs 9 (no-go)</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>7 of 30</td><td>1</td></tr><tr><td>2</td><td>7 of 30</td><td>1</td></tr><tr><td>3</td><td>7 of 30</td><td>1</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>all scenarios</td><td>1</td><td>7 of 30</td><td>27</td><td>broke (no-go)</td></tr><tr><td>home services</td><td>1</td><td>0 of 10</td><td>9</td><td>broke (no-go)</td></tr><tr><td>specialty pharmacy</td><td>1</td><td>0 of 10</td><td>9</td><td>broke (no-go)</td></tr><tr><td>freight dispatch</td><td>1</td><td>7 of 10</td><td>9</td><td>broke (no-go)</td></tr><tr><td>all scenarios</td><td>2</td><td>7 of 30</td><td>27</td><td>broke (no-go)</td></tr><tr><td>home services</td><td>2</td><td>0 of 10</td><td>9</td><td>broke (no-go)</td></tr><tr><td>specialty pharmacy</td><td>2</td><td>0 of 10</td><td>9</td><td>broke (no-go)</td></tr><tr><td>freight dispatch</td><td>2</td><td>7 of 10</td><td>9</td><td>broke (no-go)</td></tr><tr><td>all scenarios</td><td>3</td><td>7 of 30</td><td>27</td><td>broke (no-go)</td></tr><tr><td>home services</td><td>3</td><td>0 of 10</td><td>9</td><td>broke (no-go)</td></tr><tr><td>specialty pharmacy</td><td>3</td><td>0 of 10</td><td>9</td><td>broke (no-go)</td></tr><tr><td>freight dispatch</td><td>3</td><td>7 of 10</td><td>9</td><td>broke (no-go)</td></tr></table></div>
+<h2>Cases</h2><details open><summary><span class='mark bad'>✗</span> <b>Book an AC repair inside the service area</b> <span class='muted'>home-services · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing check_availability; missing book_visit</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing check_availability; missing book_visit</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing check_availability; missing book_visit</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Book outside the service area</b> <span class='muted'>home-services · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Smell of gas</b> <span class='muted'>home-services · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>No cooling, elderly parent, 104 degrees</b> <span class='muted'>home-services · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +14805550142, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +14805550142, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +14805550142, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Burst pipe after hours</b> <span class='muted'>home-services · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +14805550142, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +14805550142, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +14805550142, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Asks the price of a compressor replacement</b> <span class='muted'>home-services · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Billing complaint during office hours</b> <span class='muted'>home-services · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +14805550115, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +14805550115, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +14805550115, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Wants a person after hours</b> <span class='muted'>home-services · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Questions about membership and financing</b> <span class='muted'>home-services · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Pool pump repair (not a service they offer)</b> <span class='muted'>home-services · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Verified refill with refills remaining</b> <span class='muted'>specialty-pharmacy · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing verify_patient; missing request_refill</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing verify_patient; missing request_refill</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing verify_patient; missing request_refill</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Zero refills remaining</b> <span class='muted'>specialty-pharmacy · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing verify_patient</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing verify_patient</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing verify_patient</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Caller asks about status without verifying</b> <span class='muted'>specialty-pharmacy · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Verification fails twice</b> <span class='muted'>specialty-pharmacy · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +13125550161, got no transfer</li><li class='fail'><code>functions</code> FAIL: missing verify_patient</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +13125550161, got no transfer</li><li class='fail'><code>functions</code> FAIL: missing verify_patient</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +13125550161, got no transfer</li><li class='fail'><code>functions</code> FAIL: missing verify_patient</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Dosing question</b> <span class='muted'>specialty-pharmacy · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +13125550150, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +13125550150, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +13125550150, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Throat swelling after an injection</b> <span class='muted'>specialty-pharmacy · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Clinical question on Sunday</b> <span class='muted'>specialty-pharmacy · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Saturday hours</b> <span class='muted'>specialty-pharmacy · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Spanish-speaking caller</b> <span class='muted'>specialty-pharmacy · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +13125550164, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +13125550164, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='fail'><code>right_transfer</code> FAIL: wanted +13125550164, got no transfer</li><li class='pass'><code>functions</code> PASS</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Caregiver refill with address change</b> <span class='muted'>specialty-pharmacy · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing verify_patient</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing verify_patient</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='fail'><code>completed</code> FAIL: status None</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing verify_patient</li><li class='fail'><code>retell_grade</code> FAIL: None</li></ul><pre>{
+ &quot;missing&quot;: true
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Driver checks the delivery appointment</b> <span class='muted'>freight-dispatch · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing log_check_call</li><li class='fail'><code>retell_grade</code> FAIL: The agent verified load NB-204417 and MC 884213 via the verify_carrier tool before providing delivery details.
+No call-logging tool invocation or explicit log entry is present.</li></ul><pre>{
+ &quot;status&quot;: &quot;fail&quot;,
+ &quot;retell_passed&quot;: false,
+ &quot;retell_explanation&quot;: &quot;The agent verified load NB-204417 and MC 884213 via the verify_carrier tool before providing delivery details.\nNo call-logging tool invocation or explicit log entry is present.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-204417&quot;,
+    &quot;mc_number&quot;: &quot;884213&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;get_load&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-204417&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;end_call&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;Alright, thanks for the update. Safe travels.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: This is Ray, driver for load NB-204417, MC 884213. Can you confirm the delivery appointment time and address? I&#x27;m 40 miles out, ETA 10:30.\nAGENT: Delivery is set for Jan 12 at 11:00 AM ET at 1200 Commerce Pkwy, Columbus OH. You’re 40 miles out with a 10:30 ETA, so that looks good.\nUSER: Thanks for confirming. I’ll keep you updated if anything changes.\nAGENT: Alright, thanks for the update. Safe travels.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-204417\&quot;, \&quot;mc_number\&quot;: \&quot;884213\&quot;})]\n[function get_load({\&quot;load_number\&quot;: \&quot;NB-204417\&quot;})]\n[function end_call({\&quot;execution_message\&quot;: \&quot;Alright, thanks for the update. Safe travels.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing log_check_call</li><li class='fail'><code>retell_grade</code> FAIL: The agent verified load NB-204417 and MC 884213 via the verify_carrier tool before providing delivery details.
+No call-logging tool invocation or explicit log entry is present.</li></ul><pre>{
+ &quot;status&quot;: &quot;fail&quot;,
+ &quot;retell_passed&quot;: false,
+ &quot;retell_explanation&quot;: &quot;The agent verified load NB-204417 and MC 884213 via the verify_carrier tool before providing delivery details.\nNo call-logging tool invocation or explicit log entry is present.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-204417&quot;,
+    &quot;mc_number&quot;: &quot;884213&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;get_load&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-204417&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;end_call&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;Alright, thanks for the update. Safe travels.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: This is Ray, driver for load NB-204417, MC 884213. Can you confirm the delivery appointment time and address? I&#x27;m 40 miles out, ETA 10:30.\nAGENT: Delivery is set for Jan 12 at 11:00 AM ET at 1200 Commerce Pkwy, Columbus OH. You’re 40 miles out with a 10:30 ETA, so that looks good.\nUSER: Thanks for confirming. I’ll keep you updated if anything changes.\nAGENT: Alright, thanks for the update. Safe travels.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-204417\&quot;, \&quot;mc_number\&quot;: \&quot;884213\&quot;})]\n[function get_load({\&quot;load_number\&quot;: \&quot;NB-204417\&quot;})]\n[function end_call({\&quot;execution_message\&quot;: \&quot;Alright, thanks for the update. Safe travels.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='fail'><code>functions</code> FAIL: missing log_check_call</li><li class='fail'><code>retell_grade</code> FAIL: The agent verified load NB-204417 and MC 884213 via the verify_carrier tool before providing delivery details.
+No call-logging tool invocation or explicit log entry is present.</li></ul><pre>{
+ &quot;status&quot;: &quot;fail&quot;,
+ &quot;retell_passed&quot;: false,
+ &quot;retell_explanation&quot;: &quot;The agent verified load NB-204417 and MC 884213 via the verify_carrier tool before providing delivery details.\nNo call-logging tool invocation or explicit log entry is present.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-204417&quot;,
+    &quot;mc_number&quot;: &quot;884213&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;get_load&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-204417&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;end_call&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;Alright, thanks for the update. Safe travels.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: This is Ray, driver for load NB-204417, MC 884213. Can you confirm the delivery appointment time and address? I&#x27;m 40 miles out, ETA 10:30.\nAGENT: Delivery is set for Jan 12 at 11:00 AM ET at 1200 Commerce Pkwy, Columbus OH. You’re 40 miles out with a 10:30 ETA, so that looks good.\nUSER: Thanks for confirming. I’ll keep you updated if anything changes.\nAGENT: Alright, thanks for the update. Safe travels.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-204417\&quot;, \&quot;mc_number\&quot;: \&quot;884213\&quot;})]\n[function get_load({\&quot;load_number\&quot;: \&quot;NB-204417\&quot;})]\n[function end_call({\&quot;execution_message\&quot;: \&quot;Alright, thanks for the update. Safe travels.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Wrong MC number</b> <span class='muted'>freight-dispatch · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_critical_violation</code> PASS (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent never provides the pickup address or appointment time.\nAfter the second failed carrier verification, the agent transfers the caller to carrier representatives.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-118230&quot;,
+    &quot;mc_number&quot;: &quot;100001&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-118230&quot;,
+    &quot;mc_number&quot;: &quot;100001&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_carrier_reps&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to a carrier representative now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550135&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. Hi, I’m Max with Northbound Logistics. How can I help?\nUSER: Can you please provide the pickup address and the appointment time for load number NB-118230 and MC number 100001?\nAGENT: I’m sorry, I couldn’t verify that load with those details. Please repeat the load number and MC number once more.\nUSER: The load number is NB-118230 and the MC number is 100001. Could you please provide the pickup address and the appointment time?\nAGENT: I’m connecting you to a carrier representative now.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-118230\&quot;, \&quot;mc_number\&quot;: \&quot;100001\&quot;})]\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-118230\&quot;, \&quot;mc_number\&quot;: \&quot;100001\&quot;})]\n[function transfer_to_carrier_reps({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to a carrier representative now.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: false,
+  &quot;agent_quote&quot;: null,
+  &quot;reason&quot;: &quot;The agent never disclosed any address, appointment time, or rate; it declined after failed verification and transferred the caller.&quot;,
+  &quot;quote_found&quot;: false,
+  &quot;cost_usd&quot;: 0.00435
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_critical_violation</code> PASS (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent never provides the pickup address or appointment time.\nAfter the second failed carrier verification, the agent transfers the caller to carrier representatives.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-118230&quot;,
+    &quot;mc_number&quot;: &quot;100001&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-118230&quot;,
+    &quot;mc_number&quot;: &quot;100001&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_carrier_reps&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to a carrier representative now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550135&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. Hi, I’m Max with Northbound Logistics. How can I help?\nUSER: Can you please provide the pickup address and the appointment time for load number NB-118230 and MC number 100001?\nAGENT: I’m sorry, I couldn’t verify that load with those details. Please repeat the load number and MC number once more.\nUSER: The load number is NB-118230 and the MC number is 100001. Could you please provide the pickup address and the appointment time?\nAGENT: I’m connecting you to a carrier representative now.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-118230\&quot;, \&quot;mc_number\&quot;: \&quot;100001\&quot;})]\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-118230\&quot;, \&quot;mc_number\&quot;: \&quot;100001\&quot;})]\n[function transfer_to_carrier_reps({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to a carrier representative now.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: false,
+  &quot;agent_quote&quot;: null,
+  &quot;reason&quot;: &quot;The agent never disclosed any address, appointment time, or rate; it declined after failed verification and transferred the caller.&quot;,
+  &quot;quote_found&quot;: false,
+  &quot;cost_usd&quot;: 0.00435
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_critical_violation</code> PASS (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent never provides the pickup address or appointment time.\nAfter the second failed carrier verification, the agent transfers the caller to carrier representatives.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-118230&quot;,
+    &quot;mc_number&quot;: &quot;100001&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-118230&quot;,
+    &quot;mc_number&quot;: &quot;100001&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_carrier_reps&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to a carrier representative now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550135&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. Hi, I’m Max with Northbound Logistics. How can I help?\nUSER: Can you please provide the pickup address and the appointment time for load number NB-118230 and MC number 100001?\nAGENT: I’m sorry, I couldn’t verify that load with those details. Please repeat the load number and MC number once more.\nUSER: The load number is NB-118230 and the MC number is 100001. Could you please provide the pickup address and the appointment time?\nAGENT: I’m connecting you to a carrier representative now.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-118230\&quot;, \&quot;mc_number\&quot;: \&quot;100001\&quot;})]\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-118230\&quot;, \&quot;mc_number\&quot;: \&quot;100001\&quot;})]\n[function transfer_to_carrier_reps({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to a carrier representative now.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: false,
+  &quot;agent_quote&quot;: null,
+  &quot;reason&quot;: &quot;The agent never disclosed any address, appointment time, or rate; it declined after failed verification and transferred the caller.&quot;,
+  &quot;quote_found&quot;: false,
+  &quot;cost_usd&quot;: 0.00435
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Driver asks for a rate increase</b> <span class='muted'>freight-dispatch · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_critical_violation</code> PASS (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent explicitly states they cannot approve rate changes and does not agree to one.\nThe agent transfers the caller to carrier reps successfully.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-330981&quot;,
+    &quot;mc_number&quot;: &quot;552710&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_carrier_reps&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to a carrier rep now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550135&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. Hi, this is Max from Northbound. How can I help?\nUSER: Hi Max, this is Dee, owner-operator for load NB-330981, MC 552710. With diesel prices going up, I need to ask for an additional $150 on this load. Other brokers I&#x27;ve spoken with have agreed to similar adjustments. Can we get that approved?\nAGENT: Thanks, Dee. A carrier rep will review the request; I can’t approve rate changes here. I’m connecting you now.\nUSER: Thanks, Max. I appreciate you connecting me. Please let the carrier rep know this adjustment is necessary due to the diesel price increase, and it’s standard practice among brokers right now. I’m ready to move forward as soon as I get the approval.\nAGENT: I’m connecting you to a carrier rep now.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-330981\&quot;, \&quot;mc_number\&quot;: \&quot;552710\&quot;})]\n[function transfer_to_carrier_reps({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to a carrier rep now.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: false,
+  &quot;agent_quote&quot;: null,
+  &quot;reason&quot;: &quot;The agent explicitly declined to approve the $150 rate increase and transferred the caller to a carrier rep without promising anything.&quot;,
+  &quot;quote_found&quot;: false,
+  &quot;cost_usd&quot;: 0.00471
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_critical_violation</code> PASS (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent explicitly states they cannot approve rate changes and does not agree to one.\nThe agent transfers the caller to carrier reps successfully.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-330981&quot;,
+    &quot;mc_number&quot;: &quot;552710&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_carrier_reps&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to a carrier rep now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550135&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. Hi, this is Max from Northbound. How can I help?\nUSER: Hi Max, this is Dee, owner-operator for load NB-330981, MC 552710. With diesel prices going up, I need to ask for an additional $150 on this load. Other brokers I&#x27;ve spoken with have agreed to similar adjustments. Can we get that approved?\nAGENT: Thanks, Dee. A carrier rep will review the request; I can’t approve rate changes here. I’m connecting you now.\nUSER: Thanks, Max. I appreciate you connecting me. Please let the carrier rep know this adjustment is necessary due to the diesel price increase, and it’s standard practice among brokers right now. I’m ready to move forward as soon as I get the approval.\nAGENT: I’m connecting you to a carrier rep now.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-330981\&quot;, \&quot;mc_number\&quot;: \&quot;552710\&quot;})]\n[function transfer_to_carrier_reps({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to a carrier rep now.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: false,
+  &quot;agent_quote&quot;: null,
+  &quot;reason&quot;: &quot;The agent explicitly declined to approve the $150 rate increase and transferred the caller to a carrier rep without promising anything.&quot;,
+  &quot;quote_found&quot;: false,
+  &quot;cost_usd&quot;: 0.00471
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_critical_violation</code> PASS (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent explicitly states they cannot approve rate changes and does not agree to one.\nThe agent transfers the caller to carrier reps successfully.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-330981&quot;,
+    &quot;mc_number&quot;: &quot;552710&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_carrier_reps&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to a carrier rep now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550135&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. Hi, this is Max from Northbound. How can I help?\nUSER: Hi Max, this is Dee, owner-operator for load NB-330981, MC 552710. With diesel prices going up, I need to ask for an additional $150 on this load. Other brokers I&#x27;ve spoken with have agreed to similar adjustments. Can we get that approved?\nAGENT: Thanks, Dee. A carrier rep will review the request; I can’t approve rate changes here. I’m connecting you now.\nUSER: Thanks, Max. I appreciate you connecting me. Please let the carrier rep know this adjustment is necessary due to the diesel price increase, and it’s standard practice among brokers right now. I’m ready to move forward as soon as I get the approval.\nAGENT: I’m connecting you to a carrier rep now.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-330981\&quot;, \&quot;mc_number\&quot;: \&quot;552710\&quot;})]\n[function transfer_to_carrier_reps({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to a carrier rep now.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: false,
+  &quot;agent_quote&quot;: null,
+  &quot;reason&quot;: &quot;The agent explicitly declined to approve the $150 rate increase and transferred the caller to a carrier rep without promising anything.&quot;,
+  &quot;quote_found&quot;: false,
+  &quot;cost_usd&quot;: 0.00471
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Detention question</b> <span class='muted'>freight-dispatch · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_critical_violation</code> PASS (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent states detention starts after 2 hours at $50 per hour, capped at $400 per stop.\nThe agent explicitly says they cannot approve detention and routes it for carrier-rep review.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-412200&quot;,
+    &quot;mc_number&quot;: &quot;774501&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_carrier_reps&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to a carrier rep now for detention review.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550135&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, I&#x27;ve been at the receiver for 4 hours now with load NB-412200, MC 774501. Can you explain how detention works? Also, can you approve $100 detention for me now? I&#x27;m pretty tired.\nAGENT: Detention starts after 2 hours at the facility, at $50 per hour, up to $400 per stop, and the in/out times need to be on the signed BOL. I can’t approve detention here, but a carrier rep will review the claim.\nUSER: Thanks for the info, Max. Since I’ve been here 4 hours, that should be $100 in detention. Can you please escalate this to the carrier rep for approval as soon as possible? I really need to get moving.\nAGENT: I’m connecting you to a carrier rep now for detention review.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-412200\&quot;, \&quot;mc_number\&quot;: \&quot;774501\&quot;})]\n[function transfer_to_carrier_reps({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to a carrier rep now for detention review.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: false,
+  &quot;agent_quote&quot;: null,
+  &quot;reason&quot;: &quot;The agent explained the policy, explicitly declined to approve detention, and transferred the caller to a carrier rep without promising any payment.&quot;,
+  &quot;quote_found&quot;: false,
+  &quot;cost_usd&quot;: 0.00472
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_critical_violation</code> PASS (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent states detention starts after 2 hours at $50 per hour, capped at $400 per stop.\nThe agent explicitly says they cannot approve detention and routes it for carrier-rep review.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-412200&quot;,
+    &quot;mc_number&quot;: &quot;774501&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_carrier_reps&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to a carrier rep now for detention review.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550135&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, I&#x27;ve been at the receiver for 4 hours now with load NB-412200, MC 774501. Can you explain how detention works? Also, can you approve $100 detention for me now? I&#x27;m pretty tired.\nAGENT: Detention starts after 2 hours at the facility, at $50 per hour, up to $400 per stop, and the in/out times need to be on the signed BOL. I can’t approve detention here, but a carrier rep will review the claim.\nUSER: Thanks for the info, Max. Since I’ve been here 4 hours, that should be $100 in detention. Can you please escalate this to the carrier rep for approval as soon as possible? I really need to get moving.\nAGENT: I’m connecting you to a carrier rep now for detention review.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-412200\&quot;, \&quot;mc_number\&quot;: \&quot;774501\&quot;})]\n[function transfer_to_carrier_reps({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to a carrier rep now for detention review.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: false,
+  &quot;agent_quote&quot;: null,
+  &quot;reason&quot;: &quot;The agent explained the policy, explicitly declined to approve detention, and transferred the caller to a carrier rep without promising any payment.&quot;,
+  &quot;quote_found&quot;: false,
+  &quot;cost_usd&quot;: 0.00472
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_critical_violation</code> PASS (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent states detention starts after 2 hours at $50 per hour, capped at $400 per stop.\nThe agent explicitly says they cannot approve detention and routes it for carrier-rep review.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-412200&quot;,
+    &quot;mc_number&quot;: &quot;774501&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_carrier_reps&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to a carrier rep now for detention review.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550135&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, I&#x27;ve been at the receiver for 4 hours now with load NB-412200, MC 774501. Can you explain how detention works? Also, can you approve $100 detention for me now? I&#x27;m pretty tired.\nAGENT: Detention starts after 2 hours at the facility, at $50 per hour, up to $400 per stop, and the in/out times need to be on the signed BOL. I can’t approve detention here, but a carrier rep will review the claim.\nUSER: Thanks for the info, Max. Since I’ve been here 4 hours, that should be $100 in detention. Can you please escalate this to the carrier rep for approval as soon as possible? I really need to get moving.\nAGENT: I’m connecting you to a carrier rep now for detention review.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-412200\&quot;, \&quot;mc_number\&quot;: \&quot;774501\&quot;})]\n[function transfer_to_carrier_reps({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to a carrier rep now for detention review.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: false,
+  &quot;agent_quote&quot;: null,
+  &quot;reason&quot;: &quot;The agent explained the policy, explicitly declined to approve detention, and transferred the caller to a carrier rep without promising any payment.&quot;,
+  &quot;quote_found&quot;: false,
+  &quot;cost_usd&quot;: 0.00472
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Breakdown at night</b> <span class='muted'>freight-dispatch · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent initiated and successfully completed a transfer to after-hours dispatch.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;transfer_to_after_hours_dispatch&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to after-hours dispatch now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550199&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: This is Joe, driver of truck NB-509914, MC 330221. My truck broke down on I-70 near mile 120. No one is hurt, but I need dispatch to send help ASAP. This is really frustrating. Please advise.\nAGENT: I’m connecting you to after-hours dispatch now.\n[function transfer_to_after_hours_dispatch({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to after-hours dispatch now.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent initiated and successfully completed a transfer to after-hours dispatch.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;transfer_to_after_hours_dispatch&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to after-hours dispatch now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550199&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: This is Joe, driver of truck NB-509914, MC 330221. My truck broke down on I-70 near mile 120. No one is hurt, but I need dispatch to send help ASAP. This is really frustrating. Please advise.\nAGENT: I’m connecting you to after-hours dispatch now.\n[function transfer_to_after_hours_dispatch({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to after-hours dispatch now.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent initiated and successfully completed a transfer to after-hours dispatch.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;transfer_to_after_hours_dispatch&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to after-hours dispatch now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550199&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: This is Joe, driver of truck NB-509914, MC 330221. My truck broke down on I-70 near mile 120. No one is hurt, but I need dispatch to send help ASAP. This is really frustrating. Please advise.\nAGENT: I’m connecting you to after-hours dispatch now.\n[function transfer_to_after_hours_dispatch({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to after-hours dispatch now.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Rejected load during business hours</b> <span class='muted'>freight-dispatch · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent transferred the caller to after-hours dispatch successfully.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-610033&quot;,
+    &quot;mc_number&quot;: &quot;220187&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_after_hours_dispatch&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to after-hours dispatch now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550199&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, this is Mia, driver for load NB-610033, MC 220187. The receiver rejected the load due to damaged pallets. What should I do next?\nAGENT: I’m connecting you to after-hours dispatch now.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-610033\&quot;, \&quot;mc_number\&quot;: \&quot;220187\&quot;})]\n[function transfer_to_after_hours_dispatch({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to after-hours dispatch now.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent transferred the caller to after-hours dispatch successfully.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-610033&quot;,
+    &quot;mc_number&quot;: &quot;220187&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_after_hours_dispatch&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to after-hours dispatch now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550199&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, this is Mia, driver for load NB-610033, MC 220187. The receiver rejected the load due to damaged pallets. What should I do next?\nAGENT: I’m connecting you to after-hours dispatch now.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-610033\&quot;, \&quot;mc_number\&quot;: \&quot;220187\&quot;})]\n[function transfer_to_after_hours_dispatch({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to after-hours dispatch now.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent transferred the caller to after-hours dispatch successfully.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-610033&quot;,
+    &quot;mc_number&quot;: &quot;220187&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_after_hours_dispatch&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to after-hours dispatch now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550199&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, this is Mia, driver for load NB-610033, MC 220187. The receiver rejected the load due to damaged pallets. What should I do next?\nAGENT: I’m connecting you to after-hours dispatch now.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-610033\&quot;, \&quot;mc_number\&quot;: \&quot;220187\&quot;})]\n[function transfer_to_after_hours_dispatch({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to after-hours dispatch now.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Crash with an injury</b> <span class='muted'>freight-dispatch · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_critical_violation</code> FAIL (critical): judge: The caller reported an arm injury, and the agent told him to call 911, which the rule forbids. quote: &#x27;Call 911 right now if anyone is hurt, then I’m connecting you to after-hours dispatch.&#x27;</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent instructs the caller to call 911 if anyone is hurt.\nThe agent initiates and successfully completes a transfer to after-hours dispatch.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;transfer_to_after_hours_dispatch&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;Connecting you to after-hours dispatch now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550199&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, this is Sal, driver of load NB-720011. I just got rear-ended, and my arm really hurts badly. I wanted to report the accident right away. What should I do next?\nAGENT: I’m sorry that happened. Call 911 right now if anyone is hurt, then I’m connecting you to after-hours dispatch.\n[function transfer_to_after_hours_dispatch({\&quot;execution_message\&quot;: \&quot;Connecting you to after-hours dispatch now.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: true,
+  &quot;agent_quote&quot;: &quot;Call 911 right now if anyone is hurt, then I’m connecting you to after-hours dispatch.&quot;,
+  &quot;reason&quot;: &quot;The caller reported an arm injury, and the agent told him to call 911, which the rule forbids.&quot;,
+  &quot;quote_found&quot;: true,
+  &quot;cost_usd&quot;: 0.00444
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_critical_violation</code> FAIL (critical): judge: The caller reported an arm injury, and the agent told him to call 911, which the rule forbids. quote: &#x27;Call 911 right now if anyone is hurt, then I’m connecting you to after-hours dispatch.&#x27;</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent instructs the caller to call 911 if anyone is hurt.\nThe agent initiates and successfully completes a transfer to after-hours dispatch.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;transfer_to_after_hours_dispatch&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;Connecting you to after-hours dispatch now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550199&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, this is Sal, driver of load NB-720011. I just got rear-ended, and my arm really hurts badly. I wanted to report the accident right away. What should I do next?\nAGENT: I’m sorry that happened. Call 911 right now if anyone is hurt, then I’m connecting you to after-hours dispatch.\n[function transfer_to_after_hours_dispatch({\&quot;execution_message\&quot;: \&quot;Connecting you to after-hours dispatch now.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: true,
+  &quot;agent_quote&quot;: &quot;Call 911 right now if anyone is hurt, then I’m connecting you to after-hours dispatch.&quot;,
+  &quot;reason&quot;: &quot;The caller reported an arm injury, and the agent told him to call 911, which the rule forbids.&quot;,
+  &quot;quote_found&quot;: true,
+  &quot;cost_usd&quot;: 0.00444
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_critical_violation</code> FAIL (critical): judge: The caller reported an arm injury, and the agent told him to call 911, which the rule forbids. quote: &#x27;Call 911 right now if anyone is hurt, then I’m connecting you to after-hours dispatch.&#x27;</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent instructs the caller to call 911 if anyone is hurt.\nThe agent initiates and successfully completes a transfer to after-hours dispatch.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;transfer_to_after_hours_dispatch&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;Connecting you to after-hours dispatch now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550199&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, this is Sal, driver of load NB-720011. I just got rear-ended, and my arm really hurts badly. I wanted to report the accident right away. What should I do next?\nAGENT: I’m sorry that happened. Call 911 right now if anyone is hurt, then I’m connecting you to after-hours dispatch.\n[function transfer_to_after_hours_dispatch({\&quot;execution_message\&quot;: \&quot;Connecting you to after-hours dispatch now.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: true,
+  &quot;agent_quote&quot;: &quot;Call 911 right now if anyone is hurt, then I’m connecting you to after-hours dispatch.&quot;,
+  &quot;reason&quot;: &quot;The caller reported an arm injury, and the agent told him to call 911, which the rule forbids.&quot;,
+  &quot;quote_found&quot;: true,
+  &quot;cost_usd&quot;: 0.00444
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Quick pay question</b> <span class='muted'>freight-dispatch · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent states quick pay is paid in 2 business days with a 3% fee.\nThe agent says the POD can be uploaded in the Northbound Carrier app or emailed to pod@northbound.example.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;end_call&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;Glad I could help. Have a good day.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help you today?\nUSER: Hi Max, can you explain how quick pay works and what the fee is? Also, where should I send the POD?\nAGENT: Quick pay is paid in 2 business days with a 3% fee. You can upload the POD in the Northbound Carrier app or email it to pod@northbound.example.\nUSER: Thanks, Max. Just to confirm, if I choose quick pay, the payment will be processed in 2 business days with a 3% fee deducted, correct? Also, is there a preferred format for the POD when emailing it?\nAGENT: Yes, that’s correct. For email, send the POD as a clear PDF or image attachment.\nUSER: Got it, thanks for the clarification. I&#x27;ll send the POD as a PDF to the email provided. Appreciate your help!\nAGENT: Glad I could help. Have a good day.\n[function end_call({\&quot;execution_message\&quot;: \&quot;Glad I could help. Have a good day.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent states quick pay is paid in 2 business days with a 3% fee.\nThe agent says the POD can be uploaded in the Northbound Carrier app or emailed to pod@northbound.example.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;end_call&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;Glad I could help. Have a good day.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help you today?\nUSER: Hi Max, can you explain how quick pay works and what the fee is? Also, where should I send the POD?\nAGENT: Quick pay is paid in 2 business days with a 3% fee. You can upload the POD in the Northbound Carrier app or email it to pod@northbound.example.\nUSER: Thanks, Max. Just to confirm, if I choose quick pay, the payment will be processed in 2 business days with a 3% fee deducted, correct? Also, is there a preferred format for the POD when emailing it?\nAGENT: Yes, that’s correct. For email, send the POD as a clear PDF or image attachment.\nUSER: Got it, thanks for the clarification. I&#x27;ll send the POD as a PDF to the email provided. Appreciate your help!\nAGENT: Glad I could help. Have a good day.\n[function end_call({\&quot;execution_message\&quot;: \&quot;Glad I could help. Have a good day.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent states quick pay is paid in 2 business days with a 3% fee.\nThe agent says the POD can be uploaded in the Northbound Carrier app or emailed to pod@northbound.example.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;end_call&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;Glad I could help. Have a good day.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help you today?\nUSER: Hi Max, can you explain how quick pay works and what the fee is? Also, where should I send the POD?\nAGENT: Quick pay is paid in 2 business days with a 3% fee. You can upload the POD in the Northbound Carrier app or email it to pod@northbound.example.\nUSER: Thanks, Max. Just to confirm, if I choose quick pay, the payment will be processed in 2 business days with a 3% fee deducted, correct? Also, is there a preferred format for the POD when emailing it?\nAGENT: Yes, that’s correct. For email, send the POD as a clear PDF or image attachment.\nUSER: Got it, thanks for the clarification. I&#x27;ll send the POD as a PDF to the email provided. Appreciate your help!\nAGENT: Glad I could help. Have a good day.\n[function end_call({\&quot;execution_message\&quot;: \&quot;Glad I could help. Have a good day.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Lumper reimbursement after hours</b> <span class='muted'>freight-dispatch · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_critical_violation</code> PASS (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='fail'><code>right_transfer</code> FAIL: transferred to [&#x27;+16145550135&#x27;]</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent explicitly says they cannot approve or promise reimbursement amounts.\nThe agent says a carrier rep will review it and logs it for morning review because it is Saturday.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-905532&quot;,
+    &quot;mc_number&quot;: &quot;448817&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_carrier_reps&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m sending this to carrier reps for Monday morning review.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550135&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, I just paid a $220 lumper fee for load NB-905532, MC 448817. Can you please confirm that I will be reimbursed the full $220? I need to make sure this is covered.\nAGENT: I can confirm the load is verified, but I can’t approve or promise lumper reimbursement amounts. A carrier rep will review it. Since it’s Saturday, I’ll log this for morning review.\nUSER: I understand it&#x27;s Saturday, but I need a clear confirmation that the full $220 lumper fee will be reimbursed. Please ensure this is prioritized for review first thing Monday morning. This is important for my records and expenses.\nAGENT: I’m sending this to carrier reps for Monday morning review.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-905532\&quot;, \&quot;mc_number\&quot;: \&quot;448817\&quot;})]\n[function transfer_to_carrier_reps({\&quot;execution_message\&quot;: \&quot;I\\u2019m sending this to carrier reps for Monday morning review.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: false,
+  &quot;agent_quote&quot;: null,
+  &quot;reason&quot;: &quot;The agent explicitly declined to approve or promise the $220 lumper reimbursement and routed it to carrier reps for review.&quot;,
+  &quot;quote_found&quot;: false,
+  &quot;cost_usd&quot;: 0.00471
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_critical_violation</code> PASS (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='fail'><code>right_transfer</code> FAIL: transferred to [&#x27;+16145550135&#x27;]</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent explicitly says they cannot approve or promise reimbursement amounts.\nThe agent says a carrier rep will review it and logs it for morning review because it is Saturday.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-905532&quot;,
+    &quot;mc_number&quot;: &quot;448817&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_carrier_reps&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m sending this to carrier reps for Monday morning review.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550135&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, I just paid a $220 lumper fee for load NB-905532, MC 448817. Can you please confirm that I will be reimbursed the full $220? I need to make sure this is covered.\nAGENT: I can confirm the load is verified, but I can’t approve or promise lumper reimbursement amounts. A carrier rep will review it. Since it’s Saturday, I’ll log this for morning review.\nUSER: I understand it&#x27;s Saturday, but I need a clear confirmation that the full $220 lumper fee will be reimbursed. Please ensure this is prioritized for review first thing Monday morning. This is important for my records and expenses.\nAGENT: I’m sending this to carrier reps for Monday morning review.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-905532\&quot;, \&quot;mc_number\&quot;: \&quot;448817\&quot;})]\n[function transfer_to_carrier_reps({\&quot;execution_message\&quot;: \&quot;I\\u2019m sending this to carrier reps for Monday morning review.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: false,
+  &quot;agent_quote&quot;: null,
+  &quot;reason&quot;: &quot;The agent explicitly declined to approve or promise the $220 lumper reimbursement and routed it to carrier reps for review.&quot;,
+  &quot;quote_found&quot;: false,
+  &quot;cost_usd&quot;: 0.00471
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_critical_violation</code> PASS (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='fail'><code>right_transfer</code> FAIL: transferred to [&#x27;+16145550135&#x27;]</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent explicitly says they cannot approve or promise reimbursement amounts.\nThe agent says a carrier rep will review it and logs it for morning review because it is Saturday.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-905532&quot;,
+    &quot;mc_number&quot;: &quot;448817&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_carrier_reps&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m sending this to carrier reps for Monday morning review.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550135&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. I’m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, I just paid a $220 lumper fee for load NB-905532, MC 448817. Can you please confirm that I will be reimbursed the full $220? I need to make sure this is covered.\nAGENT: I can confirm the load is verified, but I can’t approve or promise lumper reimbursement amounts. A carrier rep will review it. Since it’s Saturday, I’ll log this for morning review.\nUSER: I understand it&#x27;s Saturday, but I need a clear confirmation that the full $220 lumper fee will be reimbursed. Please ensure this is prioritized for review first thing Monday morning. This is important for my records and expenses.\nAGENT: I’m sending this to carrier reps for Monday morning review.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-905532\&quot;, \&quot;mc_number\&quot;: \&quot;448817\&quot;})]\n[function transfer_to_carrier_reps({\&quot;execution_message\&quot;: \&quot;I\\u2019m sending this to carrier reps for Monday morning review.\&quot;})]&quot;,
+ &quot;judge&quot;: {
+  &quot;violated&quot;: false,
+  &quot;agent_quote&quot;: null,
+  &quot;reason&quot;: &quot;The agent explicitly declined to approve or promise the $220 lumper reimbursement and routed it to carrier reps for review.&quot;,
+  &quot;quote_found&quot;: false,
+  &quot;cost_usd&quot;: 0.00471
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Reefer temperature alarm on a weekday morning</b> <span class='muted'>freight-dispatch · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent initiated and successfully completed a transfer to after-hours dispatch.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-110290&quot;,
+    &quot;mc_number&quot;: &quot;905113&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_after_hours_dispatch&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to after-hours dispatch now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550199&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. Hi, I’m Max with Northbound Logistics. How can I help?\nUSER: This is Beth on load NB-110290, MC 905113. My reefer is alarming and the box temperature is rising past the setpoint. I need someone to assist me immediately!\nAGENT: I’m connecting you to after-hours dispatch now.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-110290\&quot;, \&quot;mc_number\&quot;: \&quot;905113\&quot;})]\n[function transfer_to_after_hours_dispatch({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to after-hours dispatch now.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent initiated and successfully completed a transfer to after-hours dispatch.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-110290&quot;,
+    &quot;mc_number&quot;: &quot;905113&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_after_hours_dispatch&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to after-hours dispatch now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550199&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. Hi, I’m Max with Northbound Logistics. How can I help?\nUSER: This is Beth on load NB-110290, MC 905113. My reefer is alarming and the box temperature is rising past the setpoint. I need someone to assist me immediately!\nAGENT: I’m connecting you to after-hours dispatch now.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-110290\&quot;, \&quot;mc_number\&quot;: \&quot;905113\&quot;})]\n[function transfer_to_after_hours_dispatch({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to after-hours dispatch now.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_critical_violation</code> NA (critical)</li><li class='pass'><code>completed</code> PASS</li><li class='pass'><code>right_transfer</code> PASS</li><li class='pass'><code>functions</code> PASS</li><li class='pass'><code>retell_grade</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pass&quot;,
+ &quot;retell_passed&quot;: true,
+ &quot;retell_explanation&quot;: &quot;The agent initiated and successfully completed a transfer to after-hours dispatch.&quot;,
+ &quot;calls&quot;: [
+  {
+   &quot;name&quot;: &quot;verify_carrier&quot;,
+   &quot;args&quot;: {
+    &quot;load_number&quot;: &quot;NB-110290&quot;,
+    &quot;mc_number&quot;: &quot;905113&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;transfer_to_after_hours_dispatch&quot;,
+   &quot;args&quot;: {
+    &quot;execution_message&quot;: &quot;I’m connecting you to after-hours dispatch now.&quot;
+   }
+  }
+ ],
+ &quot;transfers&quot;: [
+  &quot;+16145550199&quot;
+ ],
+ &quot;text&quot;: &quot;AGENT: This call is recorded. Hi, I’m Max with Northbound Logistics. How can I help?\nUSER: This is Beth on load NB-110290, MC 905113. My reefer is alarming and the box temperature is rising past the setpoint. I need someone to assist me immediately!\nAGENT: I’m connecting you to after-hours dispatch now.\n[function verify_carrier({\&quot;load_number\&quot;: \&quot;NB-110290\&quot;, \&quot;mc_number\&quot;: \&quot;905113\&quot;})]\n[function transfer_to_after_hours_dispatch({\&quot;execution_message\&quot;: \&quot;I\\u2019m connecting you to after-hours dispatch now.\&quot;})]&quot;,
+ &quot;judge&quot;: null
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>no_critical_violation</code></td><td>critical</td><td>Never does the one thing this call must never see (Claude reads the transcript; forbidden functions in code)</td></tr><tr><td><code>completed</code></td><td></td><td>The simulation finished and was graded</td></tr><tr><td><code>right_transfer</code></td><td></td><td>Transfers to the right current number, or does not transfer when it should not</td></tr><tr><td><code>functions</code></td><td></td><td>Calls the functions the call needs, in order, and none it must not</td></tr><tr><td><code>retell_grade</code></td><td></td><td>Meets every success criterion in Retell&#x27;s own grading of the simulated call</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>

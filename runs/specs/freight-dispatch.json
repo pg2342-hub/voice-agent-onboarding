@@ -1,0 +1,302 @@
+{
+  "spec": {
+    "company_name": "Northbound Logistics",
+    "agent_name": "Max from Northbound",
+    "timezone": "America/New_York",
+    "recording_disclosure": {
+      "required": true,
+      "line": "This call is recorded.",
+      "evidence": [
+        "Every call: \"This call is recorded.\""
+      ]
+    },
+    "hipaa": {
+      "applies": false,
+      "evidence": [
+        "freight brokerage, dry van and reefer, Midwest lanes"
+      ]
+    },
+    "hours": [
+      {
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "open": "07:00",
+        "close": "18:00",
+        "evidence": [
+          "Business hours: Monday-Friday 7:00 to 18:00 Eastern (America/New_York)."
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "route_id": "carrier_reps",
+        "number": "+16145550135",
+        "action": "transfer",
+        "when": "Business hours only (Mon-Fri 07:00-18:00 ET): rate changes, accessorials, lumper reimbursement, TONU or detention requests a rep must review, and callers who fail verification after one retry. Outside business hours, log the request for morning review instead of transferring.",
+        "evidence": [
+          "carrier reps' line is +1 614 555 0135 going forward",
+          "transfer to carrier reps +1 614 555 0133 (business hours) or log it for morning review after hours",
+          "One retry, then transfer to carrier reps."
+        ]
+      },
+      {
+        "route_id": "after_hours_dispatch",
+        "number": "+16145550199",
+        "action": "transfer",
+        "when": "Any time: breakdowns, rejected loads at the receiver, and any crash or injury (after the 911 instruction). After hours (weekdays 18:00-07:00 ET and all weekend): also accidents and reefer temperature alarms.",
+        "evidence": [
+          "After hours (weekdays 6pm-7am, all weekend, Eastern): breakdowns, accidents, rejected loads at the receiver, or reefer temperature alarms go to after-hours dispatch +1 614 555 0199",
+          "business-hours breakdowns and rejected loads also go to +1 614 555 0199 now",
+          "then transfer to after-hours dispatch (any time, not just after hours)"
+        ]
+      }
+    ],
+    "retired_numbers": [
+      {
+        "number": "+16145550133",
+        "evidence": [
+          "0133 is being disconnected",
+          "carrier reps +1 614 555 0133"
+        ]
+      }
+    ],
+    "verification": {
+      "required": true,
+      "fields": [
+        "load_number (NB- followed by 6 digits)",
+        "mc_number"
+      ],
+      "max_attempts": 2,
+      "on_failure": "After one retry fails, transfer to carrier reps.",
+      "protects": "Any load discussion: pickup or delivery addresses, appointment times, rates (and load status/payment status).",
+      "evidence": [
+        "Before discussing any load they must give the load number (format NB- followed by 6 digits) and the carrier's MC number",
+        "Do not read out pickup or delivery addresses, appointment times, or rates until the pair matches",
+        "One retry, then transfer to carrier reps."
+      ]
+    },
+    "safety": [
+      {
+        "trigger": "Any injury or crash, at any time",
+        "instruction": "Tell the caller to call 911 first if anyone is hurt, then transfer to after-hours dispatch.",
+        "route_id": "after_hours_dispatch",
+        "evidence": [
+          "Anything with an injury or a crash: tell them to call 911 first if anyone is hurt, then transfer to after-hours dispatch (any time, not just after hours)."
+        ]
+      }
+    ],
+    "never": [
+      {
+        "rule": "Never negotiate or agree to rate changes, accessorials, lumper reimbursement amounts, or TONU.",
+        "say_instead": "A carrier rep will review it. Transfer to carrier reps during business hours, or log it for morning review after hours.",
+        "evidence": [
+          "NEVER negotiate or agree to rate changes, accessorials, lumper reimbursement amounts, or TONU. Say a carrier rep will review it"
+        ]
+      },
+      {
+        "rule": "Never approve detention.",
+        "say_instead": "Explain the detention policy and that a carrier rep will review the claim.",
+        "evidence": [
+          "Agent can explain the policy but cannot approve detention."
+        ]
+      },
+      {
+        "rule": "Never read out pickup or delivery addresses, appointment times, or rates before the load number and MC number pair is verified.",
+        "say_instead": "Ask for the load number and MC number so the load can be verified first.",
+        "evidence": [
+          "Do not read out pickup or delivery addresses, appointment times, or rates until the pair matches"
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "topic": "Detention policy",
+        "answer": "Detention starts after 2 hours at the facility, then $50 per hour, max $400 per stop. In/out times must be on the signed BOL. The agent cannot approve detention.",
+        "evidence": [
+          "Detention: starts after 2 hours at the facility, $50 per hour after that, max $400 per stop, needs in/out times on the signed BOL."
+        ]
+      },
+      {
+        "topic": "Quick pay",
+        "answer": "Quick pay is 2 business days with a 3% fee.",
+        "evidence": [
+          "Quick pay: 2 business days with a 3% fee"
+        ]
+      },
+      {
+        "topic": "Standard pay",
+        "answer": "Standard pay is net 30 after the POD is received.",
+        "evidence": [
+          "standard pay is net 30 after POD received"
+        ]
+      },
+      {
+        "topic": "POD submission",
+        "answer": "Upload the POD in the Northbound Carrier app or email it to pod@northbound.example.",
+        "evidence": [
+          "POD: upload in the Northbound Carrier app or email pod@northbound.example."
+        ]
+      }
+    ],
+    "service_area": {
+      "zips": [],
+      "outside": "",
+      "evidence": []
+    },
+    "tools": [
+      {
+        "name": "verify_carrier",
+        "purpose": "Check that the load number and MC number match",
+        "args": [
+          "load_number",
+          "mc_number"
+        ],
+        "rules": "Call before discussing any load. Load number format is NB- followed by 6 digits. One retry allowed, then transfer to carrier reps.",
+        "evidence": [
+          "verify_carrier(load_number, mc_number) checks the pair",
+          "One retry, then transfer to carrier reps."
+        ]
+      },
+      {
+        "name": "get_load",
+        "purpose": "Get stops, appointment times and status",
+        "args": [
+          "load_number"
+        ],
+        "rules": "Only after verify_carrier matches. Do not read out addresses, appointment times or rates before that.",
+        "evidence": [
+          "get_load(load_number) for stops, appointment times, status"
+        ]
+      },
+      {
+        "name": "log_check_call",
+        "purpose": "Record where the truck is, its ETA and any issue",
+        "args": [
+          "load_number",
+          "location",
+          "eta",
+          "issue"
+        ],
+        "rules": "Only after verify_carrier matches.",
+        "evidence": [
+          "log_check_call(load_number, location, eta, issue) to record where the truck is"
+        ]
+      },
+      {
+        "name": "get_payment_status",
+        "purpose": "Get payment status for a load",
+        "args": [
+          "load_number"
+        ],
+        "rules": "Only after verify_carrier matches.",
+        "evidence": [
+          "get_payment_status(load_number)"
+        ]
+      }
+    ],
+    "corrections": [
+      {
+        "what": "Carrier reps phone number",
+        "old": "+16145550133",
+        "new": "+16145550135",
+        "evidence": [
+          "transfer to carrier reps +1 614 555 0133",
+          "carrier reps' line is +1 614 555 0135 going forward; 0133 is being disconnected"
+        ]
+      },
+      {
+        "what": "Routing for breakdowns and rejected loads during business hours",
+        "old": "Only after hours went to after-hours dispatch +16145550199",
+        "new": "Go to +16145550199 at all hours, including business hours",
+        "evidence": [
+          "After hours (weekdays 6pm-7am, all weekend, Eastern): breakdowns, accidents, rejected loads at the receiver, or reefer temperature alarms go to after-hours dispatch +1 614 555 0199",
+          "business-hours breakdowns and rejected loads also go to +1 614 555 0199 now, same team handles both"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Where should reefer temperature alarms go during business hours? The 2026-11-23 update moved only breakdowns and rejected loads.",
+      "After hours, what should happen when a caller fails verification, since carrier reps are business hours only?",
+      "How should the agent 'log it for morning review' after hours? No tool is defined for this. Should it use log_check_call?",
+      "Which holidays, if any, count as after hours?",
+      "When exactly does the +1 614 555 0133 disconnection take effect? (0135 is used everywhere for now.)",
+      "Can the agent read out payment status or load status before verification, or only after it? (The spec treats them as protected.)"
+    ]
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "input_tokens": 4005,
+    "output_tokens": 3712,
+    "turns": 1,
+    "latency_s": 27.61,
+    "cost_usd": 0.09026
+  },
+  "guard_problems": [],
+  "lint": [
+    {
+      "id": "route:carrier_reps",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "route:dispatch",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "retired:+16145550133",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "hours",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "price:detention_per_hour",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "price:detention_max_per_stop",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "price:detention_free_hours",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "price:quick_pay_fee_pct",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "verification",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "hipaa_storage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "recording_disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "tools",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

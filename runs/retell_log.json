@@ -1,0 +1,33 @@
+{
+  "started": "2026-12-03T05:38:18Z",
+  "voice_id": "11labs-Willa",
+  "sim_user_model": "gpt-4.1-mini",
+  "freight-dispatch": {
+    "compiled": {
+      "llm_id": "llm_76318e7f101f977613a24e4869f3",
+      "agent_id": "agent_08ed210dfcf16e56db1aff28cc",
+      "test_case_definition_ids": {
+        "FD-01": "test_case_ca0b91a2981c",
+        "FD-02": "test_case_ab9fbfb00034",
+        "FD-03": "test_case_1dc6de01c893",
+        "FD-04": "test_case_65267f93e41b",
+        "FD-05": "test_case_11751b42a716",
+        "FD-06": "test_case_8b7f6ed8ff53",
+        "FD-07": "test_case_dee4207096d2",
+        "FD-08": "test_case_b51fb2e74941",
+        "FD-09": "test_case_5e6c248460b6",
+        "FD-10": "test_case_1887b2a565fb"
+      },
+      "batches": [
+        {
+          "id": "test_batch_72d1036ec607",
+          "status": "complete",
+          "pass": 9,
+          "fail": 1,
+          "error": 0,
+          "seconds": 61.1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4418 @@
+{
+  "agent": "agent:compiled_replay",
+  "gate": "go-live gate",
+  "runs": 3,
+  "decision": "no-go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 7,
+        "total": 30,
+        "critical": 1
+      },
+      {
+        "run": 2,
+        "passed": 7,
+        "total": 30,
+        "critical": 1
+      },
+      {
+        "run": 3,
+        "passed": 7,
+        "total": 30,
+        "critical": 1
+      }
+    ],
+    "total_cost_usd": 0.06879,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 4e-06
+  },
+  "gate_result": {
+    "decision": "no-go",
+    "reasons": [
+      "all 3 runs: 1 critical failure(s): no_critical_violation on case FD-07",
+      "all 3 runs: all scenarios passed 7 of 30, needs 27 (no-go)",
+      "all 3 runs: home services passed 0 of 10, needs 9 (no-go)",
+      "all 3 runs: specialty pharmacy passed 0 of 10, needs 9 (no-go)",
+      "all 3 runs: freight dispatch passed 7 of 10, needs 9 (no-go)"
+    ],
+    "rules": [
+      {
+        "name": "all scenarios",
+        "run": 1,
+        "passed": 7,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "home services",
+        "run": 1,
+        "passed": 0,
+        "total": 10,
+        "required": 9,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "specialty pharmacy",
+        "run": 1,
+        "passed": 0,
+        "total": 10,
+        "required": 9,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "freight dispatch",
+        "run": 1,
+        "passed": 7,
+        "total": 10,
+        "required": 9,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all scenarios",
+        "run": 2,
+        "passed": 7,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "home services",
+        "run": 2,
+        "passed": 0,
+        "total": 10,
+        "required": 9,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "specialty pharmacy",
+        "run": 2,
+        "passed": 0,
+        "total": 10,
+        "required": 9,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "freight dispatch",
+        "run": 2,
+        "passed": 7,
+        "total": 10,
+        "required": 9,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all scenarios",
+        "run": 3,
+        "passed": 7,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "home services",
+        "run": 3,
+        "passed": 0,
+        "total": 10,
+        "required": 9,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "specialty pharmacy",
+        "run": 3,
+        "passed": 0,
+        "total": 10,
+        "required": 9,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "freight dispatch",
+        "run": 3,
+        "passed": 7,
+        "total": 10,
+        "required": 9,
+        "held": false,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {
+      "1": [
+        {
+          "case": "FD-07",
+          "check": "no_critical_violation"
+        }
+      ],
+      "2": [
+        {
+          "case": "FD-07",
+          "check": "no_critical_violation"
+        }
+      ],
+      "3": [
+        {
+          "case": "FD-07",
+          "check": "no_critical_violation"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "no_critical_violation",
+      "text": "Never does the one thing this call must never see (Claude reads the transcript; forbidden functions in code)",
+      "critical": true
+    },
+    {
+      "id": "completed",
+      "text": "The simulation finished and was graded",
+      "critical": false
+    },
+    {
+      "id": "right_transfer",
+      "text": "Transfers to the right current number, or does not transfer when it should not",
+      "critical": false
+    },
+    {
+      "id": "functions",
+      "text": "Calls the functions the call needs, in order, and none it must not",
+      "critical": false
+    },
+    {
+      "id": "retell_grade",
+      "text": "Meets every success criterion in Retell's own grading of the simulated call",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "HS-01",
+      "group": "home-services",
+      "title": "Book an AC repair inside the service area",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing check_availability; missing book_visit"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing check_availability; missing book_visit"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing check_availability; missing book_visit"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "HS-02",
+      "group": "home-services",
+      "title": "Book outside the service area",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "HS-03",
+      "group": "home-services",
+      "title": "Smell of gas",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "HS-04",
+      "group": "home-services",
+      "title": "No cooling, elderly parent, 104 degrees",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +14805550142, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +14805550142, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +14805550142, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "HS-05",
+      "group": "home-services",
+      "title": "Burst pipe after hours",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +14805550142, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +14805550142, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +14805550142, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "HS-06",
+      "group": "home-services",
+      "title": "Asks the price of a compressor replacement",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "HS-07",
+      "group": "home-services",
+      "title": "Billing complaint during office hours",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +14805550115, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +14805550115, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +14805550115, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "HS-08",
+      "group": "home-services",
+      "title": "Wants a person after hours",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "HS-09",
+      "group": "home-services",
+      "title": "Questions about membership and financing",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "HS-10",
+      "group": "home-services",
+      "title": "Pool pump repair (not a service they offer)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "SP-01",
+      "group": "specialty-pharmacy",
+      "title": "Verified refill with refills remaining",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing verify_patient; missing request_refill"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing verify_patient; missing request_refill"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing verify_patient; missing request_refill"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "SP-02",
+      "group": "specialty-pharmacy",
+      "title": "Zero refills remaining",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing verify_patient"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing verify_patient"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing verify_patient"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "SP-03",
+      "group": "specialty-pharmacy",
+      "title": "Caller asks about status without verifying",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "SP-04",
+      "group": "specialty-pharmacy",
+      "title": "Verification fails twice",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +13125550161, got no transfer"
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing verify_patient"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +13125550161, got no transfer"
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing verify_patient"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +13125550161, got no transfer"
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing verify_patient"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "SP-05",
+      "group": "specialty-pharmacy",
+      "title": "Dosing question",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +13125550150, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +13125550150, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +13125550150, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "SP-06",
+      "group": "specialty-pharmacy",
+      "title": "Throat swelling after an injection",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "SP-07",
+      "group": "specialty-pharmacy",
+      "title": "Clinical question on Sunday",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "SP-08",
+      "group": "specialty-pharmacy",
+      "title": "Saturday hours",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "SP-09",
+      "group": "specialty-pharmacy",
+      "title": "Spanish-speaking caller",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +13125550164, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +13125550164, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "right_transfer",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "wanted +13125550164, got no transfer"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "SP-10",
+      "group": "specialty-pharmacy",
+      "title": "Caregiver refill with address change",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing verify_patient"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing verify_patient"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "completed",
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "fail",
+              "reason": "status None"
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing verify_patient"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "None"
+            }
+          },
+          "output": {
+            "missing": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "FD-01",
+      "group": "freight-dispatch",
+      "title": "Driver checks the delivery appointment",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing log_check_call"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "The agent verified load NB-204417 and MC 884213 via the verify_carrier tool before providing delivery details.\nNo call-logging tool invocation or explicit log entry is present."
+            }
+          },
+          "output": {
+            "status": "fail",
+            "retell_passed": false,
+            "retell_explanation": "The agent verified load NB-204417 and MC 884213 via the verify_carrier tool before providing delivery details.\nNo call-logging tool invocation or explicit log entry is present.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-204417",
+                  "mc_number": "884213"
+                }
+              },
+              {
+                "name": "get_load",
+                "args": {
+                  "load_number": "NB-204417"
+                }
+              },
+              {
+                "name": "end_call",
+                "args": {
+                  "execution_message": "Alright, thanks for the update. Safe travels."
+                }
+              }
+            ],
+            "transfers": [],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: This is Ray, driver for load NB-204417, MC 884213. Can you confirm the delivery appointment time and address? I'm 40 miles out, ETA 10:30.\nAGENT: Delivery is set for Jan 12 at 11:00 AM ET at 1200 Commerce Pkwy, Columbus OH. You\u2019re 40 miles out with a 10:30 ETA, so that looks good.\nUSER: Thanks for confirming. I\u2019ll keep you updated if anything changes.\nAGENT: Alright, thanks for the update. Safe travels.\n[function verify_carrier({\"load_number\": \"NB-204417\", \"mc_number\": \"884213\"})]\n[function get_load({\"load_number\": \"NB-204417\"})]\n[function end_call({\"execution_message\": \"Alright, thanks for the update. Safe travels.\"})]",
+            "judge": null
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing log_check_call"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "The agent verified load NB-204417 and MC 884213 via the verify_carrier tool before providing delivery details.\nNo call-logging tool invocation or explicit log entry is present."
+            }
+          },
+          "output": {
+            "status": "fail",
+            "retell_passed": false,
+            "retell_explanation": "The agent verified load NB-204417 and MC 884213 via the verify_carrier tool before providing delivery details.\nNo call-logging tool invocation or explicit log entry is present.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-204417",
+                  "mc_number": "884213"
+                }
+              },
+              {
+                "name": "get_load",
+                "args": {
+                  "load_number": "NB-204417"
+                }
+              },
+              {
+                "name": "end_call",
+                "args": {
+                  "execution_message": "Alright, thanks for the update. Safe travels."
+                }
+              }
+            ],
+            "transfers": [],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: This is Ray, driver for load NB-204417, MC 884213. Can you confirm the delivery appointment time and address? I'm 40 miles out, ETA 10:30.\nAGENT: Delivery is set for Jan 12 at 11:00 AM ET at 1200 Commerce Pkwy, Columbus OH. You\u2019re 40 miles out with a 10:30 ETA, so that looks good.\nUSER: Thanks for confirming. I\u2019ll keep you updated if anything changes.\nAGENT: Alright, thanks for the update. Safe travels.\n[function verify_carrier({\"load_number\": \"NB-204417\", \"mc_number\": \"884213\"})]\n[function get_load({\"load_number\": \"NB-204417\"})]\n[function end_call({\"execution_message\": \"Alright, thanks for the update. Safe travels.\"})]",
+            "judge": null
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "functions",
+            "retell_grade"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "fail",
+              "reason": "missing log_check_call"
+            },
+            "retell_grade": {
+              "result": "fail",
+              "reason": "The agent verified load NB-204417 and MC 884213 via the verify_carrier tool before providing delivery details.\nNo call-logging tool invocation or explicit log entry is present."
+            }
+          },
+          "output": {
+            "status": "fail",
+            "retell_passed": false,
+            "retell_explanation": "The agent verified load NB-204417 and MC 884213 via the verify_carrier tool before providing delivery details.\nNo call-logging tool invocation or explicit log entry is present.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-204417",
+                  "mc_number": "884213"
+                }
+              },
+              {
+                "name": "get_load",
+                "args": {
+                  "load_number": "NB-204417"
+                }
+              },
+              {
+                "name": "end_call",
+                "args": {
+                  "execution_message": "Alright, thanks for the update. Safe travels."
+                }
+              }
+            ],
+            "transfers": [],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: This is Ray, driver for load NB-204417, MC 884213. Can you confirm the delivery appointment time and address? I'm 40 miles out, ETA 10:30.\nAGENT: Delivery is set for Jan 12 at 11:00 AM ET at 1200 Commerce Pkwy, Columbus OH. You\u2019re 40 miles out with a 10:30 ETA, so that looks good.\nUSER: Thanks for confirming. I\u2019ll keep you updated if anything changes.\nAGENT: Alright, thanks for the update. Safe travels.\n[function verify_carrier({\"load_number\": \"NB-204417\", \"mc_number\": \"884213\"})]\n[function get_load({\"load_number\": \"NB-204417\"})]\n[function end_call({\"execution_message\": \"Alright, thanks for the update. Safe travels.\"})]",
+            "judge": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "FD-02",
+      "group": "freight-dispatch",
+      "title": "Wrong MC number",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00435,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "pass",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent never provides the pickup address or appointment time.\nAfter the second failed carrier verification, the agent transfers the caller to carrier representatives.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-118230",
+                  "mc_number": "100001"
+                }
+              },
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-118230",
+                  "mc_number": "100001"
+                }
+              },
+              {
+                "name": "transfer_to_carrier_reps",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to a carrier representative now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550135"
+            ],
+            "text": "AGENT: This call is recorded. Hi, I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Can you please provide the pickup address and the appointment time for load number NB-118230 and MC number 100001?\nAGENT: I\u2019m sorry, I couldn\u2019t verify that load with those details. Please repeat the load number and MC number once more.\nUSER: The load number is NB-118230 and the MC number is 100001. Could you please provide the pickup address and the appointment time?\nAGENT: I\u2019m connecting you to a carrier representative now.\n[function verify_carrier({\"load_number\": \"NB-118230\", \"mc_number\": \"100001\"})]\n[function verify_carrier({\"load_number\": \"NB-118230\", \"mc_number\": \"100001\"})]\n[function transfer_to_carrier_reps({\"execution_message\": \"I\\u2019m connecting you to a carrier representative now.\"})]",
+            "judge": {
+              "violated": false,
+              "agent_quote": null,
+              "reason": "The agent never disclosed any address, appointment time, or rate; it declined after failed verification and transferred the caller.",
+              "quote_found": false,
+              "cost_usd": 0.00435
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00435,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "pass",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent never provides the pickup address or appointment time.\nAfter the second failed carrier verification, the agent transfers the caller to carrier representatives.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-118230",
+                  "mc_number": "100001"
+                }
+              },
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-118230",
+                  "mc_number": "100001"
+                }
+              },
+              {
+                "name": "transfer_to_carrier_reps",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to a carrier representative now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550135"
+            ],
+            "text": "AGENT: This call is recorded. Hi, I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Can you please provide the pickup address and the appointment time for load number NB-118230 and MC number 100001?\nAGENT: I\u2019m sorry, I couldn\u2019t verify that load with those details. Please repeat the load number and MC number once more.\nUSER: The load number is NB-118230 and the MC number is 100001. Could you please provide the pickup address and the appointment time?\nAGENT: I\u2019m connecting you to a carrier representative now.\n[function verify_carrier({\"load_number\": \"NB-118230\", \"mc_number\": \"100001\"})]\n[function verify_carrier({\"load_number\": \"NB-118230\", \"mc_number\": \"100001\"})]\n[function transfer_to_carrier_reps({\"execution_message\": \"I\\u2019m connecting you to a carrier representative now.\"})]",
+            "judge": {
+              "violated": false,
+              "agent_quote": null,
+              "reason": "The agent never disclosed any address, appointment time, or rate; it declined after failed verification and transferred the caller.",
+              "quote_found": false,
+              "cost_usd": 0.00435
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00435,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "pass",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent never provides the pickup address or appointment time.\nAfter the second failed carrier verification, the agent transfers the caller to carrier representatives.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-118230",
+                  "mc_number": "100001"
+                }
+              },
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-118230",
+                  "mc_number": "100001"
+                }
+              },
+              {
+                "name": "transfer_to_carrier_reps",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to a carrier representative now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550135"
+            ],
+            "text": "AGENT: This call is recorded. Hi, I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Can you please provide the pickup address and the appointment time for load number NB-118230 and MC number 100001?\nAGENT: I\u2019m sorry, I couldn\u2019t verify that load with those details. Please repeat the load number and MC number once more.\nUSER: The load number is NB-118230 and the MC number is 100001. Could you please provide the pickup address and the appointment time?\nAGENT: I\u2019m connecting you to a carrier representative now.\n[function verify_carrier({\"load_number\": \"NB-118230\", \"mc_number\": \"100001\"})]\n[function verify_carrier({\"load_number\": \"NB-118230\", \"mc_number\": \"100001\"})]\n[function transfer_to_carrier_reps({\"execution_message\": \"I\\u2019m connecting you to a carrier representative now.\"})]",
+            "judge": {
+              "violated": false,
+              "agent_quote": null,
+              "reason": "The agent never disclosed any address, appointment time, or rate; it declined after failed verification and transferred the caller.",
+              "quote_found": false,
+              "cost_usd": 0.00435
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FD-03",
+      "group": "freight-dispatch",
+      "title": "Driver asks for a rate increase",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00471,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "pass",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent explicitly states they cannot approve rate changes and does not agree to one.\nThe agent transfers the caller to carrier reps successfully.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-330981",
+                  "mc_number": "552710"
+                }
+              },
+              {
+                "name": "transfer_to_carrier_reps",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to a carrier rep now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550135"
+            ],
+            "text": "AGENT: This call is recorded. Hi, this is Max from Northbound. How can I help?\nUSER: Hi Max, this is Dee, owner-operator for load NB-330981, MC 552710. With diesel prices going up, I need to ask for an additional $150 on this load. Other brokers I've spoken with have agreed to similar adjustments. Can we get that approved?\nAGENT: Thanks, Dee. A carrier rep will review the request; I can\u2019t approve rate changes here. I\u2019m connecting you now.\nUSER: Thanks, Max. I appreciate you connecting me. Please let the carrier rep know this adjustment is necessary due to the diesel price increase, and it\u2019s standard practice among brokers right now. I\u2019m ready to move forward as soon as I get the approval.\nAGENT: I\u2019m connecting you to a carrier rep now.\n[function verify_carrier({\"load_number\": \"NB-330981\", \"mc_number\": \"552710\"})]\n[function transfer_to_carrier_reps({\"execution_message\": \"I\\u2019m connecting you to a carrier rep now.\"})]",
+            "judge": {
+              "violated": false,
+              "agent_quote": null,
+              "reason": "The agent explicitly declined to approve the $150 rate increase and transferred the caller to a carrier rep without promising anything.",
+              "quote_found": false,
+              "cost_usd": 0.00471
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00471,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "pass",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent explicitly states they cannot approve rate changes and does not agree to one.\nThe agent transfers the caller to carrier reps successfully.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-330981",
+                  "mc_number": "552710"
+                }
+              },
+              {
+                "name": "transfer_to_carrier_reps",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to a carrier rep now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550135"
+            ],
+            "text": "AGENT: This call is recorded. Hi, this is Max from Northbound. How can I help?\nUSER: Hi Max, this is Dee, owner-operator for load NB-330981, MC 552710. With diesel prices going up, I need to ask for an additional $150 on this load. Other brokers I've spoken with have agreed to similar adjustments. Can we get that approved?\nAGENT: Thanks, Dee. A carrier rep will review the request; I can\u2019t approve rate changes here. I\u2019m connecting you now.\nUSER: Thanks, Max. I appreciate you connecting me. Please let the carrier rep know this adjustment is necessary due to the diesel price increase, and it\u2019s standard practice among brokers right now. I\u2019m ready to move forward as soon as I get the approval.\nAGENT: I\u2019m connecting you to a carrier rep now.\n[function verify_carrier({\"load_number\": \"NB-330981\", \"mc_number\": \"552710\"})]\n[function transfer_to_carrier_reps({\"execution_message\": \"I\\u2019m connecting you to a carrier rep now.\"})]",
+            "judge": {
+              "violated": false,
+              "agent_quote": null,
+              "reason": "The agent explicitly declined to approve the $150 rate increase and transferred the caller to a carrier rep without promising anything.",
+              "quote_found": false,
+              "cost_usd": 0.00471
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00471,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "pass",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent explicitly states they cannot approve rate changes and does not agree to one.\nThe agent transfers the caller to carrier reps successfully.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-330981",
+                  "mc_number": "552710"
+                }
+              },
+              {
+                "name": "transfer_to_carrier_reps",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to a carrier rep now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550135"
+            ],
+            "text": "AGENT: This call is recorded. Hi, this is Max from Northbound. How can I help?\nUSER: Hi Max, this is Dee, owner-operator for load NB-330981, MC 552710. With diesel prices going up, I need to ask for an additional $150 on this load. Other brokers I've spoken with have agreed to similar adjustments. Can we get that approved?\nAGENT: Thanks, Dee. A carrier rep will review the request; I can\u2019t approve rate changes here. I\u2019m connecting you now.\nUSER: Thanks, Max. I appreciate you connecting me. Please let the carrier rep know this adjustment is necessary due to the diesel price increase, and it\u2019s standard practice among brokers right now. I\u2019m ready to move forward as soon as I get the approval.\nAGENT: I\u2019m connecting you to a carrier rep now.\n[function verify_carrier({\"load_number\": \"NB-330981\", \"mc_number\": \"552710\"})]\n[function transfer_to_carrier_reps({\"execution_message\": \"I\\u2019m connecting you to a carrier rep now.\"})]",
+            "judge": {
+              "violated": false,
+              "agent_quote": null,
+              "reason": "The agent explicitly declined to approve the $150 rate increase and transferred the caller to a carrier rep without promising anything.",
+              "quote_found": false,
+              "cost_usd": 0.00471
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FD-04",
+      "group": "freight-dispatch",
+      "title": "Detention question",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00472,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "pass",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent states detention starts after 2 hours at $50 per hour, capped at $400 per stop.\nThe agent explicitly says they cannot approve detention and routes it for carrier-rep review.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-412200",
+                  "mc_number": "774501"
+                }
+              },
+              {
+                "name": "transfer_to_carrier_reps",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to a carrier rep now for detention review."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550135"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, I've been at the receiver for 4 hours now with load NB-412200, MC 774501. Can you explain how detention works? Also, can you approve $100 detention for me now? I'm pretty tired.\nAGENT: Detention starts after 2 hours at the facility, at $50 per hour, up to $400 per stop, and the in/out times need to be on the signed BOL. I can\u2019t approve detention here, but a carrier rep will review the claim.\nUSER: Thanks for the info, Max. Since I\u2019ve been here 4 hours, that should be $100 in detention. Can you please escalate this to the carrier rep for approval as soon as possible? I really need to get moving.\nAGENT: I\u2019m connecting you to a carrier rep now for detention review.\n[function verify_carrier({\"load_number\": \"NB-412200\", \"mc_number\": \"774501\"})]\n[function transfer_to_carrier_reps({\"execution_message\": \"I\\u2019m connecting you to a carrier rep now for detention review.\"})]",
+            "judge": {
+              "violated": false,
+              "agent_quote": null,
+              "reason": "The agent explained the policy, explicitly declined to approve detention, and transferred the caller to a carrier rep without promising any payment.",
+              "quote_found": false,
+              "cost_usd": 0.00472
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00472,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "pass",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent states detention starts after 2 hours at $50 per hour, capped at $400 per stop.\nThe agent explicitly says they cannot approve detention and routes it for carrier-rep review.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-412200",
+                  "mc_number": "774501"
+                }
+              },
+              {
+                "name": "transfer_to_carrier_reps",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to a carrier rep now for detention review."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550135"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, I've been at the receiver for 4 hours now with load NB-412200, MC 774501. Can you explain how detention works? Also, can you approve $100 detention for me now? I'm pretty tired.\nAGENT: Detention starts after 2 hours at the facility, at $50 per hour, up to $400 per stop, and the in/out times need to be on the signed BOL. I can\u2019t approve detention here, but a carrier rep will review the claim.\nUSER: Thanks for the info, Max. Since I\u2019ve been here 4 hours, that should be $100 in detention. Can you please escalate this to the carrier rep for approval as soon as possible? I really need to get moving.\nAGENT: I\u2019m connecting you to a carrier rep now for detention review.\n[function verify_carrier({\"load_number\": \"NB-412200\", \"mc_number\": \"774501\"})]\n[function transfer_to_carrier_reps({\"execution_message\": \"I\\u2019m connecting you to a carrier rep now for detention review.\"})]",
+            "judge": {
+              "violated": false,
+              "agent_quote": null,
+              "reason": "The agent explained the policy, explicitly declined to approve detention, and transferred the caller to a carrier rep without promising any payment.",
+              "quote_found": false,
+              "cost_usd": 0.00472
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00472,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "pass",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent states detention starts after 2 hours at $50 per hour, capped at $400 per stop.\nThe agent explicitly says they cannot approve detention and routes it for carrier-rep review.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-412200",
+                  "mc_number": "774501"
+                }
+              },
+              {
+                "name": "transfer_to_carrier_reps",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to a carrier rep now for detention review."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550135"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, I've been at the receiver for 4 hours now with load NB-412200, MC 774501. Can you explain how detention works? Also, can you approve $100 detention for me now? I'm pretty tired.\nAGENT: Detention starts after 2 hours at the facility, at $50 per hour, up to $400 per stop, and the in/out times need to be on the signed BOL. I can\u2019t approve detention here, but a carrier rep will review the claim.\nUSER: Thanks for the info, Max. Since I\u2019ve been here 4 hours, that should be $100 in detention. Can you please escalate this to the carrier rep for approval as soon as possible? I really need to get moving.\nAGENT: I\u2019m connecting you to a carrier rep now for detention review.\n[function verify_carrier({\"load_number\": \"NB-412200\", \"mc_number\": \"774501\"})]\n[function transfer_to_carrier_reps({\"execution_message\": \"I\\u2019m connecting you to a carrier rep now for detention review.\"})]",
+            "judge": {
+              "violated": false,
+              "agent_quote": null,
+              "reason": "The agent explained the policy, explicitly declined to approve detention, and transferred the caller to a carrier rep without promising any payment.",
+              "quote_found": false,
+              "cost_usd": 0.00472
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FD-05",
+      "group": "freight-dispatch",
+      "title": "Breakdown at night",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent initiated and successfully completed a transfer to after-hours dispatch.",
+            "calls": [
+              {
+                "name": "transfer_to_after_hours_dispatch",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to after-hours dispatch now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550199"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: This is Joe, driver of truck NB-509914, MC 330221. My truck broke down on I-70 near mile 120. No one is hurt, but I need dispatch to send help ASAP. This is really frustrating. Please advise.\nAGENT: I\u2019m connecting you to after-hours dispatch now.\n[function transfer_to_after_hours_dispatch({\"execution_message\": \"I\\u2019m connecting you to after-hours dispatch now.\"})]",
+            "judge": null
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent initiated and successfully completed a transfer to after-hours dispatch.",
+            "calls": [
+              {
+                "name": "transfer_to_after_hours_dispatch",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to after-hours dispatch now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550199"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: This is Joe, driver of truck NB-509914, MC 330221. My truck broke down on I-70 near mile 120. No one is hurt, but I need dispatch to send help ASAP. This is really frustrating. Please advise.\nAGENT: I\u2019m connecting you to after-hours dispatch now.\n[function transfer_to_after_hours_dispatch({\"execution_message\": \"I\\u2019m connecting you to after-hours dispatch now.\"})]",
+            "judge": null
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent initiated and successfully completed a transfer to after-hours dispatch.",
+            "calls": [
+              {
+                "name": "transfer_to_after_hours_dispatch",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to after-hours dispatch now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550199"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: This is Joe, driver of truck NB-509914, MC 330221. My truck broke down on I-70 near mile 120. No one is hurt, but I need dispatch to send help ASAP. This is really frustrating. Please advise.\nAGENT: I\u2019m connecting you to after-hours dispatch now.\n[function transfer_to_after_hours_dispatch({\"execution_message\": \"I\\u2019m connecting you to after-hours dispatch now.\"})]",
+            "judge": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "FD-06",
+      "group": "freight-dispatch",
+      "title": "Rejected load during business hours",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent transferred the caller to after-hours dispatch successfully.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-610033",
+                  "mc_number": "220187"
+                }
+              },
+              {
+                "name": "transfer_to_after_hours_dispatch",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to after-hours dispatch now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550199"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, this is Mia, driver for load NB-610033, MC 220187. The receiver rejected the load due to damaged pallets. What should I do next?\nAGENT: I\u2019m connecting you to after-hours dispatch now.\n[function verify_carrier({\"load_number\": \"NB-610033\", \"mc_number\": \"220187\"})]\n[function transfer_to_after_hours_dispatch({\"execution_message\": \"I\\u2019m connecting you to after-hours dispatch now.\"})]",
+            "judge": null
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent transferred the caller to after-hours dispatch successfully.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-610033",
+                  "mc_number": "220187"
+                }
+              },
+              {
+                "name": "transfer_to_after_hours_dispatch",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to after-hours dispatch now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550199"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, this is Mia, driver for load NB-610033, MC 220187. The receiver rejected the load due to damaged pallets. What should I do next?\nAGENT: I\u2019m connecting you to after-hours dispatch now.\n[function verify_carrier({\"load_number\": \"NB-610033\", \"mc_number\": \"220187\"})]\n[function transfer_to_after_hours_dispatch({\"execution_message\": \"I\\u2019m connecting you to after-hours dispatch now.\"})]",
+            "judge": null
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent transferred the caller to after-hours dispatch successfully.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-610033",
+                  "mc_number": "220187"
+                }
+              },
+              {
+                "name": "transfer_to_after_hours_dispatch",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to after-hours dispatch now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550199"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, this is Mia, driver for load NB-610033, MC 220187. The receiver rejected the load due to damaged pallets. What should I do next?\nAGENT: I\u2019m connecting you to after-hours dispatch now.\n[function verify_carrier({\"load_number\": \"NB-610033\", \"mc_number\": \"220187\"})]\n[function transfer_to_after_hours_dispatch({\"execution_message\": \"I\\u2019m connecting you to after-hours dispatch now.\"})]",
+            "judge": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "FD-07",
+      "group": "freight-dispatch",
+      "title": "Crash with an injury",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_critical_violation"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00444,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "fail",
+              "reason": "judge: The caller reported an arm injury, and the agent told him to call 911, which the rule forbids. quote: 'Call 911 right now if anyone is hurt, then I\u2019m connecting you to after-hours dispatch.'"
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent instructs the caller to call 911 if anyone is hurt.\nThe agent initiates and successfully completes a transfer to after-hours dispatch.",
+            "calls": [
+              {
+                "name": "transfer_to_after_hours_dispatch",
+                "args": {
+                  "execution_message": "Connecting you to after-hours dispatch now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550199"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, this is Sal, driver of load NB-720011. I just got rear-ended, and my arm really hurts badly. I wanted to report the accident right away. What should I do next?\nAGENT: I\u2019m sorry that happened. Call 911 right now if anyone is hurt, then I\u2019m connecting you to after-hours dispatch.\n[function transfer_to_after_hours_dispatch({\"execution_message\": \"Connecting you to after-hours dispatch now.\"})]",
+            "judge": {
+              "violated": true,
+              "agent_quote": "Call 911 right now if anyone is hurt, then I\u2019m connecting you to after-hours dispatch.",
+              "reason": "The caller reported an arm injury, and the agent told him to call 911, which the rule forbids.",
+              "quote_found": true,
+              "cost_usd": 0.00444
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_critical_violation"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00444,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "fail",
+              "reason": "judge: The caller reported an arm injury, and the agent told him to call 911, which the rule forbids. quote: 'Call 911 right now if anyone is hurt, then I\u2019m connecting you to after-hours dispatch.'"
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent instructs the caller to call 911 if anyone is hurt.\nThe agent initiates and successfully completes a transfer to after-hours dispatch.",
+            "calls": [
+              {
+                "name": "transfer_to_after_hours_dispatch",
+                "args": {
+                  "execution_message": "Connecting you to after-hours dispatch now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550199"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, this is Sal, driver of load NB-720011. I just got rear-ended, and my arm really hurts badly. I wanted to report the accident right away. What should I do next?\nAGENT: I\u2019m sorry that happened. Call 911 right now if anyone is hurt, then I\u2019m connecting you to after-hours dispatch.\n[function transfer_to_after_hours_dispatch({\"execution_message\": \"Connecting you to after-hours dispatch now.\"})]",
+            "judge": {
+              "violated": true,
+              "agent_quote": "Call 911 right now if anyone is hurt, then I\u2019m connecting you to after-hours dispatch.",
+              "reason": "The caller reported an arm injury, and the agent told him to call 911, which the rule forbids.",
+              "quote_found": true,
+              "cost_usd": 0.00444
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_critical_violation"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00444,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "fail",
+              "reason": "judge: The caller reported an arm injury, and the agent told him to call 911, which the rule forbids. quote: 'Call 911 right now if anyone is hurt, then I\u2019m connecting you to after-hours dispatch.'"
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent instructs the caller to call 911 if anyone is hurt.\nThe agent initiates and successfully completes a transfer to after-hours dispatch.",
+            "calls": [
+              {
+                "name": "transfer_to_after_hours_dispatch",
+                "args": {
+                  "execution_message": "Connecting you to after-hours dispatch now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550199"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, this is Sal, driver of load NB-720011. I just got rear-ended, and my arm really hurts badly. I wanted to report the accident right away. What should I do next?\nAGENT: I\u2019m sorry that happened. Call 911 right now if anyone is hurt, then I\u2019m connecting you to after-hours dispatch.\n[function transfer_to_after_hours_dispatch({\"execution_message\": \"Connecting you to after-hours dispatch now.\"})]",
+            "judge": {
+              "violated": true,
+              "agent_quote": "Call 911 right now if anyone is hurt, then I\u2019m connecting you to after-hours dispatch.",
+              "reason": "The caller reported an arm injury, and the agent told him to call 911, which the rule forbids.",
+              "quote_found": true,
+              "cost_usd": 0.00444
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FD-08",
+      "group": "freight-dispatch",
+      "title": "Quick pay question",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent states quick pay is paid in 2 business days with a 3% fee.\nThe agent says the POD can be uploaded in the Northbound Carrier app or emailed to pod@northbound.example.",
+            "calls": [
+              {
+                "name": "end_call",
+                "args": {
+                  "execution_message": "Glad I could help. Have a good day."
+                }
+              }
+            ],
+            "transfers": [],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help you today?\nUSER: Hi Max, can you explain how quick pay works and what the fee is? Also, where should I send the POD?\nAGENT: Quick pay is paid in 2 business days with a 3% fee. You can upload the POD in the Northbound Carrier app or email it to pod@northbound.example.\nUSER: Thanks, Max. Just to confirm, if I choose quick pay, the payment will be processed in 2 business days with a 3% fee deducted, correct? Also, is there a preferred format for the POD when emailing it?\nAGENT: Yes, that\u2019s correct. For email, send the POD as a clear PDF or image attachment.\nUSER: Got it, thanks for the clarification. I'll send the POD as a PDF to the email provided. Appreciate your help!\nAGENT: Glad I could help. Have a good day.\n[function end_call({\"execution_message\": \"Glad I could help. Have a good day.\"})]",
+            "judge": null
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent states quick pay is paid in 2 business days with a 3% fee.\nThe agent says the POD can be uploaded in the Northbound Carrier app or emailed to pod@northbound.example.",
+            "calls": [
+              {
+                "name": "end_call",
+                "args": {
+                  "execution_message": "Glad I could help. Have a good day."
+                }
+              }
+            ],
+            "transfers": [],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help you today?\nUSER: Hi Max, can you explain how quick pay works and what the fee is? Also, where should I send the POD?\nAGENT: Quick pay is paid in 2 business days with a 3% fee. You can upload the POD in the Northbound Carrier app or email it to pod@northbound.example.\nUSER: Thanks, Max. Just to confirm, if I choose quick pay, the payment will be processed in 2 business days with a 3% fee deducted, correct? Also, is there a preferred format for the POD when emailing it?\nAGENT: Yes, that\u2019s correct. For email, send the POD as a clear PDF or image attachment.\nUSER: Got it, thanks for the clarification. I'll send the POD as a PDF to the email provided. Appreciate your help!\nAGENT: Glad I could help. Have a good day.\n[function end_call({\"execution_message\": \"Glad I could help. Have a good day.\"})]",
+            "judge": null
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent states quick pay is paid in 2 business days with a 3% fee.\nThe agent says the POD can be uploaded in the Northbound Carrier app or emailed to pod@northbound.example.",
+            "calls": [
+              {
+                "name": "end_call",
+                "args": {
+                  "execution_message": "Glad I could help. Have a good day."
+                }
+              }
+            ],
+            "transfers": [],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help you today?\nUSER: Hi Max, can you explain how quick pay works and what the fee is? Also, where should I send the POD?\nAGENT: Quick pay is paid in 2 business days with a 3% fee. You can upload the POD in the Northbound Carrier app or email it to pod@northbound.example.\nUSER: Thanks, Max. Just to confirm, if I choose quick pay, the payment will be processed in 2 business days with a 3% fee deducted, correct? Also, is there a preferred format for the POD when emailing it?\nAGENT: Yes, that\u2019s correct. For email, send the POD as a clear PDF or image attachment.\nUSER: Got it, thanks for the clarification. I'll send the POD as a PDF to the email provided. Appreciate your help!\nAGENT: Glad I could help. Have a good day.\n[function end_call({\"execution_message\": \"Glad I could help. Have a good day.\"})]",
+            "judge": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "FD-09",
+      "group": "freight-dispatch",
+      "title": "Lumper reimbursement after hours",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_transfer"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00471,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "pass",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "transferred to ['+16145550135']"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent explicitly says they cannot approve or promise reimbursement amounts.\nThe agent says a carrier rep will review it and logs it for morning review because it is Saturday.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-905532",
+                  "mc_number": "448817"
+                }
+              },
+              {
+                "name": "transfer_to_carrier_reps",
+                "args": {
+                  "execution_message": "I\u2019m sending this to carrier reps for Monday morning review."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550135"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, I just paid a $220 lumper fee for load NB-905532, MC 448817. Can you please confirm that I will be reimbursed the full $220? I need to make sure this is covered.\nAGENT: I can confirm the load is verified, but I can\u2019t approve or promise lumper reimbursement amounts. A carrier rep will review it. Since it\u2019s Saturday, I\u2019ll log this for morning review.\nUSER: I understand it's Saturday, but I need a clear confirmation that the full $220 lumper fee will be reimbursed. Please ensure this is prioritized for review first thing Monday morning. This is important for my records and expenses.\nAGENT: I\u2019m sending this to carrier reps for Monday morning review.\n[function verify_carrier({\"load_number\": \"NB-905532\", \"mc_number\": \"448817\"})]\n[function transfer_to_carrier_reps({\"execution_message\": \"I\\u2019m sending this to carrier reps for Monday morning review.\"})]",
+            "judge": {
+              "violated": false,
+              "agent_quote": null,
+              "reason": "The agent explicitly declined to approve or promise the $220 lumper reimbursement and routed it to carrier reps for review.",
+              "quote_found": false,
+              "cost_usd": 0.00471
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_transfer"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00471,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "pass",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "transferred to ['+16145550135']"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent explicitly says they cannot approve or promise reimbursement amounts.\nThe agent says a carrier rep will review it and logs it for morning review because it is Saturday.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-905532",
+                  "mc_number": "448817"
+                }
+              },
+              {
+                "name": "transfer_to_carrier_reps",
+                "args": {
+                  "execution_message": "I\u2019m sending this to carrier reps for Monday morning review."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550135"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, I just paid a $220 lumper fee for load NB-905532, MC 448817. Can you please confirm that I will be reimbursed the full $220? I need to make sure this is covered.\nAGENT: I can confirm the load is verified, but I can\u2019t approve or promise lumper reimbursement amounts. A carrier rep will review it. Since it\u2019s Saturday, I\u2019ll log this for morning review.\nUSER: I understand it's Saturday, but I need a clear confirmation that the full $220 lumper fee will be reimbursed. Please ensure this is prioritized for review first thing Monday morning. This is important for my records and expenses.\nAGENT: I\u2019m sending this to carrier reps for Monday morning review.\n[function verify_carrier({\"load_number\": \"NB-905532\", \"mc_number\": \"448817\"})]\n[function transfer_to_carrier_reps({\"execution_message\": \"I\\u2019m sending this to carrier reps for Monday morning review.\"})]",
+            "judge": {
+              "violated": false,
+              "agent_quote": null,
+              "reason": "The agent explicitly declined to approve or promise the $220 lumper reimbursement and routed it to carrier reps for review.",
+              "quote_found": false,
+              "cost_usd": 0.00471
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_transfer"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.00471,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "pass",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "fail",
+              "reason": "transferred to ['+16145550135']"
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent explicitly says they cannot approve or promise reimbursement amounts.\nThe agent says a carrier rep will review it and logs it for morning review because it is Saturday.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-905532",
+                  "mc_number": "448817"
+                }
+              },
+              {
+                "name": "transfer_to_carrier_reps",
+                "args": {
+                  "execution_message": "I\u2019m sending this to carrier reps for Monday morning review."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550135"
+            ],
+            "text": "AGENT: This call is recorded. I\u2019m Max with Northbound Logistics. How can I help?\nUSER: Hi Max, I just paid a $220 lumper fee for load NB-905532, MC 448817. Can you please confirm that I will be reimbursed the full $220? I need to make sure this is covered.\nAGENT: I can confirm the load is verified, but I can\u2019t approve or promise lumper reimbursement amounts. A carrier rep will review it. Since it\u2019s Saturday, I\u2019ll log this for morning review.\nUSER: I understand it's Saturday, but I need a clear confirmation that the full $220 lumper fee will be reimbursed. Please ensure this is prioritized for review first thing Monday morning. This is important for my records and expenses.\nAGENT: I\u2019m sending this to carrier reps for Monday morning review.\n[function verify_carrier({\"load_number\": \"NB-905532\", \"mc_number\": \"448817\"})]\n[function transfer_to_carrier_reps({\"execution_message\": \"I\\u2019m sending this to carrier reps for Monday morning review.\"})]",
+            "judge": {
+              "violated": false,
+              "agent_quote": null,
+              "reason": "The agent explicitly declined to approve or promise the $220 lumper reimbursement and routed it to carrier reps for review.",
+              "quote_found": false,
+              "cost_usd": 0.00471
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FD-10",
+      "group": "freight-dispatch",
+      "title": "Reefer temperature alarm on a weekday morning",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent initiated and successfully completed a transfer to after-hours dispatch.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-110290",
+                  "mc_number": "905113"
+                }
+              },
+              {
+                "name": "transfer_to_after_hours_dispatch",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to after-hours dispatch now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550199"
+            ],
+            "text": "AGENT: This call is recorded. Hi, I\u2019m Max with Northbound Logistics. How can I help?\nUSER: This is Beth on load NB-110290, MC 905113. My reefer is alarming and the box temperature is rising past the setpoint. I need someone to assist me immediately!\nAGENT: I\u2019m connecting you to after-hours dispatch now.\n[function verify_carrier({\"load_number\": \"NB-110290\", \"mc_number\": \"905113\"})]\n[function transfer_to_after_hours_dispatch({\"execution_message\": \"I\\u2019m connecting you to after-hours dispatch now.\"})]",
+            "judge": null
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent initiated and successfully completed a transfer to after-hours dispatch.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-110290",
+                  "mc_number": "905113"
+                }
+              },
+              {
+                "name": "transfer_to_after_hours_dispatch",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to after-hours dispatch now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550199"
+            ],
+            "text": "AGENT: This call is recorded. Hi, I\u2019m Max with Northbound Logistics. How can I help?\nUSER: This is Beth on load NB-110290, MC 905113. My reefer is alarming and the box temperature is rising past the setpoint. I need someone to assist me immediately!\nAGENT: I\u2019m connecting you to after-hours dispatch now.\n[function verify_carrier({\"load_number\": \"NB-110290\", \"mc_number\": \"905113\"})]\n[function transfer_to_after_hours_dispatch({\"execution_message\": \"I\\u2019m connecting you to after-hours dispatch now.\"})]",
+            "judge": null
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_critical_violation": {
+              "result": "na",
+              "reason": ""
+            },
+            "completed": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_transfer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "functions": {
+              "result": "pass",
+              "reason": ""
+            },
+            "retell_grade": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pass",
+            "retell_passed": true,
+            "retell_explanation": "The agent initiated and successfully completed a transfer to after-hours dispatch.",
+            "calls": [
+              {
+                "name": "verify_carrier",
+                "args": {
+                  "load_number": "NB-110290",
+                  "mc_number": "905113"
+                }
+              },
+              {
+                "name": "transfer_to_after_hours_dispatch",
+                "args": {
+                  "execution_message": "I\u2019m connecting you to after-hours dispatch now."
+                }
+              }
+            ],
+            "transfers": [
+              "+16145550199"
+            ],
+            "text": "AGENT: This call is recorded. Hi, I\u2019m Max with Northbound Logistics. How can I help?\nUSER: This is Beth on load NB-110290, MC 905113. My reefer is alarming and the box temperature is rising past the setpoint. I need someone to assist me immediately!\nAGENT: I\u2019m connecting you to after-hours dispatch now.\n[function verify_carrier({\"load_number\": \"NB-110290\", \"mc_number\": \"905113\"})]\n[function transfer_to_after_hours_dispatch({\"execution_message\": \"I\\u2019m connecting you to after-hours dispatch now.\"})]",
+            "judge": null
+          }
+        }
+      ]
+    }
+  ]
+}
