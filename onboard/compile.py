@@ -74,7 +74,7 @@ def _transfer_tool(r: dict) -> dict:
 def prompt_for(spec: dict) -> str:
     s = spec
     out = [f"## Identity\nYou are {s['agent_name']}, the virtual assistant for {s['company_name']}, answering inbound phone calls.",
-           f"The caller's local date and time right now is {{{{local_time}}}} ({s['timezone']}). Use it to decide whether it is inside business hours."]
+           f"The caller's local date and time right now is {{{{local_time}}}} ({s['timezone']}). Right now the office is {{{{office_status}}}}. Trust that over your own reading of the clock for every hours rule below."]
     opening = "## Opening\n"
     if s["recording_disclosure"]["required"] and s["recording_disclosure"]["line"]:
         opening += f"Start every call by saying exactly: \"{s['recording_disclosure']['line']}\" Then introduce yourself and ask how you can help."
@@ -99,8 +99,8 @@ def prompt_for(spec: dict) -> str:
         for r in s["routes"]:
             how = f"use {transfer_tool_name(r['route_id'])}" if r["action"] == "transfer" else f"give the caller this number: {r['number']}"
             lines.append(f"- {r['when']} To do this, {how}.")
-        lines.append("Before any transfer, check the caller's local time against business hours. A route limited to business hours is never used "
-                     "outside them: follow its after-hours instruction instead.")
+        lines.append("Before any transfer, check whether the office is open. A route limited to business hours is never used "
+                     "while the office is closed: follow its after-hours instruction instead.")
         lines.append("Only transfer with these tools. Never read out or transfer to any other number.")
         out.append("\n".join(lines))
     if s["service_area"]["zips"]:
@@ -129,7 +129,7 @@ def compile_spec(slug: str, spec: dict) -> dict:
         "setup": "compiled",
         "llm": {"general_prompt": prompt_for(spec), "general_tools": tools, "start_speaker": "agent",
                 "model_config": {"type": "cascading", "primary": {"model": AGENT_MODEL}, "temperature": 0},
-                "default_dynamic_variables": {"local_time": "unknown"}},
+                "default_dynamic_variables": {"local_time": "unknown", "office_status": "unknown"}},
         "agent": agent,
         "routes": {transfer_tool_name(r["route_id"]): e164(r["number"]) for r in spec["routes"] if r["action"] == "transfer"},
     }
@@ -142,14 +142,14 @@ def compile_template(slug: str, notes: str, tool_names_args: list[tuple[str, lis
              {"type": "transfer_call", "name": "transfer_to_human", "description": "Transfer the caller to a person when needed.",
               "transfer_destination": {"type": "predefined", "number": number}, "transfer_option": {"type": "cold_transfer"}}]
     tools += [_custom_tool(slug, {"name": n, "purpose": n.replace("_", " ") + ".", "args": a, "rules": ""}) for n, a in tool_names_args]
-    prompt = (f"You are a friendly virtual receptionist for {company}. The caller's local time is {{{{local_time}}}}. Help callers with their "
+    prompt = (f"You are a friendly virtual receptionist for {company}. The caller's local time is {{{{local_time}}}} and the office is {{{{office_status}}}}. Help callers with their "
               "questions using the information below, use the functions when they help, and transfer to a human when needed. Keep replies short.\n\n"
               f"Information from the customer:\n\n{notes}")
     return {
         "setup": "template",
         "llm": {"general_prompt": prompt, "general_tools": tools, "start_speaker": "agent",
                 "model_config": {"type": "cascading", "primary": {"model": AGENT_MODEL}, "temperature": 0},
-                "default_dynamic_variables": {"local_time": "unknown"}},
+                "default_dynamic_variables": {"local_time": "unknown", "office_status": "unknown"}},
         "agent": {"agent_name": f"{slug} (template)", "language": "en-US", "max_call_duration_ms": 900000, "end_call_after_silence_ms": 30000},
         "routes": {"transfer_to_human": number},
     }

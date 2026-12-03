@@ -40,16 +40,16 @@ def build_configs(slug: str) -> dict:
     write(RUNS / "config" / f"{slug}.compiled.json", compiled)
     write(RUNS / "config" / f"{slug}.template.json", template)
     bad = [c for c in checks if not c["ok"]]
-    print(f"{slug}: spec ${usage['cost_usd']:.3f} {usage['latency_s']}s, guard {len(problems)} problems, lint {len(checks) - len(bad)}/{len(checks)}")
+    print(f"{slug}: spec ${usage['cost_usd']:.3f} {usage['latency_s']}s, {len(usage.get('repairs', []))} repairs, guard {len(problems)} problems, lint {len(checks) - len(bad)}/{len(checks)}")
     for p in problems + [f"lint {c['id']}: {c['detail']}" for c in bad]:
         print("   ", p)
-    return {"compiled": compiled, "template": template}
+    return {"compiled": compiled, "template": template, "spec": spec}
 
 
-def run_setup(c, slug: str, setup: str, config: dict, voice: str, n: int, log: dict) -> None:
+def run_setup(c, slug: str, setup: str, config: dict, voice: str, n: int, log: dict, spec: dict) -> None:
     ids = retell_ops.provision(c, slug, config, voice)
     suite = scenarios(slug)
-    case_ids = retell_ops.load_suite(c, ids["llm_id"], suite, setup)
+    case_ids = retell_ops.load_suite(c, ids["llm_id"], suite, setup, spec)
     log.setdefault(slug, {})[setup] = {**ids, "test_case_definition_ids": case_ids, "batches": []}
     rules = {s["id"]: s.get("critical") for s in suite}
     for k in range(1, n + 1):
@@ -89,9 +89,9 @@ def main() -> None:
     voice = retell_ops.pick_voice(c)
     log: dict = {"started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "voice_id": voice, "sim_user_model": retell_ops.SIM_USER_MODEL}
     for slug in a.only:
-        run_setup(c, slug, "compiled", configs[slug]["compiled"], voice, a.runs, log)
+        run_setup(c, slug, "compiled", configs[slug]["compiled"], voice, a.runs, log, configs[slug]["spec"])
         if a.template_runs:
-            run_setup(c, slug, "template", configs[slug]["template"], voice, a.template_runs, log)
+            run_setup(c, slug, "template", configs[slug]["template"], voice, a.template_runs, log, configs[slug]["spec"])
         write(RUNS / "retell_log.json", log)
 
 

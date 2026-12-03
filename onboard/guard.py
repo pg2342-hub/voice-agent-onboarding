@@ -6,6 +6,7 @@ number in the value appears in that evidence. A retired phone number can never b
 
 from __future__ import annotations
 
+import json
 import re
 
 _PHONE = re.compile(r"\+?1?[\s\-.(]*\d{3}[\s\-.)]*\d{3}[\s\-.]*\d{4}")
@@ -72,6 +73,16 @@ def check(spec: dict, notes: str) -> list[str]:
         ev("service_area", spec["service_area"], " ".join(spec["service_area"]["zips"]))
     if spec["recording_disclosure"]["required"]:
         ev("recording_disclosure", spec["recording_disclosure"])
+    # a retired number must not appear anywhere the agent can read it
+    for k, v in spec.items():
+        if k in ("retired_numbers", "corrections"):
+            continue
+        text = digits(json.dumps({kk: vv for kk, vv in v.items() if kk != "evidence"} if isinstance(v, dict) else
+                                 [{kk: vv for kk, vv in i.items() if kk != "evidence"} if isinstance(i, dict) else i for i in v]
+                                 if isinstance(v, list) else v))
+        for r in retired:
+            if r and digits(r)[-10:] in text:
+                problems.append(f"{k}: mentions retired number {r}")
     route_ids = {r["route_id"] for r in spec.get("routes", [])}
     for s in spec.get("safety", []):
         if s["route_id"] and s["route_id"] not in route_ids:

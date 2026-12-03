@@ -10,6 +10,8 @@ import json
 import os
 import time
 
+from . import guard
+
 from .paths import CUSTOMERS
 
 MODEL = os.environ.get("ONBOARD_MODEL", "claude-opus-5-5")
@@ -95,7 +97,8 @@ def propose(slug: str, client=None) -> tuple[dict, dict]:
     messages = [{"role": "user", "content": f"Kickoff notes:\n\n{notes(slug)}"}]
     usage = {"model": MODEL, "input_tokens": 0, "output_tokens": 0, "turns": 0}
     t0, spec = time.time(), None
-    for _ in range(3):
+    usage["repairs"] = []
+    for _ in range(5):
         msg = client.beta.messages.create(
             model=MODEL, max_tokens=16000, system=SYSTEM, tools=[SUBMIT],
             betas=["server-side-fallback-2026-07-01"], fallbacks="default",
@@ -107,12 +110,21 @@ def propose(slug: str, client=None) -> tuple[dict, dict]:
         usage["output_tokens"] += msg.usage.output_tokens
         if msg.stop_reason == "refusal":
             raise RuntimeError("model declined the request")
-        uses = [b for b in msg.content if b.type == "tool_use" and b.name == "submit_spec"]
-        if uses:
-            spec = json.loads(json.dumps(uses[0].input))
-            break
         messages.append({"role": "assistant", "content": [b.model_dump(exclude_none=True) for b in msg.content]})
-        messages.append({"role": "user", "content": "Call submit_spec with the spec."})
+        uses = [b for b in msg.content if b.type == "tool_use" and b.name == "submit_spec"]
+        if not uses:
+            messages.append({"role": "user", "content": "Call submit_spec with the spec."})
+            continue
+        spec = json.loads(json.dumps(uses[0].input))
+        problems = guard.check(spec, notes(slug))
+        if not problems or len(usage["repairs"]) >= 2:
+            usage["unrepaired"] = problems
+            break
+        # the guard found claims the notes do not support: send them back once or twice for repair
+        usage["repairs"].append(problems)
+        messages.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": uses[0].id, "is_error": True,
+                         "content": "The spec was rejected. Fix only these problems, using the notes, and call submit_spec again "
+                                    "with the whole corrected spec:\n- " + "\n- ".join(problems)}]})
     usage["latency_s"] = round(time.time() - t0, 2)
     usage["cost_usd"] = round(usage["input_tokens"] * PRICE_IN + usage["output_tokens"] * PRICE_OUT, 5)
     if spec is None:

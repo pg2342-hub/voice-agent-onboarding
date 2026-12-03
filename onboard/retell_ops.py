@@ -9,6 +9,8 @@ from __future__ import annotations
 import os
 import time
 
+from .hours import office_status
+
 SIM_USER_MODEL = "gpt-4.1-mini"  # the model that plays the caller in Retell's simulation
 
 
@@ -41,15 +43,19 @@ def mocks(scenario: dict) -> list[dict]:
     return [{"tool_name": m["tool_name"], "input_match_rule": {"type": "any"}, "output": m["output"]} for m in scenario.get("mocks", [])]
 
 
-def load_suite(c, llm_id: str, scenarios: list[dict], tag: str) -> dict[str, str]:
+ENDING = ("\n## Ending\nIf the agent has answered, declined or redirected the same request twice, accept it, thank them "
+          "and end the call. If you are transferred, the call is over.")
+
+
+def load_suite(c, llm_id: str, scenarios: list[dict], tag: str, spec: dict) -> dict[str, str]:
     """One Retell test case definition per scenario. Returns scenario id -> test case definition id."""
     ids = {}
     for s in scenarios:
         r = _dump(c.tests.create_test_case_definition(
             name=f"{s['id']} {tag}: {s['title']}"[:120],
             response_engine={"type": "retell-llm", "llm_id": llm_id},
-            user_prompt=s["persona"], metrics=s["criteria"],
-            dynamic_variables={"local_time": s["local_time"]},
+            user_prompt=s["persona"].rstrip() + ENDING, metrics=s["criteria"],
+            dynamic_variables={"local_time": s["local_time"], "office_status": office_status(spec, s["local_time"])},
             tool_mocks=mocks(s), llm_model=SIM_USER_MODEL,
         ))
         ids[s["id"]] = r["test_case_definition_id"]
